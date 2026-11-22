@@ -1,440 +1,437 @@
-"""Constraint-based multi-day attraction planner for MapOut."""
-
 import math
-
 from src.route_matrix import get_route_matrix
 
+
 MAX_CSP_CANDIDATES = 20
+BEAM_WIDTH = 80
 MAX_SEARCH_NODES = 15000
-REGIONAL_DISTANCE_THRESHOLD_KM = 5.0
-REGIONAL_DRIVING_TRANSFER_MINUTES = 60.0
+MAX_WALK_BETWEEN_STOPS = 40.0
 EPSILON = 1e-7
 
 
 def generate_csp_itinerary(
-    attractions, destination, interests, budget, days, minutes_per_day,
-    transport_mode="walking", max_transfer_minutes=None,
+    attractions,
+    destination,
+    interests,
+    days,
+    minutes_per_day,
+    starting_point=None,
+    transport_mode="walking",
+    max_transfer_minutes=None,
 ):
-    if days <= 0 or minutes_per_day <= 0 or not math.isfinite(float(budget)) or budget < 0:
-        raise ValueError("Invalid trip preferences")
-    if transport_mode not in ("walking", "driving"):
-        raise ValueError("Invalid transportation mode")
-    if max_transfer_minutes is None:
-        max_transfer_minutes = 25 if transport_mode == "walking" else 20
-    if not math.isfinite(float(max_transfer_minutes)) or max_transfer_minutes <= 0:
-        raise ValueError("Invalid maximum transfer time")
+    """Generate a multi-day itinerary without budget constraints."""
 
-    selected_interests = {str(x).strip().lower() for x in interests if str(x).strip()}
-    if not selected_interests:
-        raise ValueError("At least one interest is required")
+    if days <= 0 or minutes_per_day <= 0:
+        raise ValueError("Days and sightseeing time must be positive.")
 
+    if max_transfer_minutes is not None:
+        if not math.isfinite(float(max_transfer_minutes)) or max_transfer_minutes <= 0:
+            raise ValueError("Invalid maximum transfer time.")
+
+    # Keep the existing optional argument for compatibility.
+    # Walking remains the conservative scheduling estimate.
+    transfer_limit = (
+        float(max_transfer_minutes)
+        if max_transfer_minutes is not None
+        else MAX_WALK_BETWEEN_STOPS
+    )
+
+    interests = {
+        str(value).strip().lower()
+        for value in interests
+        if str(value).strip()
+    }
+
+    if not interests:
+        raise ValueError("Choose at least one interest.")
+
+    if starting_point is not None:
+        try:
+            start_lat = float(starting_point["latitude"])
+            start_lon = float(starting_point["longitude"])
+        except (KeyError, TypeError, ValueError) as error:
+            raise ValueError("Invalid starting location.") from error
+
+        if not (
+            math.isfinite(start_lat)
+            and math.isfinite(start_lon)
+            and -90 <= start_lat <= 90
+            and -180 <= start_lon <= 180
+        ):
+            raise ValueError("Invalid starting location.")
+
+    # STEP 1: Filter by destination, interests, duration, and coordinates.
+    # Attraction admission prices are deliberately ignored.
     suitable = []
+
     for attraction in attractions:
-        if str(attraction.get("city", "")).strip().lower() != destination.strip().lower():
+        if str(attraction.get("city", "")).strip().lower() != destination.lower():
             continue
+
         categories = attraction.get("categories", [])
         if isinstance(categories, str):
             categories = categories.split("|")
-        matches = {str(x).strip().lower() for x in categories if str(x).strip()} & selected_interests
+
+        matches = interests.intersection(
+            str(category).strip().lower()
+            for category in categories
+        )
+
         if not matches:
             continue
-        raw_price = attraction.get("estimated_cost_eur")
-        price_unknown = raw_price is None or str(raw_price).strip() == ""
+
         try:
-            cost = 0.0 if price_unknown else float(raw_price)
             duration = int(attraction["visit_duration_min"])
-            lat = float(attraction["latitude"])
-            lon = float(attraction["longitude"])
+            latitude = float(attraction["latitude"])
+            longitude = float(attraction["longitude"])
         except (ValueError, TypeError, KeyError):
             continue
-        if not (math.isfinite(cost) and math.isfinite(lat) and math.isfinite(lon)):
+
+        if not (
+            0 < duration <= minutes_per_day
+            and math.isfinite(latitude)
+            and math.isfinite(longitude)
+            and -90 <= latitude <= 90
+            and -180 <= longitude <= 180
+        ):
             continue
-        if cost < 0 or cost > budget or duration <= 0 or duration > minutes_per_day:
-            continue
-        if not (-90 <= lat <= 90 and -180 <= lon <= 180):
-            continue
+
         item = attraction.copy()
-        item.update(_known_cost=cost, _price_unknown=price_unknown,
-                    _duration=duration, _latitude=lat, _longitude=lon,
-                    _interest_matches=len(matches))
+        item["_duration"] = duration
+        item["_interest_matches"] = len(matches)
         suitable.append(item)
 
     matching_count = len(suitable)
 
-    def priority(item):
-        return (-item["_interest_matches"], item["_duration"],
-                item["_price_unknown"], item["_known_cost"],
-                str(item.get("name", "")).lower())
+    suitable.sort(
+        key=lambda item: (
+            -item["_interest_matches"],
+            item["_duration"],
+            str(item.get("name", "")).lower(),
+        )
+    )
 
-    if len(suitable) > MAX_CSP_CANDIDATES:
-        buckets = {}
-        for item in suitable:
-            region = str(item.get("region", "")).strip().lower() or "__unknown_region__"
-            buckets.setdefault(region, []).append(item)
-        for bucket in buckets.values():
-            bucket.sort(key=priority)
-        regions = sorted(buckets, key=lambda region: priority(buckets[region][0]))
-        selected = []
-        while len(selected) < MAX_CSP_CANDIDATES:
-            added = False
-            for region in regions:
-                if buckets[region]:
-                    selected.append(buckets[region].pop(0))
-                    added = True
-                    if len(selected) == MAX_CSP_CANDIDATES:
-                        break
-            if not added:
-                break
-        suitable = selected
-    suitable.sort(key=priority)
+    suitable = suitable[:MAX_CSP_CANDIDATES]
     n = len(suitable)
 
     def empty_day():
-        return {"attractions": [], "cost": 0.0, "known_cost": 0.0,
-                "unknown_price_count": 0, "visit_minutes": 0,
-                "travel_minutes": 0.0, "minutes": 0.0,
-                "distance_km": 0.0, "regional_transfer_count": 0}
-
-    if n == 0:
         return {
-            "days": [empty_day() for _ in range(days)], "transport_mode": transport_mode,
-            "total_cost": 0.0, "total_known_cost": 0.0, "unknown_price_count": 0,
-            "cost_is_complete": True, "total_attractions": 0,
-            "total_visit_minutes": 0, "total_travel_minutes": 0.0,
-            "total_distance_km": 0.0, "total_matching_attractions": matching_count,
-            "csp_candidates_considered": 0,
-            "candidate_limit_applied": matching_count > MAX_CSP_CANDIDATES,
-            "search_limit_reached": False, "search_nodes_explored": 0,
-            "local_search_improvements": 0,
-            "regional_transfer_minutes": (REGIONAL_DRIVING_TRANSFER_MINUTES
-                                          if transport_mode == "driving" else max_transfer_minutes),
+            "attractions": [],
+            "stop_legs": [],
+            "visit_minutes": 0,
+            "travel_minutes": 0.0,
+            "minutes": 0.0,
+            "distance_km": 0.0,
+            "start_travel_minutes": 0.0,
+            "start_distance_km": 0.0,
         }
 
-    matrix = get_route_matrix(suitable, transport_mode)
-    durations = matrix["durations"]
-    distances = matrix["distances"]
-    visit = [item["_duration"] for item in suitable]
-    prices = [item["_known_cost"] for item in suitable]
-    interest = [item["_interest_matches"] for item in suitable]
+    def empty_result():
+        return {
+            "days": [empty_day() for _ in range(days)],
+            "starting_point": starting_point,
+            "transport_mode": "walking",
+            "total_attractions": 0,
+            "total_visit_minutes": 0,
+            "total_travel_minutes": 0.0,
+            "total_distance_km": 0.0,
+            "total_matching_attractions": matching_count,
+            "csp_candidates_considered": n,
+            "candidate_limit_applied": matching_count > n,
+            "search_limit_reached": False,
+            "search_nodes_explored": 0,
+        }
 
-    # Compute each directed transfer once. None means unavailable or too long.
-    legs = [[None] * n for _ in range(n)]
+    if n == 0:
+        return empty_result()
+
+    # STEP 2: Retrieve walking and driving matrices.
+    walking = get_route_matrix(
+        suitable, "walking", starting_point=starting_point
+    )
+    driving = get_route_matrix(
+        suitable, "driving", starting_point=starting_point
+    )
+
+    offset = 1 if starting_point is not None else 0
+
+    def matrix_value(matrix, field, row, column):
+        try:
+            value = matrix[field][row][column]
+            if value is None:
+                return None
+            value = float(value)
+            if math.isfinite(value) and value >= 0:
+                return value
+        except (KeyError, IndexError, TypeError, ValueError):
+            pass
+        return None
+
+    def travel(matrix, first, second):
+        minutes = matrix_value(matrix, "durations", first, second)
+        distance = matrix_value(matrix, "distances", first, second)
+
+        if minutes is None or distance is None:
+            return None
+
+        return minutes, distance
+
+    def walking_leg(a, b):
+        return travel(walking, a + offset, b + offset)
+
+    def hotel_leg(index):
+        if starting_point is None:
+            return (0.0, 0.0)
+        return travel(walking, 0, index + offset)
+
+    # STEP 3: Identify nearby attractions.
+    neighbors = [[] for _ in range(n)]
+
     for i in range(n):
         for j in range(n):
             if i == j:
-                legs[i][j] = (0.0, 0.0, 0)
                 continue
-            try:
-                time = float(durations[i][j])
-                distance = float(distances[i][j])
-            except (ValueError, TypeError, IndexError, KeyError):
-                continue
-            if not (math.isfinite(time) and math.isfinite(distance)) or time < 0 or distance < 0:
-                continue
-            regional = False
-            if transport_mode == "driving":
-                a, b = suitable[i], suitable[j]
-                lat1, lat2 = math.radians(a["_latitude"]), math.radians(b["_latitude"])
-                dlat = lat2 - lat1
-                dlon = math.radians(b["_longitude"] - a["_longitude"])
-                hav = (math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2)
-                       * math.sin(dlon / 2) ** 2)
-                straight = 12742.0 * math.asin(math.sqrt(min(1.0, max(0.0, hav))))
-                regional = straight >= REGIONAL_DISTANCE_THRESHOLD_KM
-            limit = (max(float(max_transfer_minutes), REGIONAL_DRIVING_TRANSFER_MINUTES)
-                     if regional else float(max_transfer_minutes))
-            if time <= limit + EPSILON:
-                legs[i][j] = (time, distance, int(regional))
 
-    # A day state contains an ordered route and unrounded aggregate metrics.
-    def make_state(route=(), visiting=0, traveling=0.0, distance=0.0, regional=0):
-        return (tuple(route), visiting, traveling, distance, regional)
+            leg = walking_leg(i, j)
+            if leg is not None and leg[0] <= transfer_limit:
+                neighbors[i].append(j)
 
-    def insertions(state, candidate):
-        route, visiting, traveling, distance, regional = state
-        new_visiting = visiting + visit[candidate]
-        if new_visiting > minutes_per_day:
-            return []
-        results = []
-        for position in range(len(route) + 1):
-            prev = route[position - 1] if position else None
-            nxt = route[position] if position < len(route) else None
-            old = legs[prev][nxt] if prev is not None and nxt is not None else (0.0, 0.0, 0)
-            before = legs[prev][candidate] if prev is not None else (0.0, 0.0, 0)
-            after = legs[candidate][nxt] if nxt is not None else (0.0, 0.0, 0)
-            if old is None or before is None or after is None:
-                continue
-            new_travel = traveling + before[0] + after[0] - old[0]
-            if new_visiting + new_travel > minutes_per_day + EPSILON:
-                continue
-            new_distance = distance + before[1] + after[1] - old[1]
-            new_regional = regional + before[2] + after[2] - old[2]
-            new_route = route[:position] + (candidate,) + route[position:]
-            results.append(make_state(new_route, new_visiting, new_travel,
-                                      new_distance, new_regional))
-        results.sort(key=lambda s: (s[2] - traveling, s[2], s[1] + s[2], s[0]))
-        return results
+    connected = [i for i in range(n) if neighbors[i]]
 
-    initial = tuple(make_state() for _ in range(days))
+    # Preserve the earlier proximity-grouping behavior.
+    candidates = connected if len(connected) >= 2 else list(range(n))
 
-    def score(states, count, interest_sum, visit_sum, cost):
-        # Lexicographic objective: maximize coverage and relevance first,
-        # then sightseeing, then minimize travel and distance, then balance days.
-        loads = [s[1] + s[2] for s in states]
-        imbalance = max(loads) - min(loads) if loads else 0.0
-        return (-count, -interest_sum, -visit_sum,
-                round(sum(s[2] for s in states), 7),
-                round(sum(s[3] for s in states), 7),
-                round(imbalance, 7),
-                -sum(bool(s[0]) for s in states), round(cost, 7))
+    def priority(index):
+        nearby_times = sorted(
+            walking_leg(index, j)[0]
+            for j in neighbors[index]
+        )
 
-    best_states = initial
-    best_score = score(initial, 0, 0, 0, 0.0)
-    best_count = 0
-    nodes = 0
-    limit_reached = False
+        nearby_score = (
+            sum(nearby_times[:3]) if nearby_times else 10000
+        )
 
-    # Greedy incumbent: quickly establish a useful lower bound on the number
-    # of attractions, including when backtracking later hits its node limit.
-    greedy_states = list(initial)
-    greedy_cost = 0.0
-    greedy_count = 0
-    greedy_interest = 0
-    greedy_visits = 0
-    for i in range(n):
-        if greedy_cost + prices[i] > budget + EPSILON:
-            continue
-        options = []
-        for d in range(days):
-            if not greedy_states[d][0] and any(not greedy_states[k][0] for k in range(d)):
-                continue
-            for candidate_state in insertions(greedy_states[d], i):
-                options.append((candidate_state[2] - greedy_states[d][2],
-                                candidate_state[1] + candidate_state[2], d,
-                                candidate_state))
-        if options:
-            _, _, day_idx, chosen = min(options, key=lambda x: (x[0], x[1], x[2]))
-            greedy_states[day_idx] = chosen
-            greedy_cost += prices[i]
-            greedy_count += 1
-            greedy_interest += interest[i]
-            greedy_visits += visit[i]
-    greedy_states = tuple(greedy_states)
-    greedy_score = score(greedy_states, greedy_count, greedy_interest, greedy_visits, greedy_cost)
-    if greedy_score < best_score:
-        best_states, best_score, best_count = greedy_states, greedy_score, greedy_count
+        first_leg = hotel_leg(index)
+        start_time = first_leg[0] if first_leg is not None else 10000
 
-    # Upper bounds on the number of remaining attractions that can fit in
-    # the remaining *total* free sightseeing time (ignoring travel).
-    remaining_min_durations = [None] * (n + 1)
-    for i in range(n + 1):
-        remaining_min_durations[i] = sorted(visit[i:])
+        return (
+            -len(neighbors[index]),
+            nearby_score,
+            start_time if starting_point is not None else 0,
+            -suitable[index]["_interest_matches"],
+            suitable[index]["_duration"],
+        )
 
-    # Equivalent day permutations are normalized, preventing repeated searches.
-    # States with the same routes and next candidate have the same future;
-    # the accumulated cost is determined by the selected attraction set.
-    seen = set()
+    candidates.sort(key=priority)
 
-    def backtrack(index, states, count, interest_sum, visit_sum, cost):
-        nonlocal nodes, limit_reached, best_states, best_score, best_count
-        if nodes >= MAX_SEARCH_NODES:
-            limit_reached = True
-            return
-        nodes += 1
+    # STEP 4: Validate daily routes.
+    def route_metrics(route):
+        if not route:
+            return (0, 0.0, 0.0)
 
-        current_score = score(states, count, interest_sum, visit_sum, cost)
-        if current_score < best_score:
-            best_states, best_score, best_count = states, current_score, count
+        visiting = sum(suitable[i]["_duration"] for i in route)
 
-        if index == n:
-            return
-
-        # Admissible cardinality bound: no completion can exceed this many
-        # attractions, even if all remaining travel times were zero.
-        free_time = days * minutes_per_day - sum(s[1] + s[2] for s in states)
-        possible = 0
-        time_used = 0
-        for duration in remaining_min_durations[index]:
-            if time_used + duration > free_time + EPSILON:
-                break
-            time_used += duration
-            possible += 1
-        if count + possible < best_count:
-            return
-
-        # If the maximum attainable count ties the incumbent, an optimistic
-        # interest upper bound can still prove the branch cannot win.
-        if count + possible == best_count:
-            needed = best_count - count
-            optimistic_interest = interest_sum + sum(sorted(interest[index:], reverse=True)[:needed])
-            if optimistic_interest < -best_score[1]:
-                return
-
-        # Day labels are interchangeable because every day has the same
-        # duration limit. Normalize routes only for memoization; preserve the
-        # original ordering for output and insertion choices.
-        signature = (index, tuple(sorted(s[0] for s in states)))
-        if signature in seen:
-            return
-        seen.add(signature)
-
-        if cost + prices[index] <= budget + EPSILON:
-            # Prefer filling a day with compatible nearby stops. This finds
-            # high-quality routes early, helping pruning under the node cap.
-            branches = []
-            empty_tried = False
-            for d, state in enumerate(states):
-                if not state[0]:
-                    if empty_tried:
-                        continue
-                    empty_tried = True
-                for new_state in insertions(state, index):
-                    branches.append((new_state[2] - state[2],
-                                     new_state[1] + new_state[2], d, new_state))
-            branches.sort(key=lambda x: (x[0], x[1], x[2]))
-            for _, _, d, new_state in branches:
-                next_states = list(states)
-                next_states[d] = new_state
-                backtrack(index + 1, tuple(next_states), count + 1,
-                          interest_sum + interest[index], visit_sum + visit[index],
-                          cost + prices[index])
-                if limit_reached:
-                    return
-
-        backtrack(index + 1, states, count, interest_sum, visit_sum, cost)
-
-    backtrack(0, initial, 0, 0, 0, 0.0)
-
-    # Local improvement phase. CSP establishes feasibility; this bounded
-    # hill-climber improves its incumbent without spending more CSP nodes.
-    # Moves include relocating a stop, swapping stops between days, and
-    # inserting an unselected stop. Every route is revalidated from the matrix.
-    def rebuild(route_indices):
-        visiting = sum(visit[i] for i in route_indices)
-        if visiting > minutes_per_day:
+        first_leg = hotel_leg(route[0])
+        if first_leg is None:
             return None
-        traveling = distance = 0.0
-        regional = 0
-        for a, b in zip(route_indices, route_indices[1:]):
-            leg = legs[a][b]
-            if leg is None:
+
+        traveling = first_leg[0]
+        distance = first_leg[1]
+
+        for a, b in zip(route, route[1:]):
+            leg = walking_leg(a, b)
+
+            if leg is None or leg[0] > transfer_limit:
                 return None
+
             traveling += leg[0]
             distance += leg[1]
-            regional += leg[2]
+
         if visiting + traveling > minutes_per_day + EPSILON:
             return None
-        return make_state(route_indices, visiting, traveling, distance, regional)
 
-    def candidate_score(states):
-        chosen = [i for state in states for i in state[0]]
-        return score(states, len(chosen), sum(interest[i] for i in chosen),
-                     sum(visit[i] for i in chosen), sum(prices[i] for i in chosen))
+        return visiting, traveling, distance
 
-    # A strict improvement is accepted each iteration, preventing cycles.
-    # Cap the number of iterations to keep the interactive CLI responsive.
-    local_improvements = 0
-    for _ in range(30):
-        current = best_states
-        current_score = candidate_score(current)
-        next_states = current
-        next_score = current_score
-        chosen = {i for state in current for i in state[0]}
-        available = [i for i in range(n) if i not in chosen]
-        current_cost = sum(prices[i] for i in chosen)
+    # STEP 5: Score feasible itineraries.
+    def state_score(routes):
+        selected = [
+            index
+            for route in routes
+            for index in route
+        ]
 
-        def consider(routes):
-            nonlocal next_states, next_score
-            states = []
-            for route_indices in routes:
-                state = rebuild(route_indices)
-                if state is None:
-                    return
-                states.append(state)
-            states = tuple(states)
-            candidate = candidate_score(states)
-            if candidate < next_score:
-                next_score = candidate
-                next_states = states
+        metrics = [route_metrics(route) for route in routes]
 
-        base = [state[0] for state in current]
-        # Add previously skipped attractions, including ones excluded by
-        # early search-limit termination.
-        for i in available:
-            if current_cost + prices[i] > budget + EPSILON:
-                continue
-            for d in range(days):
-                for pos in range(len(base[d]) + 1):
-                    routes = list(base)
-                    routes[d] = base[d][:pos] + (i,) + base[d][pos:]
-                    consider(routes)
+        if any(metric is None for metric in metrics):
+            return float("-inf")
 
-        # Relocate any selected attraction, including within its own day.
-        for source_day in range(days):
-            for source_pos, item in enumerate(base[source_day]):
-                removed = base[source_day][:source_pos] + base[source_day][source_pos + 1:]
-                for target_day in range(days):
-                    target = removed if target_day == source_day else base[target_day]
-                    for pos in range(len(target) + 1):
-                        routes = list(base)
-                        routes[source_day] = removed
-                        routes[target_day] = target[:pos] + (item,) + target[pos:]
-                        consider(routes)
+        walking_minutes = sum(metric[1] for metric in metrics)
+        daily_loads = [
+            metric[0] + metric[1]
+            for metric in metrics
+        ]
 
-        # Swap selected stops between days. Cost and attraction count stay
-        # unchanged, but route feasibility and time limits are rechecked.
-        for a in range(days):
-            for b in range(a + 1, days):
-                for pa, ia in enumerate(base[a]):
-                    for pb, ib in enumerate(base[b]):
-                        routes = list(base)
-                        ra, rb = list(base[a]), list(base[b])
-                        ra[pa], rb[pb] = ib, ia
-                        routes[a], routes[b] = tuple(ra), tuple(rb)
-                        consider(routes)
+        imbalance = max(daily_loads) - min(daily_loads)
 
-        if next_score >= current_score:
+        relevance = sum(
+            suitable[index]["_interest_matches"]
+            for index in selected
+        )
+
+        return (
+            100 * len(selected)
+            + 5 * relevance
+            - 0.6 * walking_minutes
+            - 0.08 * imbalance
+        )
+
+    # STEP 6: Bounded beam search.
+    # States now contain routes only, with no budget or cost tracking.
+    initial_routes = tuple(() for _ in range(days))
+    beam = [initial_routes]
+
+    nodes = 0
+    search_limit_reached = False
+
+    for candidate in candidates:
+        next_states = list(beam)
+
+        for routes in beam:
+            if nodes >= MAX_SEARCH_NODES:
+                search_limit_reached = True
+                break
+
+            for day_index in range(days):
+                old_route = routes[day_index]
+
+                for position in range(len(old_route) + 1):
+                    if nodes >= MAX_SEARCH_NODES:
+                        search_limit_reached = True
+                        break
+
+                    nodes += 1
+
+                    new_route = (
+                        old_route[:position]
+                        + (candidate,)
+                        + old_route[position:]
+                    )
+
+                    if route_metrics(new_route) is None:
+                        continue
+
+                    new_routes = list(routes)
+                    new_routes[day_index] = new_route
+                    next_states.append(tuple(new_routes))
+
+                if search_limit_reached:
+                    break
+
+            if search_limit_reached:
+                break
+
+        # Remove duplicate routes and retain the best states.
+        unique_states = list(dict.fromkeys(next_states))
+
+        beam = sorted(
+            unique_states,
+            key=state_score,
+            reverse=True,
+        )[:BEAM_WIDTH]
+
+        if search_limit_reached:
             break
-        best_states, best_score = next_states, next_score
-        best_count = sum(len(state[0]) for state in best_states)
-        local_improvements += 1
 
-    def format_day(state):
-        route, visiting, traveling, distance, regional = state
-        known_cost = sum(prices[i] for i in route)
-        unknown = sum(suitable[i]["_price_unknown"] for i in route)
+    best_routes = max(beam, key=state_score)
+
+    # STEP 7: Format daily results.
+    def format_day(route):
+        if not route:
+            return empty_day()
+
+        visiting, traveling, distance = route_metrics(route)
+        stop_legs = []
+
+        for position, index in enumerate(route):
+            if position == 0:
+                if starting_point is not None:
+                    from_index = 0
+                    walking_info = hotel_leg(index)
+                    from_name = starting_point.get(
+                        "name", "Starting point"
+                    )
+                else:
+                    from_index = None
+                    walking_info = None
+                    from_name = None
+            else:
+                previous = route[position - 1]
+                from_index = previous + offset
+                walking_info = walking_leg(previous, index)
+                from_name = suitable[previous]["name"]
+
+            to_index = index + offset
+
+            driving_info = (
+                travel(driving, from_index, to_index)
+                if from_index is not None
+                else None
+            )
+
+            stop_legs.append({
+                "from": from_name,
+                "walking_minutes": (
+                    round(walking_info[0], 1)
+                    if walking_info is not None else None
+                ),
+                "driving_minutes": (
+                    round(driving_info[0], 1)
+                    if driving_info is not None else None
+                ),
+                "walking_distance_km": (
+                    round(walking_info[1], 2)
+                    if walking_info is not None else None
+                ),
+                "driving_distance_km": (
+                    round(driving_info[1], 2)
+                    if driving_info is not None else None
+                ),
+            })
+
+        first_leg = hotel_leg(route[0])
+
         return {
             "attractions": [suitable[i] for i in route],
-            "cost": round(known_cost, 2),
-            "known_cost": round(known_cost, 2),
-            "unknown_price_count": unknown,
+            "stop_legs": stop_legs,
             "visit_minutes": visiting,
             "travel_minutes": round(traveling, 1),
             "minutes": round(visiting + traveling, 1),
             "distance_km": round(distance, 2),
-            "regional_transfer_count": regional,
+            "start_travel_minutes": round(first_leg[0], 1),
+            "start_distance_km": round(first_leg[1], 2),
         }
 
-    daily = [format_day(state) for state in best_states]
-    known_total = round(sum(d["known_cost"] for d in daily), 2)
-    unknown_total = sum(d["unknown_price_count"] for d in daily)
+    daily = [format_day(route) for route in best_routes]
+
     return {
         "days": daily,
-        "transport_mode": transport_mode,
-        "total_cost": known_total,
-        "total_known_cost": known_total,
-        "unknown_price_count": unknown_total,
-        "cost_is_complete": unknown_total == 0,
-        "total_attractions": sum(len(d["attractions"]) for d in daily),
-        "total_visit_minutes": sum(d["visit_minutes"] for d in daily),
-        "total_travel_minutes": round(sum(s[2] for s in best_states), 1),
-        "total_distance_km": round(sum(s[3] for s in best_states), 2),
+        "starting_point": starting_point,
+        "transport_mode": "walking",
+        "total_attractions": sum(
+            len(day["attractions"]) for day in daily
+        ),
+        "total_visit_minutes": sum(
+            day["visit_minutes"] for day in daily
+        ),
+        "total_travel_minutes": round(
+            sum(day["travel_minutes"] for day in daily), 1
+        ),
+        "total_distance_km": round(
+            sum(day["distance_km"] for day in daily), 2
+        ),
         "total_matching_attractions": matching_count,
         "csp_candidates_considered": n,
-        "candidate_limit_applied": matching_count > MAX_CSP_CANDIDATES,
-        "search_limit_reached": limit_reached,
+        "candidate_limit_applied": matching_count > n,
+        "search_limit_reached": search_limit_reached,
         "search_nodes_explored": nodes,
-        "local_search_improvements": local_improvements,
-        "regional_transfer_minutes": (REGIONAL_DRIVING_TRANSFER_MINUTES
-                                      if transport_mode == "driving" else max_transfer_minutes),
     }

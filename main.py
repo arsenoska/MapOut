@@ -1,77 +1,43 @@
-
 from src.data_loader import load_attractions
 from src.csp_planner import generate_csp_itinerary
+from src.geocoding import find_starting_location
 
 
-# Ask the user for a valid positive whole number
 def ask_positive_int(prompt):
+    """Ask for a positive whole number."""
     while True:
         try:
             value = int(input(prompt))
-
             if value > 0:
                 return value
-
             print("Please enter a number greater than zero.")
-
         except ValueError:
             print("Invalid input. Please enter a whole number.")
 
 
-# Ask the user for a valid non-negative budget
-def ask_budget():
-    while True:
-        try:
-            budget = float(input("Total budget in EUR: "))
-
-            if 0 <= budget < float("inf"):
-                return budget
-
-            print("Please enter a valid non-negative budget.")
-
-        except ValueError:
-            print("Invalid input. Please enter a number.")
-
-
-# Ask the user to choose walking or driving
-def ask_transport():
-    while True:
-        mode = input(
-            "Transport mode (walking/driving): "
-        ).strip().lower()
-
-        if mode in ("walking", "driving"):
-            return mode
-
-        print("Please choose 'walking' or 'driving'.")
-
-
-# Format an attraction's price for display
 def format_attraction_price(attraction):
+    """Prices are informational and never affect itinerary planning."""
     raw_price = attraction.get("estimated_cost_eur")
 
-    # Blank means unknown, not free
     if raw_price is None or str(raw_price).strip() == "":
-        return "Price unknown"
+        return "Price unavailable"
 
     try:
         price = float(raw_price)
-
+        if price < 0 or price != price or price == float("inf"):
+            return "Price unavailable"
         if price == 0:
             return "Free"
-
         return f"Estimated €{price:.2f}"
-
     except (ValueError, TypeError):
-        return "Price unknown"
+        return "Price unavailable"
 
 
-# Collect trip preferences from the user
 def get_user_preferences(attractions):
     destinations = sorted({
-        attraction["city"].strip()
+        str(attraction.get("city", "")).strip()
         for attraction in attractions
-        if attraction.get("city", "").strip()
+        if str(attraction.get("city", "")).strip()
     })
 
     print("\n===== Welcome to MapOut =====")
@@ -79,52 +45,32 @@ def get_user_preferences(attractions):
     print(", ".join(destinations))
 
     while True:
-        destination_input = input(
-            "\nChoose a destination: "
-        ).strip()
-
+        entered = input("\nChoose a destination: ").strip()
         destination = next(
-            (
-                city for city in destinations
-                if city.lower() == destination_input.lower()
-            ),
+            (city for city in destinations
+             if city.lower() == entered.lower()),
             None
         )
-
         if destination is not None:
             break
-
-        print(
-            "Destination not found. "
-            "Please choose from the list."
-        )
+        print("Destination not found. Please choose from the list.")
 
     days = ask_positive_int("Number of days: ")
-    budget = ask_budget()
+    hours = ask_positive_int("Available sightseeing hours per day: ")
 
-    hours = ask_positive_int(
-        "Available sightseeing hours per day: "
-    )
-    minutes_per_day = hours * 60
-
-    # Show available interests for the destination
     categories = set()
-
     for attraction in attractions:
-        if (
-            attraction["city"].strip().lower()
-            != destination.lower()
-        ):
+        if str(attraction.get("city", "")).strip().lower() != destination.lower():
             continue
 
-        value = attraction.get("categories", [])
+        values = attraction.get("categories", [])
+        if isinstance(values, str):
+            values = values.split("|")
 
-        if isinstance(value, str):
-            value = value.split("|")
-
-        for category in value:
-            if category.strip():
-                categories.add(category.strip())
+        for category in values:
+            category = str(category).strip()
+            if category:
+                categories.add(category)
 
     available_interests = sorted(categories)
 
@@ -132,278 +78,179 @@ def get_user_preferences(attractions):
     print(", ".join(available_interests))
 
     while True:
-        entered = input(
-            "Choose interests (separated by commas): "
-        )
-
-        requested = [
-            item.strip()
-            for item in entered.split(",")
-            if item.strip()
-        ]
+        entered = input("Choose interests (separated by commas): ")
+        requested = [part.strip() for part in entered.split(",") if part.strip()]
 
         interests = []
-
         for item in requested:
             match = next(
-                (
-                    category for category in available_interests
-                    if category.lower() == item.lower()
-                ),
+                (category for category in available_interests
+                 if category.lower() == item.lower()),
                 None
             )
-
             if match and match not in interests:
                 interests.append(match)
 
         if interests:
             break
+        print("Please choose at least one valid interest.")
 
-        print(
-            "Please choose at least one valid interest."
-        )
+    starting_point = None
 
-    transport_mode = ask_transport()
+    while True:
+        address = input(
+            "Starting hotel or address (press Enter to skip): "
+        ).strip()
 
-    max_transfer_minutes = (
-        25 if transport_mode == "walking" else 20
-    )
+        if not address:
+            break
+
+        try:
+            match = find_starting_location(address, destination)
+            print(f"Found location: {match['name']}")
+
+            confirmed = input(
+                "Is this correct? (yes/no): "
+            ).strip().lower()
+
+            if confirmed in ("yes", "y"):
+                starting_point = match
+                break
+
+            print("Please enter a more specific hotel name or address.")
+
+        except (ValueError, RuntimeError) as error:
+            print(f"Could not find location: {error}")
+            print("Try another address or press Enter to skip.")
 
     return {
         "destination": destination,
         "interests": interests,
-        "budget": budget,
         "days": days,
-        "minutes_per_day": minutes_per_day,
-        "transport_mode": transport_mode,
-        "max_transfer_minutes": max_transfer_minutes,
+        "minutes_per_day": hours * 60,
+        "starting_point": starting_point,
     }
 
 
-# Display the generated itinerary and trip summary
+def format_travel(minutes):
+    if minutes is None:
+        return "unavailable"
+    return f"{minutes:.1f} min"
+
+
 def display_itinerary(result, destination, days):
-    print(
-        f"\n===== MapOut - {days}-Day Trip "
-        f"to {destination} ====="
-    )
+    print(f"\n===== MapOut - {days}-Day Trip to {destination} =====")
+    print("Route order: nearby attractions, with walking and driving estimates")
+    print("Daily time limits use walking estimates (no return trip included).")
 
-    print(
-        "Transportation:",
-        result["transport_mode"].capitalize()
-    )
-
-    # Explain candidate selection when a large dataset was filtered
-    matching_count = result.get(
-        "total_matching_attractions"
-    )
-
-    considered_count = result.get(
-        "csp_candidates_considered"
-    )
-
-    candidate_limit_applied = result.get(
-        "candidate_limit_applied",
-        False
-    )
-
-    if candidate_limit_applied:
-        print("\nAttraction selection:")
+    if result.get("candidate_limit_applied"):
         print(
-            f"  {matching_count} attractions matched "
-            "your destination, interests, and basic constraints."
-        )
-        print(
-            f"  MapOut selected {considered_count} candidates "
-            "for detailed route planning."
-        )
-        print(
-            "  Candidates were selected using interest relevance, "
-            "proximity, visit duration, and recorded costs."
-        )
-        print(
-            "  Note: Other matching attractions were not "
-            "included in this search."
+            "\nAttraction selection: "
+            f"{result['csp_candidates_considered']} of "
+            f"{result['total_matching_attractions']} matching attractions "
+            "were considered for detailed planning."
         )
 
-    # Display each day
-    for day_number, day in enumerate(
-        result["days"],
-        start=1
-    ):
+    if result.get("starting_point"):
+        print("Starting location:", result["starting_point"]["name"])
+        print("Travel from this location is included in each day's totals.")
+
+    for day_number, day in enumerate(result["days"], start=1):
         print(f"\nDay {day_number}:")
 
         if not day["attractions"]:
-            print(
-                "No attractions planned for this day."
-            )
+            print("  No attractions planned for this day.")
 
-        for attraction in day["attractions"]:
+        for position, attraction in enumerate(day["attractions"]):
             print(f"  - {attraction['name']}")
+
+            legs = day.get("stop_legs", [])
+            leg = legs[position] if position < len(legs) else None
+
+            if leg and leg.get("from") is not None:
+                walking = format_travel(leg.get("walking_minutes"))
+                driving = format_travel(leg.get("driving_minutes"))
+                print(
+                    f"    From {leg['from']}: "
+                    f"Walking {walking} | Driving {driving}"
+                )
+            elif position == 0:
+                print("    First stop (no hotel provided)")
 
             print(
                 f"    Visit duration: "
                 f"{attraction['visit_duration_min']} minutes"
             )
-
             print(
-                f"    Price: "
-                f"{format_attraction_price(attraction)}"
+                f"    Admission: {format_attraction_price(attraction)}"
+            )
+
+        print(f"\n  Visit time: {day['visit_minutes']} minutes")
+
+        if result.get("starting_point") and day["attractions"]:
+            print(
+                f"  Travel from starting point: "
+                f"{day['start_travel_minutes']:.1f} minutes "
+                f"({day['start_distance_km']:.2f} km)"
             )
 
         print(
-            f"\n  Visit time: "
-            f"{day['visit_minutes']} minutes"
-        )
-
-        print(
-            f"  Travel time: "
+            f"  Estimated walking travel time: "
             f"{day['travel_minutes']:.1f} minutes"
         )
+        print(f"  Total time: {day['minutes']:.1f} minutes")
+        print(f"  Route distance: {day['distance_km']:.2f} km")
 
-        print(
-            f"  Total time: "
-            f"{day['minutes']:.1f} minutes"
-        )
-
-        print(
-            f"  Route distance: "
-            f"{day['distance_km']:.2f} km"
-        )
-
-        known_cost = day.get(
-            "known_cost",
-            day["cost"]
-        )
-
-        unknown_count = day.get(
-            "unknown_price_count",
-            0
-        )
-
-        print(
-            f"  Known estimated cost: "
-            f"€{known_cost:.2f}"
-        )
-
-        if unknown_count > 0:
-            print(
-                f"  Attractions with unknown prices: "
-                f"{unknown_count}"
-            )
-
-            print(
-                "  Note: Actual costs may be higher "
-                "because some prices are unknown."
-            )
-
-    # Display trip totals
     print("\n===== Trip Summary =====")
-
-    print(
-        "Total attractions:",
-        result["total_attractions"]
-    )
-
-    total_known_cost = result.get(
-        "total_known_cost",
-        result["total_cost"]
-    )
-
-    total_unknown_prices = result.get(
-        "unknown_price_count",
-        0
-    )
-
-    print(
-        f"Known estimated trip cost: "
-        f"€{total_known_cost:.2f}"
-    )
-
-    print(
-        f"Attractions with unknown prices: "
-        f"{total_unknown_prices}"
-    )
-
+    print("Total attractions:", result["total_attractions"])
     print(
         f"Total visit time: "
         f"{result['total_visit_minutes']} minutes"
     )
-
     print(
         f"Total travel time: "
         f"{result['total_travel_minutes']:.1f} minutes"
     )
-
     print(
         f"Total route distance: "
         f"{result['total_distance_km']:.2f} km"
     )
 
-    # Explain unknown-price limitations
-    if total_unknown_prices > 0:
-        print("\nIMPORTANT:")
-        print(
-            "Some attractions have unconfirmed prices."
-        )
-        print(
-            "The amount shown includes only "
-            "recorded admission estimates."
-        )
-        print(
-            "The actual trip cost may be higher "
-            "than the displayed amount."
-        )
-        print(
-            "Please confirm admission prices "
-            "before your trip."
-        )
-
-    # Explain search limitations
-    if result.get("search_limit_reached", False):
+    if result.get("search_limit_reached"):
         print(
             "\nNote: The search limit was reached. "
             "A better itinerary may exist."
         )
 
-    if candidate_limit_applied:
+    if result.get("candidate_limit_applied"):
         print(
-            "\nNote: This itinerary was generated "
-            "from a selected subset of matching attractions."
-        )
-        print(
-            "It is not guaranteed to be the optimal itinerary "
-            "across the entire dataset."
+            "\nNote: The itinerary was generated from a subset "
+            "of matching attractions."
         )
 
+    print("\nAdmission prices are informational estimates.")
+    print("Confirm prices before visiting.")
     print("========================")
 
 
-# Main application entry point
 def main():
     attractions = load_attractions()
-
     preferences = get_user_preferences(attractions)
 
-    print(
-        "\nGenerating your personalized itinerary..."
-    )
+    print("\nGenerating your personalized itinerary...")
 
     try:
         result = generate_csp_itinerary(
             attractions=attractions,
             **preferences
         )
-
         display_itinerary(
             result,
             preferences["destination"],
             preferences["days"]
         )
-
-    except ValueError as error:
-        print(
-            f"\nUnable to generate itinerary: {error}"
-        )
+    except (ValueError, RuntimeError) as error:
+        print(f"\nUnable to generate itinerary: {error}")
 
 
 if __name__ == "__main__":

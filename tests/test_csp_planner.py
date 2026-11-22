@@ -1,133 +1,193 @@
 
-from src.data_loader import load_attractions
+"""Tests for the current budget-free MapOut CSP planner."""
+
+import unittest
+from unittest.mock import patch
+
 from src.csp_planner import generate_csp_itinerary
-from src.route_matrix import get_route_matrix
 
 
-# Choose the test scenario
-destination = "Ohrid"
-interests = ["History", "Culture", "Nature", "Relaxation", "Adventure"]
-budget = 50
-days = 3
-minutes_per_day = 360
-transport_mode = "driving"
-max_transfer_minutes = 20
+class CSPPlannerTests(unittest.TestCase):
 
-attractions = load_attractions()
+    def setUp(self):
+        self.attractions = [
+            {
+                "id": "1",
+                "name": "Historic Museum",
+                "city": "Ohrid",
+                "categories": ["History", "Culture"],
+                "latitude": 41.1,
+                "longitude": 20.8,
+                "visit_duration_min": 60,
+                "estimated_cost_eur": "",
+            },
+            {
+                "id": "2",
+                "name": "Old Fortress",
+                "city": "Ohrid",
+                "categories": ["History"],
+                "latitude": 41.11,
+                "longitude": 20.81,
+                "visit_duration_min": 60,
+                "estimated_cost_eur": "25",
+            },
+            {
+                "id": "3",
+                "name": "Cultural Gallery",
+                "city": "Ohrid",
+                "categories": ["Culture"],
+                "latitude": 41.12,
+                "longitude": 20.82,
+                "visit_duration_min": 60,
+                "estimated_cost_eur": "0",
+            },
+            {
+                "id": "4",
+                "name": "Different City Museum",
+                "city": "Skopje",
+                "categories": ["History"],
+                "latitude": 42.0,
+                "longitude": 21.4,
+                "visit_duration_min": 60,
+                "estimated_cost_eur": "",
+            },
+        ]
 
-# Generate itinerary using real routing data
-result = generate_csp_itinerary(
-    attractions=attractions,
-    destination=destination,
-    interests=interests,
-    budget=budget,
-    days=days,
-    minutes_per_day=minutes_per_day,
-    transport_mode=transport_mode,
-    max_transfer_minutes=max_transfer_minutes
-)
+    def fake_matrix(self, attractions, transport_mode, starting_point=None):
+        n = len(attractions) + (1 if starting_point else 0)
 
-print(
-    f"\nMapOut - {days}-Day Trip to {destination}"
-    f" ({transport_mode.capitalize()})"
-)
+        travel_time = 10 if transport_mode == "walking" else 4
+        distance = 0.8 if transport_mode == "walking" else 1.2
 
-selected_ids = []
-
-for day_number, day in enumerate(result["days"], start=1):
-    print(f"\nDay {day_number}:")
-
-    for attraction in day["attractions"]:
-        print(f"  - {attraction['name']}")
-        print(
-            f"    Visit duration: "
-            f"{attraction['visit_duration_min']} minutes"
-        )
-        print(
-            f"    Estimated cost: "
-            f"€{float(attraction['estimated_cost_eur']):.2f}"
-        )
-
-        selected_ids.append(attraction["id"])
-
-        assert attraction["city"].lower() == destination.lower()
-
-        categories = {
-            category.strip().lower()
-            for category in attraction["categories"].split("|")
+        return {
+            "durations": [
+                [0 if i == j else travel_time for j in range(n)]
+                for i in range(n)
+            ],
+            "distances": [
+                [0 if i == j else distance for j in range(n)]
+                for i in range(n)
+            ],
         }
 
-        assert any(
-            interest.lower() in categories
-            for interest in interests
+    def generate(self, days=2, minutes_per_day=180, interests=None):
+        if interests is None:
+            interests = ["History", "Culture"]
+
+        return generate_csp_itinerary(
+            attractions=self.attractions,
+            destination="Ohrid",
+            interests=interests,
+            days=days,
+            minutes_per_day=minutes_per_day,
         )
 
-    print(f"\n  Visit time: {day['visit_minutes']} minutes")
-    print(f"  Travel time: {day['travel_minutes']:.1f} minutes")
-    print(f"  Total time: {day['minutes']:.1f} minutes")
-    print(f"  Daily cost: €{day['cost']:.2f}")
-    print(f"  Route distance: {day['distance_km']:.2f} km")
+    @patch("src.csp_planner.get_route_matrix")
+    def test_destination_and_interests(self, mock_matrix):
+        mock_matrix.side_effect = self.fake_matrix
 
-    # Verify daily time constraint
-    assert day["minutes"] <= minutes_per_day + 0.1
+        result = self.generate()
 
-    # Verify daily cost
-    calculated_cost = sum(
-        float(a["estimated_cost_eur"])
-        for a in day["attractions"]
-    )
-    assert abs(calculated_cost - day["cost"]) < 0.01
+        self.assertGreater(result["total_attractions"], 0)
 
-# Verify no attraction appears twice
-assert len(selected_ids) == len(set(selected_ids))
+        for day in result["days"]:
+            for attraction in day["attractions"]:
+                self.assertEqual(attraction["city"], "Ohrid")
 
-# Verify overall constraints
-assert len(result["days"]) == days
-assert len(selected_ids) == result["total_attractions"]
-assert result["total_cost"] <= budget + 0.01
+                categories = attraction["categories"]
+                self.assertTrue(
+                    any(
+                        interest in categories
+                        for interest in ["History", "Culture"]
+                    )
+                )
 
-# Verify geographic grouping with the cached matrix
-selected = [
-    attraction
-    for day in result["days"]
-    for attraction in day["attractions"]
-]
+    @patch("src.csp_planner.get_route_matrix")
+    def test_daily_time_limit(self, mock_matrix):
+        mock_matrix.side_effect = self.fake_matrix
 
-if selected:
-    matrix = get_route_matrix(selected, transport_mode)
-    positions = {
-        attraction["id"]: index
-        for index, attraction in enumerate(selected)
-    }
+        result = self.generate(days=2, minutes_per_day=130)
 
-    for day in result["days"]:
-        items = day["attractions"]
+        for day in result["days"]:
+            self.assertLessEqual(day["minutes"], 130.01)
 
-        for i in range(len(items)):
-            for j in range(i + 1, len(items)):
-                a = positions[items[i]["id"]]
-                b = positions[items[j]["id"]]
+    @patch("src.csp_planner.get_route_matrix")
+    def test_no_duplicate_attractions(self, mock_matrix):
+        mock_matrix.side_effect = self.fake_matrix
 
-                forward = matrix["durations"][a][b]
-                backward = matrix["durations"][b][a]
+        result = self.generate()
 
-                assert forward is not None
-                assert backward is not None
-                assert max(forward, backward) <= max_transfer_minutes
+        selected_ids = [
+            attraction["id"]
+            for day in result["days"]
+            for attraction in day["attractions"]
+        ]
 
-print("\nTrip Summary")
-print(f"Total attractions: {result['total_attractions']}")
-print(f"Total cost: €{result['total_cost']:.2f}")
-print(
-    f"Total travel time: "
-    f"{result['total_travel_minutes']:.1f} minutes"
-)
-print(
-    f"Total route distance: "
-    f"{result['total_distance_km']:.2f} km"
-)
+        self.assertEqual(len(selected_ids), len(set(selected_ids)))
 
-if result["search_limit_reached"]:
-    print("\nNote: Search limit reached; solution may improve.")
+    @patch("src.csp_planner.get_route_matrix")
+    def test_prices_do_not_affect_selection(self, mock_matrix):
+        mock_matrix.side_effect = self.fake_matrix
 
-print("\nAll CSP planner tests passed!")
+        result = self.generate(days=1, minutes_per_day=200)
+
+        selected_ids = {
+            attraction["id"]
+            for day in result["days"]
+            for attraction in day["attractions"]
+        }
+
+        # Unknown, expensive, and free attractions should all be eligible.
+        self.assertEqual(selected_ids, {"1", "2", "3"})
+        self.assertNotIn("total_cost", result)
+
+    @patch("src.csp_planner.get_route_matrix")
+    def test_walking_and_driving_estimates(self, mock_matrix):
+        mock_matrix.side_effect = self.fake_matrix
+
+        result = self.generate(days=1, minutes_per_day=200)
+        day = result["days"][0]
+
+        self.assertEqual(len(day["attractions"]), 3)
+        self.assertEqual(day["travel_minutes"], 20)
+
+        for leg in day["stop_legs"][1:]:
+            self.assertEqual(leg["walking_minutes"], 10)
+            self.assertEqual(leg["driving_minutes"], 4)
+
+    @patch("src.csp_planner.get_route_matrix")
+    def test_transfer_limit(self, mock_matrix):
+        def long_transfer_matrix(attractions, transport_mode, starting_point=None):
+            n = len(attractions)
+            duration = 50 if transport_mode == "walking" else 10
+
+            return {
+                "durations": [
+                    [0 if i == j else duration for j in range(n)]
+                    for i in range(n)
+                ],
+                "distances": [
+                    [0 if i == j else 4 for j in range(n)]
+                    for i in range(n)
+                ],
+            }
+
+        mock_matrix.side_effect = long_transfer_matrix
+
+        result = self.generate(days=1, minutes_per_day=300)
+
+        # No two attractions can be consecutive when every
+        # walking transfer exceeds the default 40-minute limit.
+        self.assertEqual(result["total_attractions"], 1)
+
+    @patch("src.csp_planner.get_route_matrix")
+    def test_empty_result_when_no_interests_match(self, mock_matrix):
+        result = self.generate(interests=["Adventure"])
+
+        self.assertEqual(result["total_attractions"], 0)
+        self.assertEqual(len(result["days"]), 2)
+        mock_matrix.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()
