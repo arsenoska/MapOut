@@ -1,81 +1,131 @@
-# MapOut – AI-Powered Travel Planner
+# MapOut – AI-Powered Travel Itinerary Planner
 
-## Project Overview
+MapOut is a Python-based travel planning project designed to help users explore **North Macedonia** and create personalized itineraries based on their interests, destination, and available time.
 
-MapOut is an AI-powered travel planning application designed to help users organize trips based on their interests, budget, and available time. The system aims to recommend suitable attractions and generate personalized travel itineraries.
+The goal of MapOut is to make travel planning easier by recommending suitable attractions and organizing them into practical daily schedules. Instead of simply listing places to visit, MapOut considers travel time, distances, and scheduling constraints when building an itinerary.
 
-The initial prototype focuses on Ohrid, North Macedonia.
+The project is being developed as part of the **Introduction to Artificial Intelligence** course.
 
-## Week 4 – Data and Environment Representation
+## Project Goals
 
-The goal of Week 4 was to prepare the initial dataset and represent the travel planning environment so it can be used by search algorithms in later weeks.
+MapOut aims to:
 
-### Dataset
+- Recommend attractions that match the user's interests.
+- Create personalized itineraries for different destinations in North Macedonia.
+- Organize attractions across multiple days based on available time.
+- Consider travel time and distance between attractions.
+- Support different transportation options.
+- Develop more intelligent recommendations by combining machine learning with constraint-based planning.
 
-The dataset is stored in `attractions.csv` and contains 15 attractions in Ohrid and the surrounding area.
+## Current Features
 
-Each attraction includes:
+### Personalized Attraction Selection
 
-- `id` – Unique attraction identifier.
-- `name` – Name of the attraction.
-- `category` – Type of activity (History, Adventure, Relaxation, Food, or Entertainment).
-- `latitude` – Geographic latitude.
-- `longitude` – Geographic longitude.
-- `estimated_cost_eur` – Estimated cost in euros; empty if unknown.
-- `visit_duration_min` – Estimated visit duration in minutes.
-- `availability` – Visiting conditions or opening information.
-- `source` – Website used as a reference for the attraction.
+Users can choose a destination, interests, number of days, and available hours per day. MapOut uses this information to select relevant attractions from its dataset.
 
-Visit durations are planning estimates. Some admission prices, opening hours, and coordinates require further verification.
+### Constraint-Based Itinerary Planning
 
-### Environment Representation
+MapOut uses a **Constraint Satisfaction Problem (CSP)-based approach** to generate itineraries while considering:
 
-The environment consists of attractions that can be selected when planning a trip.
+- Available time each day.
+- Estimated attraction visit durations.
+- Travel time between locations.
+- Attraction relevance to user interests.
+- Distribution of activities across multiple days.
 
-- **State:** The attractions already selected, remaining budget, remaining available time, and current location.
-- **Actions:** Select an attraction or move to another attraction.
-- **Transition:** Update the itinerary, remaining budget, remaining time, and current location after an action.
-- **Goal:** Generate an itinerary that fits the user's interests, budget, and available time.
+The planner uses a bounded heuristic search to find suitable itineraries, rather than guaranteeing a globally optimal solution.
 
-This is the planned search representation. The Week 4 implementation prepares the attraction data; it does not yet implement the full state-transition model.
+### Walking and Driving Estimates
 
-### Data Loading and Validation
+MapOut integrates **OpenRouteService** to calculate estimated walking and driving routes between attractions.
 
-The program uses Python's built-in `csv` module to read `attractions.csv`.
+Walking time is currently included in the daily scheduling calculations to help keep itineraries within the user's available hours.
 
-It checks for:
+### Hotel Starting Location
 
-- Missing attraction names.
-- Invalid categories.
-- Missing or invalid geographic coordinates.
-- Coordinates outside valid latitude and longitude ranges.
-- Missing, invalid, or negative costs.
-- Invalid or non-positive visit durations.
+Users can provide a hotel or starting location. MapOut can estimate the journey from that location to the first attraction of each day.
 
-Missing costs are represented as unknown rather than automatically treated as free.
+### Attraction Dataset
 
-### Data Sources and Limitations
+The project currently includes **114 validated attractions** from destinations across North Macedonia, including Ohrid, Skopje, Bitola, Tetovo, Gostivar, Mavrovo, Struga, and Kruševo.
 
-Attraction information was collected from museum websites, tourism websites, and travel guides. Each attraction has a source reference in the CSV, except where verification is still pending.
+The dataset contains attraction categories, coordinates, estimated visit durations, and other available information.
 
-Some links provide general information about an attraction but do not independently verify every field. Opening hours and admission prices may change, so unknown values are kept explicitly rather than guessed.
+## Technologies Used
 
-### How to Run
+- **Python** – main programming language
+- **Constraint Satisfaction and heuristic search** – itinerary generation
+- **OpenRouteService API** – travel routes, times, and distances
+- **Geocoding** – searching for hotel and starting locations
+- **CSV** – attraction dataset
+- **Python unittest** – automated testing
 
-Requirements: Python 3.
+## Running the Project
 
-Place `main.py` and `attractions.csv` in the same folder, then run:
+Clone the repository and open it in your Python development environment.
+
+Configure the required OpenRouteService API key in your local `.env` file. API keys should never be committed to GitHub.
+
+Run the current command-line application:
 
 ```bash
 python main.py
 ```
 
-The program reads the dataset, validates attraction information, and displays the results in the terminal.
+Follow the prompts to enter your travel preferences and generate an itinerary.
 
-### Testing
+## Testing and Evaluation
 
-The dataset was tested with 15 attractions. Validation was also tested using an intentionally invalid latitude value to check that the program identifies coordinates outside the allowed range.
+MapOut includes automated tests and fixed evaluation scenarios to check itinerary quality and planning constraints.
 
-### Next Steps
+Run the automated tests:
 
-In Week 5, the project will use the prepared dataset to implement and test a baseline search approach for generating travel itineraries.
+```bash
+python -m unittest discover -s tests -v
+```
+
+Run the CSP benchmarks:
+
+```bash
+python -m tests.benchmark_csp
+```
+
+Compare the original Week 5 planner with the current CSP planner:
+
+```bash
+python -m evaluation.compare_planners
+```
+
+The evaluation uses four fixed scenarios covering Ohrid, Skopje, and Bitola. It measures attraction selection, travel time, scheduling balance, and planner performance.
+
+The evaluation plan and comparison results are documented in the `evaluation/` folder.
+
+## Current Limitations
+
+MapOut is still under development. Some current limitations include:
+
+- Admission prices are not available for every attraction, so the current CSP planner does not enforce a trip budget.
+- Hotel searches may return inaccurate locations.
+- Opening hours and seasonal availability are not yet fully considered.
+- Daily schedules are not always evenly balanced.
+- Attraction matching currently relies mainly on predefined categories.
+- The CSP search is bounded and does not guarantee the best possible itinerary.
+
+## Future Development
+
+The long-term goal is to develop MapOut into a more intelligent and user-friendly travel planning system.
+
+Planned areas of development include:
+
+- Exploring a **neuro-symbolic approach** that combines machine learning with constraint-based planning.
+- Improving how the system understands user interests and recommends attractions.
+- Developing an interactive interface for easier trip planning.
+- Improving hotel and starting-location selection.
+- Incorporating more accurate attraction information, including opening hours and availability.
+- Continuing to evaluate and improve itinerary quality and performance.
+
+## Project Status
+
+**Under active development.**
+
+MapOut currently provides a working Python command-line itinerary planner with CSP-based scheduling, travel estimates, automated tests, and evaluation tools. Future versions will focus on smarter recommendations and a more accessible user experience.
