@@ -53,7 +53,7 @@ def get_route_matrix(attractions, transport_mode, starting_point=None):
     api_key = os.getenv('ORS_API_KEY')
     if not api_key:
         raise ValueError('ORS_API_KEY is missing')
-    url = f'https://api.openrouteservice.org/v2/matrix/{PROFILES[transport_mode]}'
+    url = f'https://api.heigit.org/openrouteservice/v2/matrix/{PROFILES[transport_mode]}'
     payload = json.dumps({
         'locations': coordinates,
         'metrics': ['distance', 'duration'],

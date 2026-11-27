@@ -90,7 +90,7 @@ def find_starting_location(query, destination):
     })
 
     request = Request(
-        f"https://api.openrouteservice.org/geocode/search?{params}",
+        f"https://api.heigit.org/pelias/v1/search?{params}",
         headers={"Accept": "application/json"},
     )
 
