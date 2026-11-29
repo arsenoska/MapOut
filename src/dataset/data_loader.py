@@ -1,9 +1,10 @@
+
 import csv
 from pathlib import Path
 
 
 # Find the attractions dataset inside the data folder
-DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "attractions.csv"
+DATA_PATH = Path(__file__).resolve().parents[2] / "data" / "attractions.csv"
 
 
 def load_attractions():

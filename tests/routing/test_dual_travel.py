@@ -1,11 +1,11 @@
 """New Week 8 dual-mode output tests (offline)."""
 import unittest
 from unittest.mock import patch
-from src.csp_planner import generate_csp_itinerary
+from src.planning.csp_planner import generate_csp_itinerary
 
 
 class DualTravelTests(unittest.TestCase):
-    @patch('src.csp_planner.get_route_matrix')
+    @patch('src.planning.csp_planner.get_route_matrix')
     def test_both_times_shown_and_walking_used_for_daily_limit(self, matrix):
         def fake(attractions, transport_mode, starting_point=None):
             if transport_mode == 'walking':
@@ -25,7 +25,7 @@ class DualTravelTests(unittest.TestCase):
         self.assertEqual(day['stop_legs'][1]['walking_minutes'], 12)
         self.assertEqual(day['stop_legs'][1]['driving_minutes'], 4)
 
-    @patch('src.csp_planner.get_route_matrix')
+    @patch('src.planning.csp_planner.get_route_matrix')
     def test_no_hotel_works_and_no_driving_route_is_graceful(self, matrix):
         def fake(attractions, transport_mode, starting_point=None):
             return {'durations': [[0, 9], [9, 0]] if transport_mode == 'walking' else [[0, None], [None, 0]],

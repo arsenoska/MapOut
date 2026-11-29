@@ -1,6 +1,6 @@
-from src.data_loader import load_attractions
-from src.validator import validate_attractions
-from src.planner import generate_itinerary
+from src.dataset.data_loader import load_attractions
+from src.dataset.validator import validate_attractions
+from src.planning.planner import generate_itinerary
 
 
 # Display the generated itinerary for testing

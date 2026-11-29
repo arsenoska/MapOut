@@ -1,6 +1,6 @@
 
-from src.data_loader import load_attractions
-from src.route_matrix import get_route_matrix
+from src.dataset.data_loader import load_attractions
+from src.routing.route_matrix import get_route_matrix
 
 
 # Load MapOut attractions

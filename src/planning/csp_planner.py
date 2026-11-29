@@ -1,5 +1,5 @@
 import math
-from src.route_matrix import get_route_matrix
+from src.routing.route_matrix import get_route_matrix
 
 
 MAX_CSP_CANDIDATES = 20
@@ -7,6 +7,10 @@ BEAM_WIDTH = 80
 MAX_SEARCH_NODES = 15000
 MAX_WALK_BETWEEN_STOPS = 40.0
 EPSILON = 1e-7
+
+NEURAL_RELEVANCE_WEIGHT = 40.0
+INTEREST_COVERAGE_WEIGHT = 25.0
+MIN_RELEVANCE = 0.65
 
 
 def generate_csp_itinerary(
@@ -18,8 +22,13 @@ def generate_csp_itinerary(
     starting_point=None,
     transport_mode="walking",
     max_transfer_minutes=None,
+    use_neural=False,
+    min_relevance=MIN_RELEVANCE,
 ):
     """Generate a multi-day itinerary without budget constraints."""
+
+    if not 0 <= min_relevance <= 1:
+        raise ValueError("Relevance threshold must be between 0 and 1.")
 
     if days <= 0 or minutes_per_day <= 0:
         raise ValueError("Days and sightseeing time must be positive.")
@@ -28,7 +37,6 @@ def generate_csp_itinerary(
         if not math.isfinite(float(max_transfer_minutes)) or max_transfer_minutes <= 0:
             raise ValueError("Invalid maximum transfer time.")
 
-    # Keep the existing optional argument for compatibility.
     # Walking remains the conservative scheduling estimate.
     transfer_limit = (
         float(max_transfer_minutes)
@@ -42,7 +50,7 @@ def generate_csp_itinerary(
         if str(value).strip()
     }
 
-    if not interests:
+    if not interests and not use_neural:
         raise ValueError("Choose at least one interest.")
 
     if starting_point is not None:
@@ -60,15 +68,18 @@ def generate_csp_itinerary(
         ):
             raise ValueError("Invalid starting location.")
 
-    # STEP 1: Filter by destination, interests, duration, and coordinates.
-    # Attraction admission prices are deliberately ignored.
+    # STEP 1: Filter by destination, interests, relevance,
+    # duration, and coordinates.
+
     suitable = []
 
     for attraction in attractions:
+
         if str(attraction.get("city", "")).strip().lower() != destination.lower():
             continue
 
         categories = attraction.get("categories", [])
+
         if isinstance(categories, str):
             categories = categories.split("|")
 
@@ -77,8 +88,25 @@ def generate_csp_itinerary(
             for category in categories
         )
 
-        if not matches:
-            continue
+        if use_neural:
+
+            if "_best_interest_score" not in attraction:
+                raise ValueError(
+                    "Neural mode requires ranked recommendations."
+                )
+
+            # Apply relevance filtering only when positive
+            # interests exist.
+            if (
+                interests
+                and attraction["_best_interest_score"] < min_relevance
+            ):
+                continue
+
+        else:
+
+            if not matches:
+                continue
 
         try:
             duration = int(attraction["visit_duration_min"])
@@ -99,22 +127,36 @@ def generate_csp_itinerary(
         item = attraction.copy()
         item["_duration"] = duration
         item["_interest_matches"] = len(matches)
+
         suitable.append(item)
 
     matching_count = len(suitable)
 
-    suitable.sort(
-        key=lambda item: (
-            -item["_interest_matches"],
-            item["_duration"],
-            str(item.get("name", "")).lower(),
+    if use_neural:
+
+        suitable.sort(
+            key=lambda item: (
+                item["_balanced_rank"],
+                item["_duration"],
+                str(item.get("name", "")).lower(),
+            )
         )
-    )
+
+    else:
+
+        suitable.sort(
+            key=lambda item: (
+                -item["_interest_matches"],
+                item["_duration"],
+                str(item.get("name", "")).lower(),
+            )
+        )
 
     suitable = suitable[:MAX_CSP_CANDIDATES]
     n = len(suitable)
 
     def empty_day():
+
         return {
             "attractions": [],
             "stop_legs": [],
@@ -127,6 +169,7 @@ def generate_csp_itinerary(
         }
 
     def empty_result():
+
         return {
             "days": [empty_day() for _ in range(days)],
             "starting_point": starting_point,
@@ -146,30 +189,48 @@ def generate_csp_itinerary(
         return empty_result()
 
     # STEP 2: Retrieve walking and driving matrices.
+
     walking = get_route_matrix(
-        suitable, "walking", starting_point=starting_point
+        suitable,
+        "walking",
+        starting_point=starting_point
     )
+
     driving = get_route_matrix(
-        suitable, "driving", starting_point=starting_point
+        suitable,
+        "driving",
+        starting_point=starting_point
     )
 
     offset = 1 if starting_point is not None else 0
 
     def matrix_value(matrix, field, row, column):
+
         try:
             value = matrix[field][row][column]
+
             if value is None:
                 return None
+
             value = float(value)
+
             if math.isfinite(value) and value >= 0:
                 return value
+
         except (KeyError, IndexError, TypeError, ValueError):
             pass
+
         return None
 
     def travel(matrix, first, second):
-        minutes = matrix_value(matrix, "durations", first, second)
-        distance = matrix_value(matrix, "distances", first, second)
+
+        minutes = matrix_value(
+            matrix, "durations", first, second
+        )
+
+        distance = matrix_value(
+            matrix, "distances", first, second
+        )
 
         if minutes is None or distance is None:
             return None
@@ -177,42 +238,79 @@ def generate_csp_itinerary(
         return minutes, distance
 
     def walking_leg(a, b):
-        return travel(walking, a + offset, b + offset)
+
+        return travel(
+            walking,
+            a + offset,
+            b + offset
+        )
 
     def hotel_leg(index):
+
         if starting_point is None:
             return (0.0, 0.0)
-        return travel(walking, 0, index + offset)
+
+        return travel(
+            walking,
+            0,
+            index + offset
+        )
 
     # STEP 3: Identify nearby attractions.
+
     neighbors = [[] for _ in range(n)]
 
     for i in range(n):
+
         for j in range(n):
+
             if i == j:
                 continue
 
             leg = walking_leg(i, j)
+
             if leg is not None and leg[0] <= transfer_limit:
                 neighbors[i].append(j)
 
-    connected = [i for i in range(n) if neighbors[i]]
+    connected = [
+        i for i in range(n)
+        if neighbors[i]
+    ]
 
     # Preserve the earlier proximity-grouping behavior.
-    candidates = connected if len(connected) >= 2 else list(range(n))
+    candidates = (
+        connected if len(connected) >= 2
+        else list(range(n))
+    )
 
     def priority(index):
+
         nearby_times = sorted(
             walking_leg(index, j)[0]
             for j in neighbors[index]
         )
 
         nearby_score = (
-            sum(nearby_times[:3]) if nearby_times else 10000
+            sum(nearby_times[:3])
+            if nearby_times else 10000
         )
 
         first_leg = hotel_leg(index)
-        start_time = first_leg[0] if first_leg is not None else 10000
+
+        start_time = (
+            first_leg[0]
+            if first_leg is not None else 10000
+        )
+
+        if use_neural:
+
+            return (
+                suitable[index]["_balanced_rank"],
+                -len(neighbors[index]),
+                nearby_score,
+                start_time if starting_point is not None else 0,
+                suitable[index]["_duration"],
+            )
 
         return (
             -len(neighbors[index]),
@@ -225,13 +323,19 @@ def generate_csp_itinerary(
     candidates.sort(key=priority)
 
     # STEP 4: Validate daily routes.
+
     def route_metrics(route):
+
         if not route:
             return (0, 0.0, 0.0)
 
-        visiting = sum(suitable[i]["_duration"] for i in route)
+        visiting = sum(
+            suitable[i]["_duration"]
+            for i in route
+        )
 
         first_leg = hotel_leg(route[0])
+
         if first_leg is None:
             return None
 
@@ -239,6 +343,7 @@ def generate_csp_itinerary(
         distance = first_leg[1]
 
         for a, b in zip(route, route[1:]):
+
             leg = walking_leg(a, b)
 
             if leg is None or leg[0] > transfer_limit:
@@ -253,25 +358,62 @@ def generate_csp_itinerary(
         return visiting, traveling, distance
 
     # STEP 5: Score feasible itineraries.
+
     def state_score(routes):
+
         selected = [
             index
             for route in routes
             for index in route
         ]
 
-        metrics = [route_metrics(route) for route in routes]
+        metrics = [
+            route_metrics(route)
+            for route in routes
+        ]
 
         if any(metric is None for metric in metrics):
             return float("-inf")
 
-        walking_minutes = sum(metric[1] for metric in metrics)
+        walking_minutes = sum(
+            metric[1]
+            for metric in metrics
+        )
+
         daily_loads = [
             metric[0] + metric[1]
             for metric in metrics
         ]
 
         imbalance = max(daily_loads) - min(daily_loads)
+
+        if use_neural:
+
+            relevance = sum(
+                suitable[index]["_best_interest_score"]
+                for index in selected
+            )
+
+            covered_interests = set()
+
+            for index in selected:
+
+                scores = suitable[index].get(
+                    "_interest_scores", {}
+                )
+
+                for interest, score in scores.items():
+
+                    if score >= min_relevance:
+                        covered_interests.add(interest)
+
+            return (
+                100 * len(selected)
+                + NEURAL_RELEVANCE_WEIGHT * relevance
+                + INTEREST_COVERAGE_WEIGHT * len(covered_interests)
+                - 0.6 * walking_minutes
+                - 0.08 * imbalance
+            )
 
         relevance = sum(
             suitable[index]["_interest_matches"]
@@ -286,25 +428,32 @@ def generate_csp_itinerary(
         )
 
     # STEP 6: Bounded beam search.
-    # States now contain routes only, with no budget or cost tracking.
-    initial_routes = tuple(() for _ in range(days))
+
+    initial_routes = tuple(
+        () for _ in range(days)
+    )
+
     beam = [initial_routes]
 
     nodes = 0
     search_limit_reached = False
 
     for candidate in candidates:
+
         next_states = list(beam)
 
         for routes in beam:
+
             if nodes >= MAX_SEARCH_NODES:
                 search_limit_reached = True
                 break
 
             for day_index in range(days):
+
                 old_route = routes[day_index]
 
                 for position in range(len(old_route) + 1):
+
                     if nodes >= MAX_SEARCH_NODES:
                         search_limit_reached = True
                         break
@@ -322,7 +471,10 @@ def generate_csp_itinerary(
 
                     new_routes = list(routes)
                     new_routes[day_index] = new_route
-                    next_states.append(tuple(new_routes))
+
+                    next_states.append(
+                        tuple(new_routes)
+                    )
 
                 if search_limit_reached:
                     break
@@ -331,7 +483,10 @@ def generate_csp_itinerary(
                 break
 
         # Remove duplicate routes and retain the best states.
-        unique_states = list(dict.fromkeys(next_states))
+
+        unique_states = list(
+            dict.fromkeys(next_states)
+        )
 
         beam = sorted(
             unique_states,
@@ -342,32 +497,51 @@ def generate_csp_itinerary(
         if search_limit_reached:
             break
 
-    best_routes = max(beam, key=state_score)
+    best_routes = max(
+        beam,
+        key=state_score
+    )
 
     # STEP 7: Format daily results.
+
     def format_day(route):
+
         if not route:
             return empty_day()
 
         visiting, traveling, distance = route_metrics(route)
+
         stop_legs = []
 
         for position, index in enumerate(route):
+
             if position == 0:
+
                 if starting_point is not None:
+
                     from_index = 0
                     walking_info = hotel_leg(index)
+
                     from_name = starting_point.get(
                         "name", "Starting point"
                     )
+
                 else:
+
                     from_index = None
                     walking_info = None
                     from_name = None
+
             else:
+
                 previous = route[position - 1]
+
                 from_index = previous + offset
-                walking_info = walking_leg(previous, index)
+
+                walking_info = walking_leg(
+                    previous, index
+                )
+
                 from_name = suitable[previous]["name"]
 
             to_index = index + offset
@@ -379,19 +553,24 @@ def generate_csp_itinerary(
             )
 
             stop_legs.append({
+
                 "from": from_name,
+
                 "walking_minutes": (
                     round(walking_info[0], 1)
                     if walking_info is not None else None
                 ),
+
                 "driving_minutes": (
                     round(driving_info[0], 1)
                     if driving_info is not None else None
                 ),
+
                 "walking_distance_km": (
                     round(walking_info[1], 2)
                     if walking_info is not None else None
                 ),
+
                 "driving_distance_km": (
                     round(driving_info[1], 2)
                     if driving_info is not None else None
@@ -401,37 +580,76 @@ def generate_csp_itinerary(
         first_leg = hotel_leg(route[0])
 
         return {
-            "attractions": [suitable[i] for i in route],
+
+            "attractions": [
+                suitable[i] for i in route
+            ],
+
             "stop_legs": stop_legs,
+
             "visit_minutes": visiting,
+
             "travel_minutes": round(traveling, 1),
-            "minutes": round(visiting + traveling, 1),
+
+            "minutes": round(
+                visiting + traveling, 1
+            ),
+
             "distance_km": round(distance, 2),
-            "start_travel_minutes": round(first_leg[0], 1),
-            "start_distance_km": round(first_leg[1], 2),
+
+            "start_travel_minutes": round(
+                first_leg[0], 1
+            ),
+
+            "start_distance_km": round(
+                first_leg[1], 2
+            ),
         }
 
-    daily = [format_day(route) for route in best_routes]
+    daily = [
+        format_day(route)
+        for route in best_routes
+    ]
 
     return {
+
         "days": daily,
+
         "starting_point": starting_point,
+
         "transport_mode": "walking",
+
         "total_attractions": sum(
-            len(day["attractions"]) for day in daily
+            len(day["attractions"])
+            for day in daily
         ),
+
         "total_visit_minutes": sum(
-            day["visit_minutes"] for day in daily
+            day["visit_minutes"]
+            for day in daily
         ),
+
         "total_travel_minutes": round(
-            sum(day["travel_minutes"] for day in daily), 1
+            sum(
+                day["travel_minutes"]
+                for day in daily
+            ), 1
         ),
+
         "total_distance_km": round(
-            sum(day["distance_km"] for day in daily), 2
+            sum(
+                day["distance_km"]
+                for day in daily
+            ), 2
         ),
+
         "total_matching_attractions": matching_count,
+
         "csp_candidates_considered": n,
+
         "candidate_limit_applied": matching_count > n,
+
         "search_limit_reached": search_limit_reached,
+
         "search_nodes_explored": nodes,
     }

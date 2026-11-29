@@ -1,5 +1,5 @@
-from src.data_loader import load_attractions
-from src.validator import validate_attractions
+from src.dataset.data_loader import load_attractions
+from src.dataset.validator import validate_attractions
 
 
 # Load attractions from the CSV file

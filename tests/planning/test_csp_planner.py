@@ -4,7 +4,7 @@
 import unittest
 from unittest.mock import patch
 
-from src.csp_planner import generate_csp_itinerary
+from src.planning.csp_planner import generate_csp_itinerary
 
 
 class CSPPlannerTests(unittest.TestCase):
@@ -82,7 +82,7 @@ class CSPPlannerTests(unittest.TestCase):
             minutes_per_day=minutes_per_day,
         )
 
-    @patch("src.csp_planner.get_route_matrix")
+    @patch("src.planning.csp_planner.get_route_matrix")
     def test_destination_and_interests(self, mock_matrix):
         mock_matrix.side_effect = self.fake_matrix
 
@@ -102,7 +102,7 @@ class CSPPlannerTests(unittest.TestCase):
                     )
                 )
 
-    @patch("src.csp_planner.get_route_matrix")
+    @patch("src.planning.csp_planner.get_route_matrix")
     def test_daily_time_limit(self, mock_matrix):
         mock_matrix.side_effect = self.fake_matrix
 
@@ -111,7 +111,7 @@ class CSPPlannerTests(unittest.TestCase):
         for day in result["days"]:
             self.assertLessEqual(day["minutes"], 130.01)
 
-    @patch("src.csp_planner.get_route_matrix")
+    @patch("src.planning.csp_planner.get_route_matrix")
     def test_no_duplicate_attractions(self, mock_matrix):
         mock_matrix.side_effect = self.fake_matrix
 
@@ -125,7 +125,7 @@ class CSPPlannerTests(unittest.TestCase):
 
         self.assertEqual(len(selected_ids), len(set(selected_ids)))
 
-    @patch("src.csp_planner.get_route_matrix")
+    @patch("src.planning.csp_planner.get_route_matrix")
     def test_prices_do_not_affect_selection(self, mock_matrix):
         mock_matrix.side_effect = self.fake_matrix
 
@@ -141,7 +141,7 @@ class CSPPlannerTests(unittest.TestCase):
         self.assertEqual(selected_ids, {"1", "2", "3"})
         self.assertNotIn("total_cost", result)
 
-    @patch("src.csp_planner.get_route_matrix")
+    @patch("src.planning.csp_planner.get_route_matrix")
     def test_walking_and_driving_estimates(self, mock_matrix):
         mock_matrix.side_effect = self.fake_matrix
 
@@ -155,7 +155,7 @@ class CSPPlannerTests(unittest.TestCase):
             self.assertEqual(leg["walking_minutes"], 10)
             self.assertEqual(leg["driving_minutes"], 4)
 
-    @patch("src.csp_planner.get_route_matrix")
+    @patch("src.planning.csp_planner.get_route_matrix")
     def test_transfer_limit(self, mock_matrix):
         def long_transfer_matrix(attractions, transport_mode, starting_point=None):
             n = len(attractions)
@@ -180,7 +180,7 @@ class CSPPlannerTests(unittest.TestCase):
         # walking transfer exceeds the default 40-minute limit.
         self.assertEqual(result["total_attractions"], 1)
 
-    @patch("src.csp_planner.get_route_matrix")
+    @patch("src.planning.csp_planner.get_route_matrix")
     def test_empty_result_when_no_interests_match(self, mock_matrix):
         result = self.generate(interests=["Adventure"])
 

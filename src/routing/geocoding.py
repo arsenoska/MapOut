@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 
 from dotenv import load_dotenv
 
-load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
 
 # Approximate city centers, used only to validate search results.

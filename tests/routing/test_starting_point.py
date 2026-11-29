@@ -6,8 +6,8 @@ import json
 import unittest
 from unittest.mock import patch
 
-from src.csp_planner import generate_csp_itinerary
-from src.geocoding import find_starting_location
+from src.planning.csp_planner import generate_csp_itinerary
+from src.routing.geocoding import find_starting_location
 
 
 class StartingPointTests(unittest.TestCase):
@@ -60,7 +60,7 @@ class StartingPointTests(unittest.TestCase):
             "distances": [[0, 1], [1, 0]],
         }
 
-    @patch("src.csp_planner.get_route_matrix")
+    @patch("src.planning.csp_planner.get_route_matrix")
     def test_start_is_included_in_daily_travel(self, mock_matrix):
         mock_matrix.side_effect = self.fake_matrix
 
@@ -82,7 +82,7 @@ class StartingPointTests(unittest.TestCase):
         self.assertEqual(day["minutes"], 135)
         self.assertEqual(day["distance_km"], 1.5)
 
-    @patch("src.csp_planner.get_route_matrix")
+    @patch("src.planning.csp_planner.get_route_matrix")
     def test_no_hotel_still_works(self, mock_matrix):
         mock_matrix.side_effect = self.fake_matrix
 
@@ -100,7 +100,7 @@ class StartingPointTests(unittest.TestCase):
         self.assertEqual(day["start_travel_minutes"], 0)
         self.assertEqual(day["travel_minutes"], 10)
 
-    @patch("src.csp_planner.get_route_matrix")
+    @patch("src.planning.csp_planner.get_route_matrix")
     def test_far_hotel_does_not_automatically_exclude_first_stop(
         self, mock_matrix
     ):
@@ -129,7 +129,7 @@ class StartingPointTests(unittest.TestCase):
         self.assertEqual(result["total_attractions"], 2)
         self.assertGreater(result["days"][0]["travel_minutes"], 0)
 
-    @patch("src.csp_planner.get_route_matrix")
+    @patch("src.planning.csp_planner.get_route_matrix")
     def test_hotel_travel_counts_toward_daily_limit(self, mock_matrix):
         mock_matrix.return_value = {
             "durations": [
@@ -160,8 +160,8 @@ class StartingPointTests(unittest.TestCase):
 
 class GeocodingTests(unittest.TestCase):
 
-    @patch("src.geocoding.urlopen")
-    @patch("src.geocoding.os.getenv", return_value="test-key")
+    @patch("src.routing.geocoding.urlopen")
+    @patch("src.routing.geocoding.os.getenv", return_value="test-key")
     def test_hotel_name_is_converted_to_coordinates(
         self, _key, mock_open
     ):
