@@ -1,0 +1,15 @@
+Test ID,Test Case,Input or Condition,Expected Result,Actual Result,Status
+T01,Normal Itinerary,"Test City; History and Culture; 10 EUR; 120 min","IDs 1 and 3; 8 EUR; 105 min","IDs 1 and 3; 8 EUR; 105 min",PASS
+T02,Missing Cost,"Test City; Nature; 10 EUR; 120 min; missing cost for ID 5","ID 5 retained with unknown cost but excluded from itinerary; ID 2 selected; 0 EUR; 30 min","ID 5 retained with unknown cost but excluded from itinerary; ID 2 selected; 0 EUR; 30 min",PASS
+T03,Invalid Duration,"ID 6 with zero visit duration","Record rejected","Record rejected",PASS
+T04,Duplicate ID,"Two records with ID 3","Only one record with ID 3 retained","Only one record with ID 3 retained",PASS
+T05,Destination Filtering,"Green City; Nature; 10 EUR; 120 min","IDs 10 and 11; 2 EUR; 105 min","IDs 10 and 11; 2 EUR; 105 min",PASS
+T06,Budget Constraint,"Test City; Food; 10 EUR; 120 min","Empty itinerary; 0 EUR; 0 min","Empty itinerary; 0 EUR; 0 min",PASS
+T07,Time Constraint,"Test City; Adventure; 10 EUR; 120 min","Empty itinerary; 0 EUR; 0 min","Empty itinerary; 0 EUR; 0 min",PASS
+T08,No Matching Interests,"Test City; Music; 20 EUR; 120 min","Empty itinerary; 0 EUR; 0 min","Empty itinerary; 0 EUR; 0 min",PASS
+T09,Zero Budget,"Test City; Nature; 0 EUR; 120 min","ID 2; 0 EUR; 30 min","ID 2; 0 EUR; 30 min",PASS
+T10,Exact Budget Limit,"Test City; Food; 15 EUR; 120 min","ID 8; 15 EUR; 60 min","ID 8; 15 EUR; 60 min",PASS
+T11,Exact Time Limit,"Test City; Adventure; 10 EUR; 240 min","ID 7; 0 EUR; 240 min","ID 7; 0 EUR; 240 min",PASS
+T12,Multiple Matching Categories,"Test City; History and Museum; 30 EUR; 300 min","IDs 1 and 3 without duplicates; 8 EUR; 105 min","IDs 1 and 3 without duplicates; 8 EUR; 105 min",PASS
+
+

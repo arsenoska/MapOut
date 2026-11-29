@@ -1,0 +1,23 @@
+id,name,city,region,categories,latitude,longitude,estimated_cost_eur,visit_duration_min,availability,source
+1,Test History Museum,Test City,Test Region,History|Museum,41.10,21.10,5,60,Year-round,Synthetic test data
+2,Test City Park,Test City,Test Region,Nature|Relaxation,41.11,21.11,0,30,Year-round,Synthetic test data
+3,Test Fortress,Test City,Test Region,History|Culture,41.12,21.12,3,45,Year-round,Synthetic test data
+4,Test Art Gallery,Test City,Test Region,Art|Culture,41.13,21.13,4,40,Year-round,Synthetic test data
+5,Test Lake,Test City,Test Region,Nature,41.14,21.14,,60,Year-round,Synthetic test data
+6,Test Monument,Test City,Test Region,History,41.15,21.15,0,0,Year-round,Synthetic test data
+3,Test Fortress,Test City,Test Region,History|Culture,41.12,21.12,3,45,Year-round,Synthetic test data
+7,Test Mountain,Test City,Test Region,Nature|Adventure,41.16,21.16,0,240,Year-round,Synthetic test data
+8,Test Restaurant,Test City,Test Region,Food,41.17,21.17,15,60,Year-round,Synthetic test data
+9,Test Shopping Centre,Test City,Test Region,Shopping|Entertainment,41.18,21.18,0,90,Year-round,Synthetic test data
+10,Test Botanical Garden,Green City,Green Region,Nature|Relaxation,41.30,21.30,2,45,Year-round,Synthetic test data
+11,Test Waterfall,Green City,Green Region,Nature|Adventure,41.31,21.31,0,60,Year-round,Synthetic test data
+12,Test Adventure Park,Green City,Green Region,Adventure|Family,41.32,21.32,12,120,Year-round,Synthetic test data
+13,Test Archaeological Site,Green City,Green Region,History|Archaeology,41.33,21.33,4,60,Year-round,Synthetic test data
+14,Test Cultural Centre,Green City,Green Region,Culture|Art,41.34,21.34,3,45,Year-round,Synthetic test data
+15,Test Beach,Blue City,Blue Region,Beach|Relaxation,41.50,21.50,0,90,Seasonal,Synthetic test data
+16,Test Maritime Museum,Blue City,Blue Region,History|Museum,41.51,21.51,6,60,Year-round,Synthetic test data
+17,Test Traditional Restaurant,Blue City,Blue Region,Food|Culture,41.52,21.52,10,60,Year-round,Synthetic test data
+18,Test Music Hall,Blue City,Blue Region,Music|Entertainment,41.53,21.53,8,90,Year-round,Synthetic test data
+19,Test Waterfront Park,Blue City,Blue Region,Nature|Family,41.54,21.54,0,30,Year-round,Synthetic test data
+
+
