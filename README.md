@@ -2,7 +2,7 @@
 
 MapOut is a Python-based travel planning project designed to help users explore **North Macedonia** and create personalized itineraries based on their interests, destination, and available time.
 
-The goal of MapOut is to make travel planning easier by recommending suitable attractions and organizing them into practical daily schedules. Instead of simply listing places to visit, MapOut considers travel time, distances, and scheduling constraints when building an itinerary.
+The goal of MapOut is to make travel planning easier by recommending suitable attractions and organizing them into practical daily schedules. Instead of simply listing places to visit, MapOut considers user preferences, travel time, distances, and scheduling constraints when building an itinerary.
 
 The project is being developed as part of the **Introduction to Artificial Intelligence** course.
 
@@ -11,39 +11,77 @@ The project is being developed as part of the **Introduction to Artificial Intel
 MapOut aims to:
 
 - Recommend attractions that match the user's interests.
+- Understand user preferences expressed in natural language.
 - Create personalized itineraries for different destinations in North Macedonia.
 - Organize attractions across multiple days based on available time.
 - Consider travel time and distance between attractions.
 - Support different transportation options.
-- Develop more intelligent recommendations by combining machine learning with constraint-based planning.
+- Combine neural recommendations with constraint-based itinerary planning.
 
 ## Current Features
 
-### Personalized Attraction Selection
+### Personalized Attraction Recommendations
 
-Users can choose a destination, interests, number of days, and available hours per day. MapOut uses this information to select relevant attractions from its dataset.
+Users can choose a destination, number of days, available hours per day, and personal interests.
 
-### Constraint-Based Itinerary Planning
+MapOut supports three ways of entering interests:
 
-MapOut uses a **Constraint Satisfaction Problem (CSP)-based approach** to generate itineraries while considering:
+- Selecting predefined attraction categories.
+- Describing interests in natural language.
+- Combining predefined categories with natural language preferences.
+
+### Neural Recommendation System
+
+MapOut uses the pretrained **all-MiniLM-L6-v2** sentence transformer model to understand user interests and recommend relevant attractions.
+
+The recommendation system uses:
+
+- Sentence embeddings to represent attractions and user preferences.
+- Cosine similarity to measure semantic relevance.
+- Hybrid scoring that combines attraction similarity with category relevance.
+- Embedding caching to avoid unnecessary calculations.
+- Relevance thresholds to filter unsuitable recommendations.
+
+### Preference Understanding and Filtering
+
+Users can describe what they would like to visit and what they would prefer to avoid.
+
+For example:
+
+> I enjoy history and nature, but I don't want to visit churches or monasteries.
+
+MapOut separates positive and negative preferences, identifies individual interests, and excludes attractions that match unwanted preferences.
+
+The system also supports multiple-interest recommendations, basic typo handling for exclusions, and detection of interests for which the current dataset has insufficient matches.
+
+### Neuro-Symbolic Itinerary Planning
+
+MapOut combines neural attraction recommendations with a **Constraint Satisfaction Problem (CSP)-based planner**.
+
+The neural component identifies relevant attractions, while the symbolic planning component organizes them into feasible daily itineraries.
+
+The planner considers:
 
 - Available time each day.
 - Estimated attraction visit durations.
 - Travel time between locations.
 - Attraction relevance to user interests.
+- Coverage of multiple interests.
 - Distribution of activities across multiple days.
 
-The planner uses a bounded heuristic search to find suitable itineraries, rather than guaranteeing a globally optimal solution.
+The planner uses a bounded heuristic search rather than guaranteeing a globally optimal solution.
 
 ### Walking and Driving Estimates
 
-MapOut integrates **OpenRouteService** to calculate estimated walking and driving routes between attractions.
+MapOut integrates **OpenRouteService** to calculate estimated walking and driving times and distances between attractions.
 
-Walking time is currently included in the daily scheduling calculations to help keep itineraries within the user's available hours.
+Walking time is currently included in the daily scheduling calculations to help keep itineraries within the user's available hours. Driving estimates are also provided for comparison.
 
 ### Hotel Starting Location
 
-Users can provide a hotel or starting location. MapOut can estimate the journey from that location to the first attraction of each day.
+Users can provide a hotel or starting location. MapOut uses geocoding to search for the location and allows users to confirm it before generating the itinerary.
+
+The journey from the starting location to the first attraction of each day is included in the planning calculations.
 
 ### Attraction Dataset
 
@@ -51,64 +89,158 @@ The project currently includes **114 validated attractions** from destinations a
 
 The dataset contains attraction categories, coordinates, estimated visit durations, and other available information.
 
+An additional dataset containing over 7,000 detailed place records has been collected using the **OpenTripMap API**.
+
+The collected data is being reviewed, filtered, and prepared for future integration into MapOut. The current recommendation and planning systems continue to use the original validated dataset.
+
 ## Technologies Used
 
 - **Python** – main programming language
+- **Sentence Transformers** – semantic understanding and attraction recommendations
+- **all-MiniLM-L6-v2** – pretrained sentence embedding model
+- **NumPy** – embedding calculations and similarity scoring
 - **Constraint Satisfaction and heuristic search** – itinerary generation
-- **OpenRouteService API** – travel routes, times, and distances
+- **OpenRouteService API** – travel times and distances
+- **OpenTripMap API** – attraction data collection
 - **Geocoding** – searching for hotel and starting locations
-- **CSV** – attraction dataset
+- **CSV and JSON** – attraction datasets and collected data
 - **Python unittest** – automated testing
+- **Git and GitHub** – version control and project development
+
+## Project Structure
+
+The project is organized into separate modules based on their responsibilities.
+
+| Directory | Description |
+|---|---|
+| `data/` | Attraction datasets, raw API data, and geographical boundaries |
+| `src/dataset/` | Dataset loading and validation |
+| `src/recommendation/` | Neural recommendations and preference processing |
+| `src/planning/` | Baseline and CSP itinerary planners |
+| `src/routing/` | Geocoding and route calculations |
+| `scripts/` | Dataset collection and processing scripts |
+| `tests/` | Component tests and validation scenarios |
+| `evaluation/` | Benchmarks, experiments, and comparison results |
+| `reports/` | Weekly project reports |
+| `evidence/` | Screenshots documenting project development |
 
 ## Running the Project
 
 Clone the repository and open it in your Python development environment.
 
-Configure the required OpenRouteService API key in your local `.env` file. API keys should never be committed to GitHub.
+Install the required dependencies:
 
-Run the current command-line application:
+```bash
+python -m pip install -r requirements.txt
+```
+
+Create a local `.env` file in the project root and configure the required OpenRouteService API key:
+
+```env
+ORS_API_KEY=your_api_key
+```
+
+API keys should never be committed to GitHub.
+
+Run the command-line application:
 
 ```bash
 python main.py
 ```
 
-Follow the prompts to enter your travel preferences and generate an itinerary.
+The sentence transformer model may need to be downloaded during the first execution.
+
+Follow the prompts to select your destination, available days, sightseeing hours, interests, and optional starting location.
+
+MapOut will generate recommendations and organize suitable attractions into a personalized itinerary.
 
 ## Testing and Evaluation
 
-MapOut includes automated tests and fixed evaluation scenarios to check itinerary quality and planning constraints.
+MapOut includes automated tests, component validation scripts, and fixed evaluation scenarios to check recommendation quality and planning constraints.
 
-Run the automated tests:
+### Automated Tests
+
+Run the unittest-based tests:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Run the CSP benchmarks:
+Additional recommendation tests can be executed individually:
 
 ```bash
-python -m tests.benchmark_csp
+python -m tests.recommendation.test_interest_detection
+python -m tests.recommendation.test_embedding_cache
+python -m tests.recommendation.test_preference_parser
+python -m tests.recommendation.test_preference_filter
+python -m tests.recommendation.test_interest_extractor
+python -m tests.recommendation.test_hybrid_recommender
+python -m tests.recommendation.test_multi_interest_recommender
+python -m tests.recommendation.test_recommendation_pipeline
 ```
 
-Compare the original Week 5 planner with the current CSP planner:
+### CSP Benchmarks
+
+Run the CSP planner benchmarks:
 
 ```bash
-python -m evaluation.compare_planners
+python -m evaluation.planning.benchmark_csp
 ```
 
-The evaluation uses four fixed scenarios covering Ohrid, Skopje, and Bitola. It measures attraction selection, travel time, scheduling balance, and planner performance.
+### Hybrid Recommendation Evaluation
 
-The evaluation plan and comparison results are documented in the `evaluation/` folder.
+Compare different combinations of neural similarity and category relevance:
+
+```bash
+python -m evaluation.recommendation.evaluate_hybrid_weights
+```
+
+### Neuro-Symbolic Planner Evaluation
+
+Compare the original CSP planner with the neuro-symbolic planner:
+
+```bash
+python -m evaluation.neuro_symbolic.compare_planners
+```
+
+Evaluate different recommendation relevance thresholds:
+
+```bash
+python -m evaluation.neuro_symbolic.compare_planners --thresholds
+```
+
+### Evaluation Results
+
+The neuro-symbolic planner was evaluated using ten fixed scenarios across different destinations, interests, and exclusion preferences.
+
+The evaluation considers:
+
+- Attraction relevance.
+- Interest coverage.
+- Exclusion preference compliance.
+- Daily time constraints.
+- Travel time and distance.
+- Time utilization.
+- Duplicate attractions.
+- Execution time.
+
+The current neuro-symbolic planner generated feasible itineraries in all ten evaluation scenarios, with no detected exclusion violations, duplicate attractions, or daily time violations.
+
+Detailed experimental results, comparisons, and previous evaluation versions are available in the `evaluation/` folder.
 
 ## Current Limitations
 
 MapOut is still under development. Some current limitations include:
 
+- The current validated dataset contains a limited number of attractions.
+- Some user interests may not have enough suitable attractions in the selected destination.
+- Semantic recommendations may occasionally include less relevant attractions.
+- Preference extraction and exclusion filtering are rule-based and may not understand every natural language expression.
 - Admission prices are not available for every attraction, so the current CSP planner does not enforce a trip budget.
 - Hotel searches may return inaccurate locations.
 - Opening hours and seasonal availability are not yet fully considered.
+- Walking time is currently used for itinerary scheduling.
 - Daily schedules are not always evenly balanced.
-- Attraction matching currently relies mainly on predefined categories.
 - The CSP search is bounded and does not guarantee the best possible itinerary.
 
 ## Future Development
@@ -117,15 +249,21 @@ The long-term goal is to develop MapOut into a more intelligent and user-friendl
 
 Planned areas of development include:
 
-- Exploring a **neuro-symbolic approach** that combines machine learning with constraint-based planning.
-- Improving how the system understands user interests and recommends attractions.
-- Developing an interactive interface for easier trip planning.
+- Expanding and improving the validated attraction dataset.
+- Improving natural language understanding and recommendation accuracy.
+- Supporting additional transportation options in itinerary planning.
+- Developing an interactive user interface.
+- Visualizing attractions and suggested routes on interactive maps.
 - Improving hotel and starting-location selection.
 - Incorporating more accurate attraction information, including opening hours and availability.
-- Continuing to evaluate and improve itinerary quality and performance.
+- Continuing to evaluate and improve recommendation quality and planning performance.
 
 ## Project Status
 
 **Under active development.**
 
-MapOut currently provides a working Python command-line itinerary planner with CSP-based scheduling, travel estimates, automated tests, and evaluation tools. Future versions will focus on smarter recommendations and a more accessible user experience.
+MapOut currently provides a working Python command-line travel planner that combines neural attraction recommendations with constraint-based itinerary planning.
+
+The system supports predefined categories, natural language preferences, attraction exclusions, multiple-day itineraries, hotel starting locations, and walking and driving estimates.
+
+Future development will focus on expanding the attraction dataset, improving recommendation quality, and developing a more accessible and interactive user experience.
