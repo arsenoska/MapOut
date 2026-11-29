@@ -16,3 +16,6 @@ venv/
 
 # VS Code settings
 .vscode/
+
+# Neural embedding cache
+cache/

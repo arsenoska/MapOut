@@ -1,0 +1,5 @@
+python-dotenv
+numpy
+sentence-transformers==6.3.0
+aiohttp
+shapely
