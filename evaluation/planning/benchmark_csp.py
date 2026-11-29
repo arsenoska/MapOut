@@ -9,8 +9,8 @@ Requires the same ORS configuration as main.py.
 
 import time
 
-from src.data_loader import load_attractions
-from src.csp_planner import generate_csp_itinerary
+from src.dataset.data_loader import load_attractions
+from src.planning.csp_planner import generate_csp_itinerary
 
 
 SCENARIOS = [
