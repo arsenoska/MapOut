@@ -13,7 +13,7 @@ from src.recommendation.neural_recommender import (
 from src.recommendation.recommendation_pipeline import recommend_attractions
 
 
-def ask_positive_int(prompt):
+def ask_positive_int(prompt, max_value=None):
     """Ask for a positive whole number."""
 
     while True:
@@ -21,6 +21,9 @@ def ask_positive_int(prompt):
             value = int(input(prompt))
 
             if value > 0:
+                if max_value is not None and value > max_value:
+                    print(f"Please enter a number between 1 and {max_value}.")
+                    continue
                 return value
 
             print("Please enter a number greater than zero.")
@@ -187,7 +190,8 @@ def get_user_preferences(attractions):
     days = ask_positive_int("Number of days: ")
 
     hours = ask_positive_int(
-        "Available sightseeing hours per day: "
+        "Available sightseeing hours per day: ",
+        max_value=16
     )
 
     available_categories = get_available_categories(
@@ -578,6 +582,11 @@ def main():
 
     attractions = load_attractions()
 
+    if not attractions:
+        print("\nNo attractions are available in the dataset.")
+        print("Please check the dataset and try again.")
+        return
+
     preferences = get_user_preferences(attractions)
 
     try:
@@ -628,10 +637,21 @@ def main():
         # No suitable attractions found
         if not recommendations:
 
-            print(
-                f"\nNo matching attractions were found in "
-                f"{preferences['destination']} in our current dataset."
-            )
+            if (
+                recommendation_result["total_attractions"] > 0
+                and recommendation_result["allowed_count"] == 0
+            ):
+                print(
+                    f"\nAll available attractions in "
+                    f"{preferences['destination']} were excluded "
+                    f"based on your preferences."
+                )
+
+            else:
+                print(
+                    f"\nNo matching attractions were found in "
+                    f"{preferences['destination']} in our current dataset."
+                )
 
             print("You can:")
             print("  1. Change your interests")
