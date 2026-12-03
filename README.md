@@ -83,15 +83,41 @@ Users can provide a hotel or starting location. MapOut uses geocoding to search 
 
 The journey from the starting location to the first attraction of each day is included in the planning calculations.
 
+### Input Validation and Error Handling
+
+MapOut validates user input before generating recommendations and itineraries.
+
+The system handles:
+
+- Invalid or unsupported destinations.
+- Invalid numbers of travel days.
+- Daily sightseeing hours outside the supported range of 1–16 hours.
+- Invalid, empty, or duplicate attraction categories.
+- Empty natural language preferences.
+- Unsupported or contradictory user preferences.
+- Invalid or rejected hotel locations.
+- Insufficient time for itinerary generation.
+- Empty attraction datasets.
+- Routing service connection failures.
+
+The system provides informative messages and allows users to correct invalid input where appropriate.
+
 ### Attraction Dataset
 
 The project currently includes **114 validated attractions** from destinations across North Macedonia, including Ohrid, Skopje, Bitola, Tetovo, Gostivar, Mavrovo, Struga, and Kruševo.
 
 The dataset contains attraction categories, coordinates, estimated visit durations, and other available information.
 
-An additional dataset containing over 7,000 detailed place records has been collected using the **OpenTripMap API**.
+An expanded dataset is currently being developed using two main data sources:
 
-The collected data is being reviewed, filtered, and prepared for future integration into MapOut. The current recommendation and planning systems continue to use the original validated dataset.
+- **OpenTripMap API** – attraction data collection.
+- **OpenStreetMap (OSM)** – additional attraction discovery and improved geographical and category coverage.
+
+Initially, 11,013 place records were collected through OpenTripMap, of which 7,513 remained after geographical filtering.
+
+The expanded dataset is currently undergoing filtering, duplicate removal, geographical verification, destination assignment, and information enrichment.
+
+Until this process is completed, the recommendation and planning systems continue to use the original validated dataset.
 
 ## Technologies Used
 
@@ -102,6 +128,7 @@ The collected data is being reviewed, filtered, and prepared for future integrat
 - **Constraint Satisfaction and heuristic search** – itinerary generation
 - **OpenRouteService API** – travel times and distances
 - **OpenTripMap API** – attraction data collection
+- **OpenStreetMap (OSM)** – additional attraction data collection
 - **Geocoding** – searching for hotel and starting locations
 - **CSV and JSON** – attraction datasets and collected data
 - **Python unittest** – automated testing
@@ -114,6 +141,7 @@ The project is organized into separate modules based on their responsibilities.
 | Directory | Description |
 |---|---|
 | `data/` | Attraction datasets, raw API data, and geographical boundaries |
+| `assignments/` | Course assignments, test logs, and supporting evidence |
 | `src/dataset/` | Dataset loading and validation |
 | `src/recommendation/` | Neural recommendations and preference processing |
 | `src/planning/` | Baseline and CSP itinerary planners |
@@ -157,6 +185,40 @@ MapOut will generate recommendations and organize suitable attractions into a pe
 ## Testing and Evaluation
 
 MapOut includes automated tests, component validation scripts, and fixed evaluation scenarios to check recommendation quality and planning constraints.
+
+### Functional Prototype Testing
+
+The functional prototype was evaluated using 30 test scenarios covering normal, invalid, boundary, and exceptional conditions.
+
+The tests included:
+
+- Complete itinerary generation.
+- Destination and numerical input validation.
+- Attraction category validation.
+- Natural language preference processing.
+- Unsupported and contradictory interests.
+- Attraction exclusion filtering.
+- Hotel and starting-location selection.
+- Multi-day itinerary generation.
+- Insufficient sightseeing time.
+- Routing service failures.
+- Empty dataset handling.
+
+| Result | Number of Tests |
+|---|---:|
+| Passed on first execution | 28 |
+| Passed after corrections | 2 |
+| Remaining failed scenarios | 0 |
+| Total test scenarios | 30 |
+
+Two issues identified during testing were corrected:
+
+- Missing upper limit for daily sightseeing hours.
+- Missing handling of an empty attraction dataset.
+
+Both affected scenarios passed after the corrections.
+
+The test log and 21 supporting screenshots are available in the Week 3 functional prototype assignment folder.
 
 ### Automated Tests
 
@@ -228,6 +290,18 @@ The current neuro-symbolic planner generated feasible itineraries in all ten eva
 
 Detailed experimental results, comparisons, and previous evaluation versions are available in the `evaluation/` folder.
 
+## Security and Privacy
+
+MapOut currently operates as a local command-line application.
+
+- API keys are stored locally in a `.env` file and excluded from version control.
+- User input is validated before itinerary generation.
+- User accounts and authentication are not currently required.
+- The application does not currently maintain a user profile database.
+- External routing and geocoding services receive the location information required for their calculations.
+
+Generated itineraries should be treated as recommendations. Users should verify attraction availability, admission prices, opening hours, and travel conditions before travelling.
+
 ## Current Limitations
 
 MapOut is still under development. Some current limitations include:
@@ -242,6 +316,10 @@ MapOut is still under development. Some current limitations include:
 - Walking time is currently used for itinerary scheduling.
 - Daily schedules are not always evenly balanced.
 - The CSP search is bounded and does not guarantee the best possible itinerary.
+- The expanded attraction dataset has not yet been integrated into the functional prototype.
+- Travel time and location searches depend on external services and their availability.
+- Complex or contradictory natural language preferences may not always be interpreted correctly.
+- Generated itineraries require user review before being used for actual travel.
 
 ## Future Development
 
@@ -260,10 +338,12 @@ Planned areas of development include:
 
 ## Project Status
 
-**Under active development.**
+**Functional prototype completed – under active development.**
 
 MapOut currently provides a working Python command-line travel planner that combines neural attraction recommendations with constraint-based itinerary planning.
 
-The system supports predefined categories, natural language preferences, attraction exclusions, multiple-day itineraries, hotel starting locations, and walking and driving estimates.
+The system supports predefined categories, natural language preferences, attraction exclusions, multiple-day itineraries, hotel starting locations, walking and driving estimates, input validation, and error handling.
 
-Future development will focus on expanding the attraction dataset, improving recommendation quality, and developing a more accessible and interactive user experience.
+The functional prototype has been evaluated using 30 test scenarios, all of which passed individually after the identified issues were corrected.
+
+Current development focuses on expanding and improving the attraction dataset, evaluating recommendation quality, and developing an interactive user interface.
