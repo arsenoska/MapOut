@@ -150,6 +150,26 @@ SPECIFIC_INTEREST_RULES = {
 }
 
 
+# Aliases for structured attraction types in the enriched dataset.
+TYPE_ALIASES = {
+    "amusement_or_theme_park": "amusement park theme park",
+    "castle_fortress": "castle fortress",
+    "gallery": "art gallery",
+    "archaeological_site": "archaeological site",
+    "ruins": "ancient ruins",
+    "water_park": "water park",
+    "ski_resort": "ski resort",
+}
+
+
+def normalize_type(value):
+    """Convert structured type identifiers into readable phrases."""
+    value = str(value or "").strip().lower()
+    if value == "unknown":
+        return ""
+    return TYPE_ALIASES.get(value, value.replace("_", " "))
+
+
 def contains_term(text, term):
     """Check for a complete word or phrase."""
 
@@ -199,7 +219,9 @@ def matches_specific_interest(attraction, interest):
         str(attraction.get("name", "")),
         str(categories),
         str(attraction.get("type", "")),
-        str(attraction.get("subcategory", ""))
+        str(attraction.get("subcategory", "")),
+        str(attraction.get("name_local", "")),
+        normalize_type(attraction.get("primary_type", ""))
     ]).lower()
 
     return all(
@@ -219,11 +241,14 @@ def build_attraction_text(attraction):
     region = attraction.get("region", "")
     categories = attraction.get("categories", "").replace("|", ", ")
     description = attraction.get("description", "")
+    primary_type = normalize_type(attraction.get("primary_type", ""))
+    type_text = f"Attraction type: {primary_type}. " if primary_type else ""
 
     return (
         f"{name}. "
         f"Located in {city}, {region}. "
         f"Categories: {categories}. "
+        f"{type_text}"
         f"{description}"
     ).strip()
 

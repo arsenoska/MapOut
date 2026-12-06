@@ -1,4 +1,3 @@
-
 import re
 from difflib import SequenceMatcher
 
@@ -23,7 +22,8 @@ EXCLUSION_RULES = {
         "museum", "museums"
     },
     "skiing": {
-        "ski", "skiing", "ski resort", "ski centre"
+        "ski", "skiing", "ski resort", "ski centre",
+        "ski center"
     },
     "restaurants": {
         "restaurant", "restaurants"
@@ -32,13 +32,65 @@ EXCLUSION_RULES = {
         "beach", "beaches"
     },
     "shopping": {
-        "shopping", "market", "bazaar", "mall"
+        "shopping", "market", "markets", "bazaar",
+        "bazaars", "mall", "shopping centre",
+        "shopping center"
     },
     "nightlife": {
         "nightclub", "nightclubs", "nightlife", "disco"
     },
     "paragliding": {
         "paragliding", "paraglider"
+    },
+    "amusement parks": {
+        "amusement park", "amusement parks",
+        "theme park", "theme parks",
+        "amusement or theme park", "luna park",
+        "funfair"
+    },
+    "water parks": {
+        "water park", "water parks",
+        "aquapark", "aqua park"
+    },
+    "aquariums": {
+        "aquarium", "aquariums"
+    },
+    "zoos": {
+        "zoo", "zoos", "zoological park"
+    },
+    "libraries": {
+        "library", "libraries"
+    },
+    "galleries": {
+        "gallery", "galleries",
+        "art gallery", "art galleries"
+    },
+    "theatres": {
+        "theatre", "theatres", "theater", "theaters"
+    },
+    "fortresses": {
+        "fortress", "fortresses", "castle", "castles"
+    },
+    "waterfalls": {
+        "waterfall", "waterfalls"
+    },
+    "caves": {
+        "cave", "caves"
+    },
+    "archaeological sites": {
+        "archaeological site", "archaeological sites",
+        "archaeological ruins", "archaeology"
+    },
+    "cafes": {
+        "cafe", "cafes", "café", "cafés",
+        "coffee shop", "coffee shops"
+    },
+    "playgrounds": {
+        "playground", "playgrounds",
+        "indoor play centre", "indoor play center"
+    },
+    "monuments": {
+        "monument", "monuments"
     }
 }
 
@@ -48,13 +100,33 @@ AMBIGUITY_MARGIN = 0.08
 
 
 def normalize_text(text):
-    """Normalize text for consistent comparison."""
+    """Normalize text and structured type identifiers."""
 
-    return str(text).lower().strip()
+    if text is None:
+        return ""
+
+    if isinstance(text, (list, tuple, set)):
+        text = " ".join(str(item) for item in text)
+
+    text = str(text).lower().strip()
+
+    # Convert structured identifiers into readable terms.
+    text = re.sub(r"[_/|\-]+", " ", text)
+
+    # Remove unnecessary whitespace.
+    text = re.sub(r"\s+", " ", text)
+
+    return text.strip()
 
 
 def contains_term(text, term):
     """Check whether a complete term appears in text."""
+
+    text = normalize_text(text)
+    term = normalize_text(term)
+
+    if not term:
+        return False
 
     return bool(
         re.search(
@@ -82,7 +154,6 @@ def resolve_preference(preference):
     if len(preference) < 5 or len(preference.split()) != 1:
         return None
 
-    # Compare the preference against known exclusion terms.
     candidates = []
 
     for rule, terms in EXCLUSION_RULES.items():
@@ -111,7 +182,7 @@ def resolve_preference(preference):
         else 0.0
     )
 
-    # Accept only sufficiently strong, unambiguous matches.
+    # Accept only strong, unambiguous matches.
     if (
         best_score >= FUZZY_THRESHOLD
         and best_score - second_score >= AMBIGUITY_MARGIN
@@ -135,18 +206,32 @@ def get_exclusion_terms(preference):
     return {preference} if preference else set()
 
 
+def build_exclusion_text(attraction):
+    """Build identifying text from attraction metadata."""
+
+    fields = (
+        "name",
+        "name_local",
+        "categories",
+        "primary_type",
+        "type",
+        "subcategory"
+    )
+
+    values = [
+        normalize_text(attraction.get(field, ""))
+        for field in fields
+    ]
+
+    return " ".join(
+        value for value in values if value
+    )
+
+
 def get_exclusion_reason(attraction, negative_preferences):
     """Determine whether an attraction should be excluded."""
 
-    name = normalize_text(
-        attraction.get("name", "")
-    )
-
-    categories = normalize_text(
-        attraction.get("categories", "")
-    )
-
-    attraction_text = f"{name} {categories}"
+    attraction_text = build_exclusion_text(attraction)
 
     for preference in negative_preferences:
 
