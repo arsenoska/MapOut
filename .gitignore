@@ -19,3 +19,9 @@ venv/
 
 # Neural embedding cache
 cache/
+# Expanded datasets kept locally
+data/versions/attractions_v2_basic.csv
+data/versions/attractions_v2_enriched.csv
+
+# Detailed recommendation evaluation results
+evaluation/recommendation/week10/*_recommendations*.csv

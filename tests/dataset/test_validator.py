@@ -1,9 +1,9 @@
-from src.dataset.data_loader import load_attractions
+from src.dataset.data_loader import load_attractions, DATA_PATH
 from src.dataset.validator import validate_attractions
 
 
 # Load attractions from the CSV file
-attractions = load_attractions()
+attractions = load_attractions(DATA_PATH)
 
 # Validate the dataset
 attractions_list, total, valid, warnings = validate_attractions(attractions)

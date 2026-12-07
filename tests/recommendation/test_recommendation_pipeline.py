@@ -2,7 +2,7 @@ import time
 
 import numpy as np
 
-from src.dataset.data_loader import load_attractions
+from src.dataset.data_loader import load_attractions, DATA_PATH
 
 from src.recommendation.neural_recommender import (
     SentenceTransformer,
@@ -22,7 +22,7 @@ MIN_RELEVANCE = 0.65
 
 
 # Load dataset
-attractions = load_attractions()
+attractions = load_attractions(DATA_PATH)
 
 # Load neural model
 model = SentenceTransformer(

@@ -1,6 +1,6 @@
 import time
 
-from src.dataset.data_loader import load_attractions
+from src.dataset.data_loader import load_attractions, DATA_PATH
 
 from src.recommendation.neural_recommender import (
     SentenceTransformer,
@@ -8,7 +8,7 @@ from src.recommendation.neural_recommender import (
     load_or_generate_embeddings
 )
 
-attractions = load_attractions()
+attractions = load_attractions(DATA_PATH)
 
 model = SentenceTransformer(
     MODEL_NAME,

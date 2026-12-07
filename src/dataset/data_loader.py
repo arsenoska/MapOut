@@ -2,16 +2,43 @@ import csv
 from pathlib import Path
 
 
-# Find the attractions dataset inside the data folder
-DATA_PATH = Path(__file__).resolve().parents[2] / "data" / "attractions.csv"
+# Dataset paths
+DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+
+DATA_PATH = DATA_DIR / "attractions.csv"
+
+ENRICHED_DATA_PATH = (
+    DATA_DIR / "versions" / "attractions_v2_enriched.csv"
+)
 
 
-def load_attractions(data_path=DATA_PATH):
+def get_active_dataset_path():
+    # Prefer the expanded dataset when available
+    if ENRICHED_DATA_PATH.is_file():
+        return ENRICHED_DATA_PATH
+
+    # Use the original dataset as a fallback
+    return DATA_PATH
+
+
+def load_attractions(data_path=None):
+    # Select the active dataset if no path is provided
+    if data_path is None:
+        data_path = get_active_dataset_path()
+
+    data_path = Path(data_path)
+
+    # Check whether the dataset exists
+    if not data_path.is_file():
+        raise FileNotFoundError(
+            f"Dataset file not found: {data_path}"
+        )
+
     # Open and read the CSV file
     with open(data_path, "r", encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
 
-        # Check that the CSV contains all required columns
+        # Required dataset columns
         required_columns = [
             "id", "name", "city", "region", "categories",
             "latitude", "longitude", "estimated_cost_eur",
@@ -19,9 +46,11 @@ def load_attractions(data_path=DATA_PATH):
         ]
 
         if not reader.fieldnames or any(
-            column not in reader.fieldnames for column in required_columns
+            column not in reader.fieldnames
+            for column in required_columns
         ):
-            raise ValueError("CSV file is missing one or more required columns!")
+            raise ValueError(
+                "CSV file is missing one or more required columns!"
+            )
 
-        # Read all attractions and return them as dictionaries
         return list(reader)

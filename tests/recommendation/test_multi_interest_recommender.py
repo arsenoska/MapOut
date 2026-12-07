@@ -1,7 +1,7 @@
 import time
 from collections import Counter
 
-from src.dataset.data_loader import load_attractions
+from src.dataset.data_loader import load_attractions, DATA_PATH
 from src.recommendation.preference_parser import parse_preferences
 from src.recommendation.preference_filter import filter_attractions
 from src.recommendation.interest_extractor import extract_interests
@@ -24,7 +24,7 @@ TOP_K = 10
 
 
 # Load dataset
-attractions = load_attractions()
+attractions = load_attractions(DATA_PATH)
 
 # Load neural model
 model = SentenceTransformer(

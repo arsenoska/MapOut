@@ -1,10 +1,10 @@
 
-from src.dataset.data_loader import load_attractions
+from src.dataset.data_loader import load_attractions, DATA_PATH
 from src.routing.route_matrix import get_route_matrix
 
 
 # Load MapOut attractions
-attractions = load_attractions()
+attractions = load_attractions(DATA_PATH)
 
 
 def find_attraction(name):

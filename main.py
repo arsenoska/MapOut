@@ -1,6 +1,11 @@
 from sentence_transformers import SentenceTransformer
 
-from src.dataset.data_loader import load_attractions
+from src.dataset.data_loader import (
+    load_attractions,
+    get_active_dataset_path,
+    ENRICHED_DATA_PATH
+)
+from src.dataset.validator import validate_attractions
 from src.planning.csp_planner import generate_csp_itinerary
 from src.routing.geocoding import find_starting_location
 
@@ -49,7 +54,7 @@ def format_attraction_price(attraction):
         if price == 0:
             return "Free"
 
-        return f"Estimated €{price:.2f}"
+        return f"Estimated в‚¬{price:.2f}"
 
     except (ValueError, TypeError):
         return "Price unavailable"
@@ -580,12 +585,42 @@ def display_itinerary(result, destination, days):
 
 def main():
 
-    attractions = load_attractions()
+    # Select and validate the active dataset before accepting user input
+    try:
+        dataset_path = get_active_dataset_path()
+        attractions = load_attractions(dataset_path)
 
-    if not attractions:
-        print("\nNo attractions are available in the dataset.")
-        print("Please check the dataset and try again.")
+        if not attractions:
+            print("\nNo attractions are available in the dataset.")
+            print("Please check the dataset and try again.")
+            return
+
+        _, total, valid, warnings = validate_attractions(
+            attractions, verbose=False
+        )
+
+        if valid != total or warnings:
+            print(f"\nDataset validation failed: {valid}/{total} valid rows.")
+            print("Please correct the dataset and try again.")
+            return
+
+    except (OSError, ValueError) as error:
+        print(f"\nUnable to load dataset: {error}")
         return
+
+    # Keep the original CSV records for recommendation and planning
+    destinations = {
+        attraction["city"].strip() for attraction in attractions
+    }
+
+    print("\n===== Dataset Information =====")
+    print(f"Active dataset: {dataset_path.name}")
+    if dataset_path != ENRICHED_DATA_PATH:
+        print("Expanded dataset unavailable. Using the original dataset.")
+    print(f"Total attractions: {total}")
+    print(f"Total destinations: {len(destinations)}")
+    print(f"Valid attractions: {valid}/{total}")
+    print(f"Validation warnings: {warnings}")
 
     preferences = get_user_preferences(attractions)
 

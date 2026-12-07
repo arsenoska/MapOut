@@ -1,4 +1,4 @@
-from src.dataset.data_loader import load_attractions
+from src.dataset.data_loader import load_attractions, DATA_PATH
 from src.dataset.validator import validate_attractions
 from src.planning.planner import generate_itinerary
 
@@ -21,7 +21,7 @@ def display_itinerary(destination, itinerary, total_cost, total_duration):
 
 
 # Load and validate the dataset
-attractions = load_attractions()
+attractions = load_attractions(DATA_PATH)
 attractions_list, total, valid, warnings = validate_attractions(attractions)
 
 

@@ -1,9 +1,9 @@
-from src.dataset.data_loader import load_attractions
+from src.dataset.data_loader import load_attractions, DATA_PATH
 from src.recommendation.preference_parser import parse_preferences
 from src.recommendation.preference_filter import filter_attractions
 
 
-attractions = load_attractions()
+attractions = load_attractions(DATA_PATH)
 
 
 TEST_CASES = [

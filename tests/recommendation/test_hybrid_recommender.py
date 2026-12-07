@@ -1,6 +1,6 @@
 import time
 
-from src.dataset.data_loader import load_attractions
+from src.dataset.data_loader import load_attractions, DATA_PATH
 
 from src.recommendation.neural_recommender import (
     SentenceTransformer,
@@ -18,7 +18,7 @@ EPSILON = 1e-7
 
 
 # Load attractions
-attractions = load_attractions()
+attractions = load_attractions(DATA_PATH)
 
 # Load the pretrained model
 model = SentenceTransformer(
