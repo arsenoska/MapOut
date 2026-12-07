@@ -1,0 +1,41 @@
+﻿dataset,configuration,alpha,threshold,scenario_id,scenario,query,category_precision_at_5,category_precision_at_10,system_interest_coverage,recommendation_count,excluded_count,filter_violations,status,eligible_interests,unsupported_interests,execution_time_ms
+V2 Basic,Previous,0.2,0.65,V01,Historical attractions,I want to visit medieval fortresses and castles,1.0,1.0,1.0,11,0,0,supported,medieval fortresses | castles,,475.83
+V2 Basic,Previous,0.2,0.65,V02,Relaxation,I enjoy quiet parks and relaxing gardens,1.0,1.0,1.0,443,0,0,supported,quiet parks | relaxing gardens,,442.496
+V2 Basic,Previous,0.2,0.65,V03,Literature,I want to visit libraries and literary museums,1.0,1.0,0.5,81,0,0,partial_matches,literary museums,libraries,554.454
+V2 Basic,Previous,0.2,0.65,V04,Traditional shopping,I enjoy traditional markets and local handicrafts,1.0,1.0,1.0,725,0,0,supported,traditional markets | local handicrafts,,444.11
+V2 Basic,Previous,0.2,0.65,V05,Nature and history,I want to explore nature and historical landmarks,1.0,1.0,1.0,1104,0,0,supported,nature | historical landmarks,,363.865
+V2 Basic,Previous,0.2,0.65,V06,Museums with exclusions,I enjoy museums but no churches or monasteries,1.0,1.0,1.0,80,185,0,supported,museums,,200.786
+V2 Basic,Previous,0.2,0.65,V07,Outdoor activities with exclusions,I want outdoor activities but no hiking,1.0,1.0,1.0,438,6,0,supported,outdoor activities,,250.089
+V2 Basic,Previous,0.2,0.65,V08,Family activities,I am travelling with children and want amusement parks,1.0,1.0,1.0,49,0,0,supported,I am travelling with children | want amusement parks,,461.871
+V2 Basic,Previous,0.2,0.65,V09,Food and culture,I enjoy traditional food and cultural heritage,1.0,1.0,1.0,822,0,0,supported,traditional food | cultural heritage,,444.024
+V2 Basic,Previous,0.2,0.65,V10,Aquariums,I want to visit aquariums,0.0,0.0,0.0,0,0,0,no_matches,,aquariums,209.989
+V2 Basic,Proposed,0.4,0.65,V01,Historical attractions,I want to visit medieval fortresses and castles,1.0,1.0,1.0,11,0,0,supported,medieval fortresses | castles,,416.539
+V2 Basic,Proposed,0.4,0.65,V02,Relaxation,I enjoy quiet parks and relaxing gardens,1.0,1.0,1.0,372,0,0,supported,quiet parks | relaxing gardens,,400.814
+V2 Basic,Proposed,0.4,0.65,V03,Literature,I want to visit libraries and literary museums,1.0,1.0,0.5,81,0,0,partial_matches,literary museums,libraries,585.076
+V2 Basic,Proposed,0.4,0.65,V04,Traditional shopping,I enjoy traditional markets and local handicrafts,1.0,1.0,1.0,626,0,0,supported,traditional markets | local handicrafts,,360.54
+V2 Basic,Proposed,0.4,0.65,V05,Nature and history,I want to explore nature and historical landmarks,1.0,1.0,1.0,1076,0,0,supported,nature | historical landmarks,,384.745
+V2 Basic,Proposed,0.4,0.65,V06,Museums with exclusions,I enjoy museums but no churches or monasteries,1.0,1.0,1.0,80,185,0,supported,museums,,226.457
+V2 Basic,Proposed,0.4,0.65,V07,Outdoor activities with exclusions,I want outdoor activities but no hiking,1.0,1.0,1.0,395,6,0,supported,outdoor activities,,242.514
+V2 Basic,Proposed,0.4,0.65,V08,Family activities,I am travelling with children and want amusement parks,1.0,1.0,1.0,49,0,0,supported,I am travelling with children | want amusement parks,,408.65
+V2 Basic,Proposed,0.4,0.65,V09,Food and culture,I enjoy traditional food and cultural heritage,1.0,1.0,1.0,800,0,0,supported,traditional food | cultural heritage,,410.756
+V2 Basic,Proposed,0.4,0.65,V10,Aquariums,I want to visit aquariums,0.0,0.0,0.0,0,0,0,no_matches,,aquariums,171.216
+V2 Enriched,Previous,0.2,0.65,V01,Historical attractions,I want to visit medieval fortresses and castles,1.0,1.0,1.0,19,0,0,supported,medieval fortresses | castles,,493.089
+V2 Enriched,Previous,0.2,0.65,V02,Relaxation,I enjoy quiet parks and relaxing gardens,1.0,1.0,1.0,441,0,0,supported,quiet parks | relaxing gardens,,420.055
+V2 Enriched,Previous,0.2,0.65,V03,Literature,I want to visit libraries and literary museums,1.0,1.0,1.0,82,0,0,supported,libraries | literary museums,,386.879
+V2 Enriched,Previous,0.2,0.65,V04,Traditional shopping,I enjoy traditional markets and local handicrafts,1.0,1.0,1.0,717,0,0,supported,traditional markets | local handicrafts,,375.538
+V2 Enriched,Previous,0.2,0.65,V05,Nature and history,I want to explore nature and historical landmarks,1.0,1.0,1.0,1094,0,0,supported,nature | historical landmarks,,361.374
+V2 Enriched,Previous,0.2,0.65,V06,Museums with exclusions,I enjoy museums but no churches or monasteries,1.0,1.0,1.0,80,322,0,supported,museums,,185.209
+V2 Enriched,Previous,0.2,0.65,V07,Outdoor activities with exclusions,I want outdoor activities but no hiking,1.0,1.0,1.0,414,29,0,supported,outdoor activities,,303.462
+V2 Enriched,Previous,0.2,0.65,V08,Family activities,I am travelling with children and want amusement parks,1.0,1.0,1.0,49,0,0,supported,I am travelling with children | want amusement parks,,489.379
+V2 Enriched,Previous,0.2,0.65,V09,Food and culture,I enjoy traditional food and cultural heritage,1.0,1.0,1.0,809,0,0,supported,traditional food | cultural heritage,,395.708
+V2 Enriched,Previous,0.2,0.65,V10,Aquariums,I want to visit aquariums,0.0,0.0,0.0,0,0,0,no_matches,,aquariums,209.907
+V2 Enriched,Proposed,0.4,0.65,V01,Historical attractions,I want to visit medieval fortresses and castles,1.0,1.0,1.0,19,0,0,supported,medieval fortresses | castles,,413.515
+V2 Enriched,Proposed,0.4,0.65,V02,Relaxation,I enjoy quiet parks and relaxing gardens,1.0,1.0,1.0,286,0,0,supported,quiet parks | relaxing gardens,,344.88
+V2 Enriched,Proposed,0.4,0.65,V03,Literature,I want to visit libraries and literary museums,1.0,1.0,1.0,82,0,0,supported,libraries | literary museums,,382.404
+V2 Enriched,Proposed,0.4,0.65,V04,Traditional shopping,I enjoy traditional markets and local handicrafts,1.0,1.0,1.0,362,0,0,supported,traditional markets | local handicrafts,,443.563
+V2 Enriched,Proposed,0.4,0.65,V05,Nature and history,I want to explore nature and historical landmarks,1.0,1.0,1.0,962,0,0,supported,nature | historical landmarks,,422.931
+V2 Enriched,Proposed,0.4,0.65,V06,Museums with exclusions,I enjoy museums but no churches or monasteries,1.0,1.0,1.0,80,322,0,supported,museums,,342.917
+V2 Enriched,Proposed,0.4,0.65,V07,Outdoor activities with exclusions,I want outdoor activities but no hiking,1.0,1.0,1.0,332,29,0,supported,outdoor activities,,399.896
+V2 Enriched,Proposed,0.4,0.65,V08,Family activities,I am travelling with children and want amusement parks,1.0,1.0,1.0,48,0,0,supported,I am travelling with children | want amusement parks,,568.045
+V2 Enriched,Proposed,0.4,0.65,V09,Food and culture,I enjoy traditional food and cultural heritage,1.0,1.0,1.0,766,0,0,supported,traditional food | cultural heritage,,576.297
+V2 Enriched,Proposed,0.4,0.65,V10,Aquariums,I want to visit aquariums,0.0,0.0,0.0,0,0,0,no_matches,,aquariums,276.105

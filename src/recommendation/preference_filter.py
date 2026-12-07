@@ -228,12 +228,31 @@ def build_exclusion_text(attraction):
     )
 
 
+# Match explicit access requirements, not incidental mentions of hiking.
+HIKING_ACCESS_PATTERNS = (
+    r"\b(?:reached|accessible|accessed) (?:only )?(?:on foot via|by|via) (?:a |the |marked )?(?:mountain |hiking )?trails?\b",
+    r"\b(?:full day|half day) hike\b",
+    r"\b(?:reached|accessible|accessed) (?:only )?on foot (?:from|along|via|through) (?:the |a )?(?:park |mountain |hiking )?trails?\b",
+    r"\b(?:day hike|multi day hike|trekking) (?:destination|goal)\b",
+    r"\b(?:requires?|requiring) (?:a |an )?(?:long |short |strenuous )?(?:hike|hiking|trek)\b",
+    r"\b(?:hiking|trekking) (?:goal|destination)\b",
+)
+
+
+def requires_hiking(attraction):
+    description = normalize_text(attraction.get("description", ""))
+    return any(re.search(pattern, description) for pattern in HIKING_ACCESS_PATTERNS)
+
+
 def get_exclusion_reason(attraction, negative_preferences):
     """Determine whether an attraction should be excluded."""
 
     attraction_text = build_exclusion_text(attraction)
 
     for preference in negative_preferences:
+
+        if resolve_preference(preference) == "hiking" and requires_hiking(attraction):
+            return "hiking"
 
         terms = get_exclusion_terms(preference)
 

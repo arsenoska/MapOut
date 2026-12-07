@@ -1,0 +1,5 @@
+﻿dataset,configuration,alpha,threshold,avg_category_precision_at_5,avg_category_precision_at_10,avg_system_interest_coverage,avg_recommendation_count,total_filter_violations,no_match_scenarios,avg_execution_time_ms
+V2 Basic,Previous,0.2,0.65,0.82,0.81,0.85,367.3,0,1,508.894
+V2 Basic,Proposed,0.4,0.65,0.82,0.81,0.85,341,0,1,543.381
+V2 Enriched,Previous,0.2,0.65,0.84,0.82,0.9,362.2,0,1,488.283
+V2 Enriched,Proposed,0.4,0.65,0.84,0.82,0.9,285.4,0,1,491.776

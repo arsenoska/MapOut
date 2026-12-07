@@ -100,6 +100,21 @@ SPECIFIC_INTEREST_RULES = {
         "zoo", "zoos",
         "zoological garden", "zoological park"
     },
+    "traditional market": {
+        "traditional market", "traditional markets", "historic market",
+        "historic markets", "old bazaar", "old bazaars"
+    },
+    "handicrafts": {
+        "handicraft", "handicrafts", "local crafts", "traditional crafts",
+        "artisan crafts", "craft shops"
+    },
+    "library": {
+        "library", "libraries", "biblioteka", "biblioteki"
+    },
+    "literary museum": {
+        "literary museum", "literary museums", "literature museum",
+        "literature museums", "writers museum", "writer museum"
+    },
     "museum": {
         "museum", "museums"
     },
@@ -185,9 +200,11 @@ def get_specific_interest_rules(interest):
 
     interest = interest.lower().strip()
 
+    literary = any(contains_term(interest, term) for term in SPECIFIC_INTEREST_RULES["literary museum"])
     return [
         terms
-        for terms in SPECIFIC_INTEREST_RULES.values()
+        for key, terms in SPECIFIC_INTEREST_RULES.items()
+        if not (literary and key == "museum")
         if any(
             contains_term(interest, term)
             for term in terms
@@ -224,13 +241,34 @@ def matches_specific_interest(attraction, interest):
         normalize_type(attraction.get("primary_type", ""))
     ]).lower()
 
-    return all(
-        any(
-            contains_term(evidence, term)
-            for term in terms
-        )
-        for terms in rules
-    )
+    def matches_rule(terms):
+        if terms == SPECIFIC_INTEREST_RULES["traditional market"]:
+            return any(contains_term(evidence, term) for term in (
+                "bazaar", "bazaars", "traditional market", "historic market",
+                "čaršija", "carsija", "bezisten"
+            ))
+        if terms == SPECIFIC_INTEREST_RULES["handicrafts"]:
+            # Require identifying evidence or explicit craft activity.
+            if any(contains_term(evidence, term) for term in (
+                "handicraft", "handicrafts", "handmade", "craft shop",
+                "craft shops", "artisan", "craft workshop"
+            )):
+                return True
+            description = str(attraction.get("description", "") or "").lower()
+            return any(contains_term(description, term) for term in (
+                "craft shops", "local crafts", "traditional crafts",
+                "handicrafts", "handmade paper", "woodwork"
+            ))
+        if terms == SPECIFIC_INTEREST_RULES["literary museum"]:
+            if any(contains_term(evidence, term) for term in terms):
+                return True
+            return (
+                contains_term(evidence, "museum")
+                and contains_term(evidence, "literature")
+            )
+        return any(contains_term(evidence, term) for term in terms)
+
+    return all(matches_rule(terms) for terms in rules)
 
 
 def build_attraction_text(attraction):
@@ -391,7 +429,7 @@ def rank_attractions_hybrid(
     category_embeddings,
     user_interests,
     model,
-    alpha=0.2
+    alpha=0.4
 ):
     """Rank attractions using neural and category-based relevance."""
 

@@ -15,7 +15,7 @@ def recommend_attractions(
     category_embeddings,
     user_interests,
     model,
-    alpha=0.2,
+    alpha=0.4,
     min_relevance=0.65
 ):
     """

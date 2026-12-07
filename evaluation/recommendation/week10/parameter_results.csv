@@ -1,0 +1,721 @@
+﻿dataset,scenario_id,scenario,query,alpha,threshold,category_precision_at_5,category_precision_at_10,system_interest_coverage,recommendation_count,recommendation_ratio,status,execution_time_ms
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.0,0.6,1.0,1.0,1.0,1146,0.9965,supported,453.947
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.0,0.6,1.0,0.8,1.0,1150,1.0,supported,636.371
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.0,0.6,1.0,1.0,1.0,1150,1.0,supported,595.03
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.0,0.6,1.0,1.0,1.0,706,0.6139,supported,479.664
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.0,0.6,1.0,1.0,1.0,1150,1.0,supported,632.022
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.0,0.6,0.4,0.3,1.0,1084,0.9426,supported,284.015
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.0,0.6,1.0,1.0,1.0,1120,0.9739,supported,479.983
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.0,0.6,1.0,1.0,1.0,444,0.3861,supported,432.443
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.0,0.6,1.0,1.0,1.0,1146,0.9965,supported,624.332
+V2 Basic,R10,Family,I am travelling with children,0.0,0.6,1.0,1.0,1.0,507,0.4409,supported,317.777
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.0,0.6,0.4,0.2,1.0,1131,0.9835,supported,461.359
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.0,0.6,1.0,0.9,1.0,583,0.507,supported,512.546
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.0,0.65,1.0,1.0,1.0,764,0.6643,supported,557.952
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.0,0.65,1.0,0.8,1.0,1128,0.9809,supported,819.47
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.0,0.65,1.0,1.0,1.0,546,0.4748,supported,738.395
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.0,0.65,1.0,1.0,1.0,55,0.0478,supported,613.882
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.0,0.65,1.0,1.0,1.0,824,0.7165,supported,678.064
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.0,0.65,0.4,0.3,1.0,261,0.227,supported,291.213
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.0,0.65,1.0,1.0,1.0,737,0.6409,supported,474.404
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.0,0.65,1.0,1.0,1.0,424,0.3687,supported,457.899
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.0,0.65,1.0,1.0,1.0,1066,0.927,supported,518.885
+V2 Basic,R10,Family,I am travelling with children,0.0,0.65,1.0,1.0,1.0,216,0.1878,supported,252.837
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.0,0.65,0.4,0.2,1.0,97,0.0843,supported,408.669
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.0,0.65,1.0,0.9,1.0,96,0.0835,supported,456.736
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.0,0.7,1.0,1.0,1.0,722,0.6278,supported,496.994
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.0,0.7,1.0,0.8,1.0,1029,0.8948,supported,687.258
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.0,0.7,1.0,1.0,1.0,444,0.3861,supported,661.688
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.0,0.7,0.4,0.2,0.5,2,0.0017,partial_matches,818.011
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.0,0.7,1.0,1.0,1.0,781,0.6791,supported,615.577
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.0,0.7,0.4,0.3,1.0,256,0.2226,supported,273.35
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.0,0.7,1.0,1.0,1.0,708,0.6157,supported,446.304
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.0,0.7,1.0,1.0,1.0,226,0.1965,supported,377.669
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.0,0.7,1.0,1.0,1.0,722,0.6278,supported,453.218
+V2 Basic,R10,Family,I am travelling with children,0.0,0.7,1.0,1.0,1.0,49,0.0426,supported,246.122
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.0,0.7,0.4,0.2,1.0,2,0.0017,supported,362.439
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.0,0.7,1.0,0.9,1.0,9,0.0078,supported,404.395
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.0,0.75,1.0,1.0,1.0,611,0.5313,supported,447.951
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.0,0.75,1.0,0.8,1.0,384,0.3339,supported,658.607
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.0,0.75,1.0,1.0,1.0,318,0.2765,supported,610.645
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.0,0.75,0.4,0.2,0.5,2,0.0017,partial_matches,687.844
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.0,0.75,1.0,1.0,1.0,666,0.5791,supported,595.451
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,264.293
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.0,0.75,1.0,1.0,1.0,30,0.0261,supported,425.235
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.0,0.75,1.0,1.0,1.0,35,0.0304,supported,382.865
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.0,0.75,1.0,1.0,1.0,722,0.6278,supported,444.481
+V2 Basic,R10,Family,I am travelling with children,0.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,249.37
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.0,0.75,0.4,0.2,0.5,2,0.0017,partial_matches,581.068
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.0,0.75,1.0,0.9,1.0,9,0.0078,supported,386.614
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.0,0.8,1.0,1.0,1.0,611,0.5313,supported,437.458
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.0,0.8,1.0,1.0,0.3333,339,0.2948,partial_matches,868.235
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.0,0.8,1.0,1.0,0.6667,192,0.167,partial_matches,1000.678
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.0,0.8,0.4,0.2,0.5,2,0.0017,partial_matches,693.172
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.0,0.8,1.0,1.0,1.0,666,0.5791,supported,580.202
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,243.009
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,437.06
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,386.101
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.0,0.8,1.0,1.0,1.0,611,0.5313,supported,452.974
+V2 Basic,R10,Family,I am travelling with children,0.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,245.911
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,375.752
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.0,0.8,1.0,0.9,0.5,9,0.0078,partial_matches,617.718
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.2,0.6,1.0,1.0,1.0,1143,0.9939,supported,439.564
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.2,0.6,1.0,1.0,1.0,1150,1.0,supported,643.647
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.2,0.6,1.0,1.0,1.0,1150,1.0,supported,616.337
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.2,0.6,1.0,1.0,1.0,612,0.5322,supported,491.834
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.2,0.6,1.0,1.0,1.0,1148,0.9983,supported,581.52
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.2,0.6,0.2,0.6,1.0,1083,0.9417,supported,241.274
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.2,0.6,1.0,1.0,1.0,999,0.8687,supported,432.674
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.2,0.6,1.0,1.0,1.0,444,0.3861,supported,386.107
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.2,0.6,1.0,1.0,1.0,1146,0.9965,supported,458.22
+V2 Basic,R10,Family,I am travelling with children,0.2,0.6,1.0,1.0,1.0,428,0.3722,supported,242.505
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.2,0.6,0.4,0.2,1.0,1124,0.9774,supported,377.218
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.2,0.6,1.0,0.9,1.0,498,0.433,supported,401.094
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.2,0.65,1.0,1.0,1.0,722,0.6278,supported,445.445
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.2,0.65,1.0,1.0,1.0,1113,0.9678,supported,644.503
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.2,0.65,1.0,1.0,1.0,445,0.387,supported,618.103
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.2,0.65,1.0,1.0,1.0,55,0.0478,supported,464.149
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.2,0.65,1.0,1.0,1.0,822,0.7148,supported,573.786
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.2,0.65,0.2,0.6,1.0,261,0.227,supported,241.029
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.2,0.65,1.0,1.0,1.0,727,0.6322,supported,431.582
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.2,0.65,1.0,1.0,1.0,251,0.2183,supported,387.476
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.2,0.65,1.0,1.0,1.0,1028,0.8939,supported,459.653
+V2 Basic,R10,Family,I am travelling with children,0.2,0.65,1.0,1.0,1.0,49,0.0426,supported,248.308
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.2,0.65,0.4,0.2,1.0,64,0.0557,supported,381.159
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.2,0.65,1.0,0.9,1.0,64,0.0557,supported,410.628
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.2,0.7,1.0,1.0,1.0,717,0.6235,supported,453.429
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.2,0.7,1.0,1.0,1.0,393,0.3417,supported,646.31
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.2,0.7,1.0,1.0,1.0,330,0.287,supported,610.944
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.2,0.7,0.6,0.3,1.0,3,0.0026,supported,537.664
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.2,0.7,1.0,1.0,1.0,722,0.6278,supported,592.097
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.2,0.7,0.2,0.6,1.0,14,0.0122,supported,240.245
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.2,0.7,1.0,1.0,1.0,32,0.0278,supported,423.717
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.2,0.7,1.0,1.0,1.0,149,0.1296,supported,386.698
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.2,0.7,1.0,1.0,1.0,722,0.6278,supported,463.268
+V2 Basic,R10,Family,I am travelling with children,0.2,0.7,1.0,1.0,1.0,46,0.04,supported,251.332
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.2,0.7,0.4,0.2,1.0,2,0.0017,supported,404.737
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.2,0.7,1.0,0.9,1.0,9,0.0078,supported,407.251
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.2,0.75,1.0,1.0,1.0,611,0.5313,supported,517.123
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.2,0.75,1.0,1.0,1.0,354,0.3078,supported,726.806
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.2,0.75,1.0,1.0,1.0,207,0.18,supported,691.175
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.2,0.75,0.4,0.2,0.5,2,0.0017,partial_matches,744.684
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.2,0.75,1.0,1.0,1.0,666,0.5791,supported,632.665
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.2,0.75,0.0,0.0,0.0,0,0.0,no_matches,255.88
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.2,0.75,1.0,1.0,1.0,30,0.0261,supported,465.989
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.2,0.75,0.0,0.0,0.0,0,0.0,no_matches,409.498
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.2,0.75,1.0,1.0,1.0,619,0.5383,supported,477.086
+V2 Basic,R10,Family,I am travelling with children,0.2,0.75,0.0,0.0,0.0,0,0.0,no_matches,267.123
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.2,0.75,0.2,0.1,0.5,1,0.0009,partial_matches,616.056
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.2,0.75,1.0,0.9,1.0,9,0.0078,supported,413.885
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.2,0.8,1.0,0.5,1.0,5,0.0043,supported,454.628
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.2,0.8,1.0,1.0,0.3333,21,0.0183,partial_matches,873.812
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.2,0.8,0.2,0.1,0.3333,1,0.0009,partial_matches,835.093
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.2,0.8,0.4,0.2,0.5,2,0.0017,partial_matches,719.205
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.2,0.8,1.0,1.0,0.3333,79,0.0687,partial_matches,802.81
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.2,0.8,0.0,0.0,0.0,0,0.0,no_matches,262.45
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.2,0.8,0.0,0.0,0.0,0,0.0,no_matches,447.382
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.2,0.8,0.0,0.0,0.0,0,0.0,no_matches,407.649
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.2,0.8,1.0,1.0,0.5,154,0.1339,partial_matches,684.897
+V2 Basic,R10,Family,I am travelling with children,0.2,0.8,0.0,0.0,0.0,0,0.0,no_matches,250.664
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.2,0.8,0.0,0.0,0.0,0,0.0,no_matches,399.098
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.2,0.8,0.0,0.0,0.0,0,0.0,no_matches,423.983
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.4,0.6,1.0,1.0,1.0,1115,0.9696,supported,460.456
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.4,0.6,1.0,1.0,1.0,1149,0.9991,supported,643.001
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.4,0.6,1.0,1.0,1.0,951,0.827,supported,632.765
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.4,0.6,1.0,1.0,1.0,503,0.4374,supported,533.819
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.4,0.6,1.0,1.0,1.0,1120,0.9739,supported,620.508
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.4,0.6,1.0,1.0,1.0,990,0.8609,supported,248.66
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.4,0.6,1.0,1.0,1.0,866,0.753,supported,443.472
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.4,0.6,1.0,1.0,1.0,427,0.3713,supported,452.57
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.4,0.6,1.0,1.0,1.0,1148,0.9983,supported,546.009
+V2 Basic,R10,Family,I am travelling with children,0.4,0.6,1.0,1.0,1.0,345,0.3,supported,266.847
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.4,0.6,0.4,0.2,1.0,524,0.4557,supported,391.679
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.4,0.6,1.0,0.9,1.0,279,0.2426,supported,416.335
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.4,0.65,1.0,1.0,1.0,723,0.6287,supported,472.905
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.4,0.65,1.0,1.0,1.0,982,0.8539,supported,669.545
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.4,0.65,1.0,1.0,1.0,443,0.3852,supported,645.086
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.4,0.65,1.0,1.0,1.0,54,0.047,supported,472.846
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.4,0.65,1.0,1.0,1.0,794,0.6904,supported,610.656
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.4,0.65,1.0,1.0,1.0,243,0.2113,supported,248.511
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.4,0.65,1.0,1.0,1.0,646,0.5617,supported,438.65
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.4,0.65,1.0,1.0,1.0,228,0.1983,supported,401.128
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.4,0.65,1.0,1.0,1.0,903,0.7852,supported,479.931
+V2 Basic,R10,Family,I am travelling with children,0.4,0.65,1.0,1.0,1.0,49,0.0426,supported,251.247
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.4,0.65,0.4,0.2,1.0,5,0.0043,supported,419.356
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.4,0.65,1.0,0.9,1.0,17,0.0148,supported,411.224
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.4,0.7,1.0,1.0,1.0,629,0.547,supported,463.468
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.4,0.7,1.0,1.0,1.0,382,0.3322,supported,674.715
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.4,0.7,1.0,1.0,1.0,251,0.2183,supported,721.538
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.4,0.7,1.0,1.0,1.0,11,0.0096,supported,515.464
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.4,0.7,1.0,1.0,1.0,683,0.5939,supported,627.834
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.4,0.7,0.0,0.0,0.0,0,0.0,no_matches,255.136
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.4,0.7,1.0,1.0,1.0,30,0.0261,supported,444.389
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.4,0.7,1.0,1.0,1.0,26,0.0226,supported,429.61
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.4,0.7,1.0,1.0,1.0,697,0.6061,supported,475.119
+V2 Basic,R10,Family,I am travelling with children,0.4,0.7,0.0,0.0,0.0,0,0.0,no_matches,254.537
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.4,0.7,0.2,0.1,0.5,1,0.0009,partial_matches,614.229
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.4,0.7,1.0,0.9,1.0,9,0.0078,supported,418.308
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.4,0.75,1.0,1.0,1.0,390,0.3391,supported,507.54
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.4,0.75,1.0,1.0,1.0,257,0.2235,supported,665.814
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.4,0.75,1.0,1.0,1.0,51,0.0443,supported,628.792
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.4,0.75,0.4,0.2,0.5,2,0.0017,partial_matches,718.509
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.4,0.75,1.0,1.0,1.0,164,0.1426,supported,611.102
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.4,0.75,0.0,0.0,0.0,0,0.0,no_matches,252.452
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.4,0.75,0.4,0.2,0.5,2,0.0017,partial_matches,667.045
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.4,0.75,0.0,0.0,0.0,0,0.0,no_matches,413.297
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.4,0.75,1.0,1.0,1.0,496,0.4313,supported,462.777
+V2 Basic,R10,Family,I am travelling with children,0.4,0.75,0.0,0.0,0.0,0,0.0,no_matches,250.871
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.4,0.75,0.2,0.1,0.5,1,0.0009,partial_matches,604.099
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.4,0.75,0.2,0.1,0.5,1,0.0009,partial_matches,620.818
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,464.053
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.4,0.8,0.2,0.1,0.3333,1,0.0009,partial_matches,872.105
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,618.678
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.4,0.8,0.4,0.2,0.5,2,0.0017,partial_matches,720.625
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.4,0.8,1.0,1.0,0.3333,76,0.0661,partial_matches,811.581
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,250.007
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,444.823
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,414.29
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.4,0.8,1.0,1.0,0.5,71,0.0617,partial_matches,678.24
+V2 Basic,R10,Family,I am travelling with children,0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,246.919
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,401.647
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,406.05
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.6,0.6,1.0,1.0,1.0,998,0.8678,supported,457.498
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.6,0.6,1.0,1.0,1.0,1124,0.9774,supported,684.712
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.6,0.6,1.0,1.0,1.0,564,0.4904,supported,636.369
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.6,0.6,1.0,1.0,1.0,492,0.4278,supported,478.391
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.6,0.6,1.0,1.0,1.0,1039,0.9035,supported,613.719
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.6,0.6,1.0,1.0,1.0,621,0.54,supported,250.689
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.6,0.6,1.0,1.0,1.0,803,0.6983,supported,436.816
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.6,0.6,1.0,0.9,1.0,371,0.3226,supported,405.984
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.6,0.6,1.0,1.0,1.0,1144,0.9948,supported,464.234
+V2 Basic,R10,Family,I am travelling with children,0.6,0.6,1.0,1.0,1.0,117,0.1017,supported,256.231
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.6,0.6,0.4,0.2,1.0,159,0.1383,supported,426.067
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.6,0.6,1.0,0.9,1.0,100,0.087,supported,406.616
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.6,0.65,1.0,1.0,1.0,677,0.5887,supported,460.453
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.6,0.65,1.0,1.0,1.0,529,0.46,supported,667.839
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.6,0.65,1.0,1.0,1.0,325,0.2826,supported,641.724
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.6,0.65,1.0,1.0,1.0,104,0.0904,supported,485.814
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.6,0.65,1.0,1.0,1.0,744,0.647,supported,592.291
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.6,0.65,1.0,1.0,1.0,82,0.0713,supported,243.549
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.6,0.65,1.0,1.0,1.0,127,0.1104,supported,446.98
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.6,0.65,1.0,0.9,1.0,64,0.0557,supported,414.27
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.6,0.65,1.0,1.0,1.0,837,0.7278,supported,466.381
+V2 Basic,R10,Family,I am travelling with children,0.6,0.65,1.0,1.0,1.0,11,0.0096,supported,256.212
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.6,0.65,0.4,0.2,1.0,3,0.0026,supported,472.609
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.6,0.65,1.0,0.9,1.0,11,0.0096,supported,414.951
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.6,0.7,1.0,1.0,1.0,527,0.4583,supported,480.165
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.6,0.7,1.0,1.0,1.0,321,0.2791,supported,686.909
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.6,0.7,1.0,1.0,1.0,157,0.1365,supported,676.37
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.6,0.7,1.0,1.0,1.0,20,0.0174,supported,490.156
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.6,0.7,1.0,1.0,1.0,490,0.4261,supported,635.78
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.6,0.7,0.0,0.0,0.0,0,0.0,no_matches,259.017
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.6,0.7,1.0,1.0,1.0,16,0.0139,supported,451.798
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.6,0.7,0.4,0.2,0.5,2,0.0017,partial_matches,613.163
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.6,0.7,1.0,1.0,1.0,598,0.52,supported,472.279
+V2 Basic,R10,Family,I am travelling with children,0.6,0.7,0.0,0.0,0.0,0,0.0,no_matches,280.649
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.6,0.7,0.2,0.1,0.5,1,0.0009,partial_matches,616.894
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.6,0.7,0.6,0.3,1.0,3,0.0026,supported,435.937
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.6,0.75,1.0,0.7,1.0,7,0.0061,supported,493.66
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.6,0.75,1.0,1.0,1.0,32,0.0278,supported,680.414
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.6,0.75,1.0,0.6,1.0,6,0.0052,supported,631.614
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.6,0.75,0.6,0.3,1.0,3,0.0026,supported,482.356
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.6,0.75,1.0,1.0,0.3333,77,0.067,partial_matches,836.022
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.6,0.75,0.0,0.0,0.0,0,0.0,no_matches,259.013
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.6,0.75,0.0,0.0,0.0,0,0.0,no_matches,453.105
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.6,0.75,0.0,0.0,0.0,0,0.0,no_matches,414.586
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.6,0.75,1.0,1.0,0.5,114,0.0991,partial_matches,765.934
+V2 Basic,R10,Family,I am travelling with children,0.6,0.75,0.0,0.0,0.0,0,0.0,no_matches,283.193
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.6,0.75,0.0,0.0,0.0,0,0.0,no_matches,416.388
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.6,0.75,0.0,0.0,0.0,0,0.0,no_matches,435.325
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,510.709
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.6,0.8,0.6,0.3,0.3333,3,0.0026,partial_matches,942.921
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,683.236
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.6,0.8,0.2,0.1,0.5,1,0.0009,partial_matches,756.833
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.6,0.8,1.0,1.0,0.3333,12,0.0104,partial_matches,859.178
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,265.501
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,485.427
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,465.664
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.6,0.8,1.0,1.0,0.5,10,0.0087,partial_matches,699.791
+V2 Basic,R10,Family,I am travelling with children,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,257.025
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,417.798
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,420.532
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.8,0.6,1.0,1.0,1.0,878,0.7635,supported,466.528
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.8,0.6,1.0,1.0,1.0,924,0.8035,supported,662.184
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.8,0.6,1.0,1.0,1.0,415,0.3609,supported,660.656
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.8,0.6,1.0,0.8,1.0,528,0.4591,supported,575.287
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.8,0.6,1.0,1.0,1.0,938,0.8157,supported,688.739
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.8,0.6,0.8,0.8,1.0,343,0.2983,supported,274.116
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.8,0.6,1.0,1.0,1.0,545,0.4739,supported,478.892
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.8,0.6,0.4,0.6,1.0,244,0.2122,supported,437.874
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.8,0.6,1.0,1.0,1.0,1113,0.9678,supported,477.364
+V2 Basic,R10,Family,I am travelling with children,0.8,0.6,0.8,0.9,1.0,48,0.0417,supported,280.56
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.8,0.6,0.2,0.1,1.0,60,0.0522,supported,441.931
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.8,0.6,1.0,0.7,1.0,41,0.0357,supported,455.63
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.8,0.65,1.0,1.0,1.0,595,0.5174,supported,509.542
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.8,0.65,1.0,1.0,1.0,374,0.3252,supported,720.234
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.8,0.65,1.0,1.0,1.0,223,0.1939,supported,679.627
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.8,0.65,1.0,0.8,1.0,169,0.147,supported,546.467
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.8,0.65,1.0,1.0,1.0,660,0.5739,supported,658.193
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.8,0.65,0.8,0.8,1.0,28,0.0243,supported,296.498
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.8,0.65,1.0,1.0,1.0,28,0.0243,supported,539.117
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.8,0.65,0.4,0.6,1.0,28,0.0243,supported,410.744
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.8,0.65,1.0,1.0,1.0,748,0.6504,supported,474.563
+V2 Basic,R10,Family,I am travelling with children,0.8,0.65,0.0,0.0,0.0,0,0.0,no_matches,255.932
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.8,0.65,0.2,0.1,1.0,2,0.0017,supported,433.903
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.8,0.65,1.0,0.5,1.0,5,0.0043,supported,439.347
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.8,0.7,1.0,1.0,1.0,114,0.0991,supported,474.129
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.8,0.7,1.0,1.0,1.0,102,0.0887,supported,704.804
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.8,0.7,1.0,1.0,1.0,45,0.0391,supported,686.846
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.8,0.7,1.0,0.8,1.0,26,0.0226,supported,509.469
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.8,0.7,1.0,1.0,1.0,127,0.1104,supported,625.772
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.8,0.7,0.0,0.0,0.0,0,0.0,no_matches,276.23
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.8,0.7,0.4,0.2,0.5,2,0.0017,partial_matches,735.911
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.8,0.7,0.0,0.0,0.5,1,0.0009,partial_matches,683.198
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.8,0.7,1.0,1.0,1.0,257,0.2235,supported,582.037
+V2 Basic,R10,Family,I am travelling with children,0.8,0.7,0.0,0.0,0.0,0,0.0,no_matches,308.51
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.8,0.7,0.2,0.1,0.5,1,0.0009,partial_matches,692.537
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.8,0.7,0.0,0.0,0.0,0,0.0,no_matches,452.811
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.8,0.75,0.2,0.1,0.5,1,0.0009,partial_matches,773.999
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.8,0.75,1.0,1.0,0.6667,22,0.0191,partial_matches,1113.781
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.8,0.75,0.6,0.3,0.3333,3,0.0026,partial_matches,873.349
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.8,0.75,0.6,0.3,1.0,3,0.0026,supported,508.472
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.8,0.75,1.0,1.0,0.3333,30,0.0261,partial_matches,886.803
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.8,0.75,0.0,0.0,0.0,0,0.0,no_matches,305.524
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.8,0.75,0.0,0.0,0.0,0,0.0,no_matches,468.57
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.8,0.75,0.0,0.0,0.0,0,0.0,no_matches,507.848
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.8,0.75,1.0,1.0,0.5,36,0.0313,partial_matches,723.68
+V2 Basic,R10,Family,I am travelling with children,0.8,0.75,0.0,0.0,0.0,0,0.0,no_matches,265.86
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.8,0.75,0.0,0.0,0.0,0,0.0,no_matches,409.619
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.8,0.75,0.0,0.0,0.0,0,0.0,no_matches,422.3
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,477.546
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.8,0.8,0.8,0.4,0.3333,4,0.0035,partial_matches,896.188
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,640.591
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,499.98
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.8,0.8,0.2,0.1,0.3333,1,0.0009,partial_matches,820.156
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,254.476
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,451.668
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,408.344
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,493.436
+V2 Basic,R10,Family,I am travelling with children,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,264.684
+V2 Basic,R11,Literature,I enjoy poetry and literature,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,401.868
+V2 Basic,R12,Music,I am interested in music and famous musicians,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,413.381
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,1.0,0.6,1.0,0.9,1.0,753,0.6548,supported,466.96
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",1.0,0.6,1.0,1.0,1.0,623,0.5417,supported,676.912
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",1.0,0.6,1.0,0.8,1.0,323,0.2809,supported,647.661
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,1.0,0.6,0.6,0.6,1.0,554,0.4817,supported,483.198
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",1.0,0.6,1.0,1.0,1.0,855,0.7435,supported,626.201
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,1.0,0.6,0.6,0.6,1.0,187,0.1626,supported,293.922
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,1.0,0.6,1.0,0.8,1.0,214,0.1861,supported,459.607
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,1.0,0.6,0.4,0.5,1.0,136,0.1183,supported,417.405
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,1.0,0.6,1.0,1.0,1.0,1047,0.9104,supported,470.981
+V2 Basic,R10,Family,I am travelling with children,1.0,0.6,0.6,0.3,1.0,8,0.007,supported,255.768
+V2 Basic,R11,Literature,I enjoy poetry and literature,1.0,0.6,0.2,0.1,1.0,25,0.0217,supported,416.562
+V2 Basic,R12,Music,I am interested in music and famous musicians,1.0,0.6,0.6,0.5,1.0,24,0.0209,supported,505.749
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,1.0,0.65,1.0,0.9,1.0,300,0.2609,supported,462.679
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",1.0,0.65,1.0,1.0,1.0,186,0.1617,supported,702.973
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",1.0,0.65,1.0,0.8,1.0,111,0.0965,supported,670.215
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,1.0,0.65,0.6,0.6,1.0,219,0.1904,supported,486.136
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",1.0,0.65,1.0,1.0,1.0,311,0.2704,supported,625.809
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,1.0,0.65,0.6,0.6,1.0,16,0.0139,supported,248.27
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,1.0,0.65,1.0,0.6,0.5,6,0.0052,partial_matches,677.059
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,1.0,0.65,0.2,0.2,0.5,7,0.0061,partial_matches,618.138
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,1.0,0.65,1.0,1.0,1.0,505,0.4391,supported,464.071
+V2 Basic,R10,Family,I am travelling with children,1.0,0.65,0.0,0.0,0.0,0,0.0,no_matches,265.172
+V2 Basic,R11,Literature,I enjoy poetry and literature,1.0,0.65,0.2,0.1,1.0,2,0.0017,supported,483.442
+V2 Basic,R12,Music,I am interested in music and famous musicians,1.0,0.65,0.2,0.1,0.5,1,0.0009,partial_matches,822.736
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,1.0,0.7,1.0,0.7,1.0,8,0.007,supported,574.131
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",1.0,0.7,1.0,1.0,1.0,61,0.053,supported,784.481
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",1.0,0.7,1.0,1.0,1.0,12,0.0104,supported,727.846
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,1.0,0.7,0.6,0.6,1.0,53,0.0461,supported,637.013
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",1.0,0.7,1.0,1.0,0.6667,54,0.047,partial_matches,1221.258
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,1.0,0.7,0.0,0.0,0.0,0,0.0,no_matches,322.593
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,1.0,0.7,0.4,0.2,0.5,2,0.0017,partial_matches,760.626
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,1.0,0.7,0.0,0.0,0.5,2,0.0017,partial_matches,758.654
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,1.0,0.7,1.0,1.0,0.5,88,0.0765,partial_matches,774.628
+V2 Basic,R10,Family,I am travelling with children,1.0,0.7,0.0,0.0,0.0,0,0.0,no_matches,277.097
+V2 Basic,R11,Literature,I enjoy poetry and literature,1.0,0.7,0.2,0.1,1.0,2,0.0017,supported,431.406
+V2 Basic,R12,Music,I am interested in music and famous musicians,1.0,0.7,0.0,0.0,0.0,0,0.0,no_matches,393.582
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,1.0,0.75,0.2,0.1,0.5,1,0.0009,partial_matches,723.898
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",1.0,0.75,1.0,1.0,0.6667,16,0.0139,partial_matches,1142.308
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",1.0,0.75,0.2,0.1,0.3333,1,0.0009,partial_matches,859.697
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,1.0,0.75,0.6,0.5,1.0,14,0.0122,supported,507.298
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",1.0,0.75,1.0,0.6,0.3333,6,0.0052,partial_matches,891.587
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,1.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,259.384
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,1.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,448.611
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,1.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,440.181
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,1.0,0.75,0.6,0.3,0.5,3,0.0026,partial_matches,741.986
+V2 Basic,R10,Family,I am travelling with children,1.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,298.2
+V2 Basic,R11,Literature,I enjoy poetry and literature,1.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,455.58
+V2 Basic,R12,Music,I am interested in music and famous musicians,1.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,460.084
+V2 Basic,R01,History,I enjoy historical buildings and medieval architecture,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,555.481
+V2 Basic,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",1.0,0.8,1.0,0.5,0.3333,5,0.0043,partial_matches,1024.969
+V2 Basic,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,707.067
+V2 Basic,R04,Food,I want to explore traditional Macedonian food and local restaurants,1.0,0.8,0.2,0.1,0.5,1,0.0009,partial_matches,900.4
+V2 Basic,R05,Art and Culture,"I am interested in art, museums and cultural heritage",1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,693.025
+V2 Basic,R06,Relaxation,I want a relaxing holiday away from crowded cities,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,311.372
+V2 Basic,R07,Shopping,I want to buy souvenirs and explore traditional markets,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,535.05
+V2 Basic,R08,Beach,I enjoy swimming and sunbathing,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,473.464
+V2 Basic,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,529.938
+V2 Basic,R10,Family,I am travelling with children,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,297.831
+V2 Basic,R11,Literature,I enjoy poetry and literature,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,468.518
+V2 Basic,R12,Music,I am interested in music and famous musicians,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,573.122
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.0,0.6,1.0,1.0,1.0,1146,0.9965,supported,577.351
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.0,0.6,1.0,0.8,1.0,1150,1.0,supported,753.109
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.0,0.6,1.0,1.0,1.0,1150,1.0,supported,759.122
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.0,0.6,1.0,1.0,1.0,706,0.6139,supported,484.658
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.0,0.6,1.0,1.0,1.0,1150,1.0,supported,628.991
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.0,0.6,0.4,0.3,1.0,1084,0.9426,supported,266.639
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.0,0.6,1.0,1.0,1.0,1120,0.9739,supported,462.921
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.0,0.6,1.0,1.0,1.0,444,0.3861,supported,401.485
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.0,0.6,1.0,1.0,1.0,1146,0.9965,supported,476.354
+V2 Enriched,R10,Family,I am travelling with children,0.0,0.6,1.0,1.0,1.0,507,0.4409,supported,263.459
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.0,0.6,0.4,0.2,1.0,1131,0.9835,supported,403.376
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.0,0.6,1.0,0.9,1.0,583,0.507,supported,415.332
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.0,0.65,1.0,1.0,1.0,764,0.6643,supported,468.156
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.0,0.65,1.0,0.8,1.0,1128,0.9809,supported,693.395
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.0,0.65,1.0,1.0,1.0,546,0.4748,supported,643.219
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.0,0.65,1.0,1.0,1.0,55,0.0478,supported,555.842
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.0,0.65,1.0,1.0,1.0,824,0.7165,supported,734.09
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.0,0.65,0.4,0.3,1.0,261,0.227,supported,261.512
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.0,0.65,1.0,1.0,1.0,737,0.6409,supported,471.691
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.0,0.65,1.0,1.0,1.0,424,0.3687,supported,434.96
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.0,0.65,1.0,1.0,1.0,1066,0.927,supported,448.798
+V2 Enriched,R10,Family,I am travelling with children,0.0,0.65,1.0,1.0,1.0,216,0.1878,supported,264.842
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.0,0.65,0.4,0.2,1.0,97,0.0843,supported,379.965
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.0,0.65,1.0,0.9,1.0,96,0.0835,supported,415.981
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.0,0.7,1.0,1.0,1.0,722,0.6278,supported,459.777
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.0,0.7,1.0,0.8,1.0,1029,0.8948,supported,649.365
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.0,0.7,1.0,1.0,1.0,444,0.3861,supported,600.479
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.0,0.7,1.0,1.0,0.5,22,0.0191,partial_matches,716.181
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.0,0.7,1.0,1.0,1.0,781,0.6791,supported,604.77
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.0,0.7,0.4,0.3,1.0,256,0.2226,supported,244.159
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.0,0.7,1.0,1.0,1.0,708,0.6157,supported,440.641
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.0,0.7,1.0,1.0,1.0,226,0.1965,supported,366.121
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.0,0.7,1.0,1.0,1.0,722,0.6278,supported,422.775
+V2 Enriched,R10,Family,I am travelling with children,0.0,0.7,1.0,1.0,1.0,49,0.0426,supported,252.657
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.0,0.7,0.4,0.2,1.0,2,0.0017,supported,360.302
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.0,0.7,1.0,0.9,1.0,9,0.0078,supported,414.071
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.0,0.75,1.0,1.0,1.0,611,0.5313,supported,444.034
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.0,0.75,1.0,0.8,1.0,384,0.3339,supported,649.564
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.0,0.75,1.0,1.0,1.0,318,0.2765,supported,640.679
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.0,0.75,1.0,1.0,0.5,22,0.0191,partial_matches,691.285
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.0,0.75,1.0,1.0,1.0,666,0.5791,supported,603.564
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,226.337
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.0,0.75,1.0,1.0,1.0,30,0.0261,supported,453.68
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.0,0.75,1.0,1.0,1.0,35,0.0304,supported,405.386
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.0,0.75,1.0,1.0,1.0,722,0.6278,supported,460.104
+V2 Enriched,R10,Family,I am travelling with children,0.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,251.186
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.0,0.75,0.4,0.2,0.5,2,0.0017,partial_matches,611.427
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.0,0.75,1.0,0.9,1.0,9,0.0078,supported,417.772
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.0,0.8,1.0,1.0,1.0,611,0.5313,supported,459.06
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.0,0.8,1.0,1.0,0.3333,339,0.2948,partial_matches,887.879
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.0,0.8,1.0,1.0,0.6667,192,0.167,partial_matches,1031.709
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.0,0.8,1.0,1.0,0.5,22,0.0191,partial_matches,702.868
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.0,0.8,1.0,1.0,1.0,666,0.5791,supported,792.469
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,256.852
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,410.947
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,394.95
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.0,0.8,1.0,1.0,1.0,611,0.5313,supported,427.676
+V2 Enriched,R10,Family,I am travelling with children,0.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,249.458
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,384.907
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.0,0.8,1.0,0.9,0.5,9,0.0078,partial_matches,593.663
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.2,0.6,1.0,1.0,1.0,1140,0.9913,supported,454.561
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.2,0.6,1.0,1.0,1.0,1150,1.0,supported,663.17
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.2,0.6,1.0,1.0,1.0,1149,0.9991,supported,678.146
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.2,0.6,1.0,1.0,1.0,423,0.3678,supported,451.12
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.2,0.6,1.0,1.0,1.0,1145,0.9957,supported,601.337
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.2,0.6,0.2,0.2,1.0,1082,0.9409,supported,251.314
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.2,0.6,1.0,1.0,1.0,844,0.7339,supported,451.143
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.2,0.6,1.0,1.0,1.0,441,0.3835,supported,406.551
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.2,0.6,1.0,1.0,1.0,1146,0.9965,supported,459.037
+V2 Enriched,R10,Family,I am travelling with children,0.2,0.6,1.0,1.0,1.0,428,0.3722,supported,252.626
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.2,0.6,0.4,0.2,1.0,1015,0.8826,supported,376.86
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.2,0.6,1.0,0.9,1.0,451,0.3922,supported,365.871
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.2,0.65,1.0,1.0,1.0,722,0.6278,supported,451.237
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.2,0.65,1.0,1.0,1.0,1113,0.9678,supported,648.715
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.2,0.65,1.0,1.0,1.0,444,0.3861,supported,626.665
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.2,0.65,1.0,1.0,1.0,50,0.0435,supported,483.838
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.2,0.65,1.0,1.0,1.0,809,0.7035,supported,606.725
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.2,0.65,0.2,0.2,1.0,261,0.227,supported,252.19
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.2,0.65,1.0,1.0,1.0,719,0.6252,supported,439.655
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.2,0.65,1.0,1.0,1.0,237,0.2061,supported,387.892
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.2,0.65,1.0,1.0,1.0,901,0.7835,supported,457.63
+V2 Enriched,R10,Family,I am travelling with children,0.2,0.65,1.0,1.0,1.0,49,0.0426,supported,262.135
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.2,0.65,0.4,0.2,1.0,25,0.0217,supported,405.131
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.2,0.65,1.0,0.9,1.0,44,0.0383,supported,408.402
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.2,0.7,1.0,1.0,1.0,703,0.6113,supported,466.662
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.2,0.7,1.0,1.0,1.0,385,0.3348,supported,620.044
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.2,0.7,1.0,1.0,1.0,325,0.2826,supported,635.013
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.2,0.7,1.0,1.0,0.5,22,0.0191,partial_matches,711.73
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.2,0.7,1.0,1.0,1.0,720,0.6261,supported,606.743
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.2,0.7,0.2,0.1,1.0,2,0.0017,supported,250.235
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.2,0.7,1.0,1.0,1.0,30,0.0261,supported,455.903
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.2,0.7,1.0,1.0,1.0,77,0.067,supported,424.839
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.2,0.7,1.0,1.0,1.0,722,0.6278,supported,471.035
+V2 Enriched,R10,Family,I am travelling with children,0.2,0.7,1.0,1.0,1.0,36,0.0313,supported,252.706
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.2,0.7,0.4,0.2,1.0,2,0.0017,supported,361.2
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.2,0.7,1.0,0.9,1.0,9,0.0078,supported,434.462
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.2,0.75,1.0,1.0,1.0,611,0.5313,supported,481.909
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.2,0.75,1.0,1.0,1.0,340,0.2957,supported,671.775
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.2,0.75,1.0,1.0,1.0,197,0.1713,supported,619.323
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.2,0.75,1.0,1.0,0.5,22,0.0191,partial_matches,718.295
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.2,0.75,1.0,1.0,1.0,666,0.5791,supported,597.063
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.2,0.75,0.0,0.0,0.0,0,0.0,no_matches,248.396
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.2,0.75,1.0,1.0,1.0,28,0.0243,supported,422.333
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.2,0.75,0.0,0.0,0.0,0,0.0,no_matches,404.724
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.2,0.75,1.0,1.0,1.0,614,0.5339,supported,466.979
+V2 Enriched,R10,Family,I am travelling with children,0.2,0.75,0.0,0.0,0.0,0,0.0,no_matches,258.876
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.2,0.75,0.2,0.1,0.5,1,0.0009,partial_matches,613.934
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.2,0.75,1.0,0.9,0.5,9,0.0078,partial_matches,632.766
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.2,0.8,0.2,0.1,0.5,1,0.0009,partial_matches,714.99
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.2,0.8,0.2,0.1,0.3333,1,0.0009,partial_matches,830.754
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.2,0.8,0.2,0.1,0.3333,1,0.0009,partial_matches,860.014
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.2,0.8,1.0,1.0,0.5,22,0.0191,partial_matches,757.909
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.2,0.8,1.0,1.0,0.3333,79,0.0687,partial_matches,875.237
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.2,0.8,0.0,0.0,0.0,0,0.0,no_matches,254.059
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.2,0.8,0.0,0.0,0.0,0,0.0,no_matches,465.12
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.2,0.8,0.0,0.0,0.0,0,0.0,no_matches,392.012
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.2,0.8,1.0,1.0,0.5,96,0.0835,partial_matches,697.791
+V2 Enriched,R10,Family,I am travelling with children,0.2,0.8,0.0,0.0,0.0,0,0.0,no_matches,265.552
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.2,0.8,0.0,0.0,0.0,0,0.0,no_matches,470.969
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.2,0.8,0.0,0.0,0.0,0,0.0,no_matches,419.044
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.4,0.6,1.0,1.0,1.0,985,0.8565,supported,466.858
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.4,0.6,1.0,1.0,1.0,1134,0.9861,supported,683.286
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.4,0.6,1.0,1.0,1.0,828,0.72,supported,776.263
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.4,0.6,1.0,1.0,1.0,297,0.2583,supported,555.497
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.4,0.6,1.0,1.0,1.0,950,0.8261,supported,688.781
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.4,0.6,0.8,0.7,1.0,835,0.7261,supported,294.595
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.4,0.6,1.0,1.0,1.0,782,0.68,supported,486.563
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.4,0.6,1.0,1.0,1.0,420,0.3652,supported,443.551
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.4,0.6,1.0,1.0,1.0,1147,0.9974,supported,523.381
+V2 Enriched,R10,Family,I am travelling with children,0.4,0.6,1.0,1.0,1.0,216,0.1878,supported,270.818
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.4,0.6,0.4,0.2,1.0,120,0.1043,supported,411.542
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.4,0.6,1.0,0.9,1.0,101,0.0878,supported,419.308
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.4,0.65,1.0,1.0,1.0,719,0.6252,supported,475.462
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.4,0.65,1.0,1.0,1.0,765,0.6652,supported,673.548
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.4,0.65,1.0,1.0,1.0,429,0.373,supported,625.285
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.4,0.65,1.0,1.0,1.0,35,0.0304,supported,476.98
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.4,0.65,1.0,1.0,1.0,750,0.6522,supported,610.22
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.4,0.65,0.8,0.7,1.0,141,0.1226,supported,258.761
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.4,0.65,1.0,1.0,1.0,397,0.3452,supported,457.483
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.4,0.65,1.0,1.0,1.0,205,0.1783,supported,403.459
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.4,0.65,1.0,1.0,1.0,765,0.6652,supported,473.402
+V2 Enriched,R10,Family,I am travelling with children,0.4,0.65,1.0,1.0,1.0,48,0.0417,supported,242.893
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.4,0.65,0.4,0.2,1.0,2,0.0017,supported,405.82
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.4,0.65,1.0,0.9,1.0,9,0.0078,supported,409.781
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.4,0.7,1.0,1.0,1.0,617,0.5365,supported,497.247
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.4,0.7,1.0,1.0,1.0,371,0.3226,supported,686.845
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.4,0.7,1.0,1.0,1.0,228,0.1983,supported,622.917
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.4,0.7,1.0,1.0,0.5,22,0.0191,partial_matches,722.622
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.4,0.7,1.0,1.0,1.0,664,0.5774,supported,601.315
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.4,0.7,0.0,0.0,0.0,0,0.0,no_matches,260.416
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.4,0.7,1.0,1.0,1.0,29,0.0252,supported,461.591
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.4,0.7,1.0,1.0,1.0,20,0.0174,supported,421.651
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.4,0.7,1.0,1.0,1.0,666,0.5791,supported,509.724
+V2 Enriched,R10,Family,I am travelling with children,0.4,0.7,0.0,0.0,0.0,0,0.0,no_matches,261.08
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.4,0.7,0.2,0.1,0.5,1,0.0009,partial_matches,608.358
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.4,0.7,1.0,0.8,1.0,8,0.007,supported,399.433
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.4,0.75,1.0,1.0,1.0,134,0.1165,supported,482.331
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.4,0.75,1.0,1.0,1.0,61,0.053,supported,736.13
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.4,0.75,1.0,1.0,1.0,39,0.0339,supported,699.952
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.4,0.75,1.0,1.0,0.5,22,0.0191,partial_matches,727.717
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.4,0.75,1.0,1.0,1.0,85,0.0739,supported,629.922
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.4,0.75,0.0,0.0,0.0,0,0.0,no_matches,245.901
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.4,0.75,0.0,0.0,0.0,0,0.0,no_matches,436.143
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.4,0.75,0.0,0.0,0.0,0,0.0,no_matches,420.239
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.4,0.75,1.0,1.0,0.5,297,0.2583,partial_matches,694.796
+V2 Enriched,R10,Family,I am travelling with children,0.4,0.75,0.0,0.0,0.0,0,0.0,no_matches,258.454
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.4,0.75,0.0,0.0,0.0,0,0.0,no_matches,402.019
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.4,0.75,0.0,0.0,0.0,0,0.0,no_matches,392.484
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,457.634
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,668.375
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,642.875
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.4,0.8,0.8,0.4,0.5,4,0.0035,partial_matches,773.03
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.4,0.8,1.0,1.0,0.3333,69,0.06,partial_matches,963.608
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,293.597
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,496.425
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,527.461
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.4,0.8,1.0,1.0,0.5,66,0.0574,partial_matches,712.403
+V2 Enriched,R10,Family,I am travelling with children,0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,264.422
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,399.116
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.4,0.8,0.0,0.0,0.0,0,0.0,no_matches,408.93
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.6,0.6,1.0,1.0,1.0,791,0.6878,supported,454.089
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.6,0.6,1.0,1.0,1.0,1052,0.9148,supported,676.825
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.6,0.6,1.0,1.0,1.0,501,0.4357,supported,622.716
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.6,0.6,0.8,0.9,1.0,284,0.247,supported,473.984
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.6,0.6,1.0,1.0,1.0,842,0.7322,supported,579.491
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.6,0.6,0.8,0.9,1.0,444,0.3861,supported,279.34
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.6,0.6,1.0,1.0,1.0,661,0.5748,supported,451.655
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.6,0.6,1.0,1.0,1.0,323,0.2809,supported,402.747
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.6,0.6,1.0,1.0,1.0,1099,0.9557,supported,468.453
+V2 Enriched,R10,Family,I am travelling with children,0.6,0.6,1.0,1.0,1.0,73,0.0635,supported,261.041
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.6,0.6,0.2,0.2,1.0,36,0.0313,supported,388.642
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.6,0.6,1.0,0.9,1.0,34,0.0296,supported,421.46
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.6,0.65,1.0,1.0,1.0,648,0.5635,supported,465.926
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.6,0.65,1.0,1.0,1.0,392,0.3409,supported,653.413
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.6,0.65,1.0,1.0,1.0,273,0.2374,supported,615.34
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.6,0.65,0.8,0.9,1.0,45,0.0391,supported,471.851
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.6,0.65,1.0,1.0,1.0,702,0.6104,supported,597.598
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.6,0.65,0.8,0.9,1.0,12,0.0104,supported,250.325
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.6,0.65,1.0,1.0,1.0,38,0.033,supported,426.97
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.6,0.65,1.0,1.0,1.0,48,0.0417,supported,393.156
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.6,0.65,1.0,1.0,1.0,738,0.6417,supported,460.866
+V2 Enriched,R10,Family,I am travelling with children,0.6,0.65,0.6,0.3,1.0,3,0.0026,supported,254.23
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.6,0.65,0.2,0.1,0.5,1,0.0009,partial_matches,577.036
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.6,0.65,1.0,0.7,1.0,7,0.0061,supported,408.211
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.6,0.7,1.0,1.0,1.0,330,0.287,supported,460.836
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.6,0.7,1.0,1.0,1.0,190,0.1652,supported,660.372
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.6,0.7,1.0,1.0,1.0,84,0.073,supported,664.125
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.6,0.7,1.0,1.0,1.0,22,0.0191,supported,505.493
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.6,0.7,1.0,1.0,1.0,131,0.1139,supported,649.815
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.6,0.7,0.0,0.0,0.0,0,0.0,no_matches,258.88
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.6,0.7,1.0,0.5,0.5,5,0.0043,partial_matches,760.43
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.6,0.7,0.0,0.0,0.0,0,0.0,no_matches,403.513
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.6,0.7,1.0,1.0,1.0,424,0.3687,supported,485.554
+V2 Enriched,R10,Family,I am travelling with children,0.6,0.7,0.0,0.0,0.0,0,0.0,no_matches,284.166
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.6,0.7,0.0,0.0,0.0,0,0.0,no_matches,418.199
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.6,0.7,0.0,0.0,0.0,0,0.0,no_matches,420.715
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.6,0.75,0.4,0.2,1.0,2,0.0017,supported,465.37
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.6,0.75,1.0,1.0,0.3333,16,0.0139,partial_matches,848.764
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.6,0.75,0.6,0.3,0.6667,3,0.0026,partial_matches,1034.124
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.6,0.75,1.0,0.9,0.5,9,0.0078,partial_matches,716.104
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.6,0.75,1.0,1.0,0.3333,71,0.0617,partial_matches,818.87
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.6,0.75,0.0,0.0,0.0,0,0.0,no_matches,254.164
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.6,0.75,0.0,0.0,0.0,0,0.0,no_matches,422.297
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.6,0.75,0.0,0.0,0.0,0,0.0,no_matches,404.957
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.6,0.75,1.0,1.0,0.5,81,0.0704,partial_matches,697.946
+V2 Enriched,R10,Family,I am travelling with children,0.6,0.75,0.0,0.0,0.0,0,0.0,no_matches,257.277
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.6,0.75,0.0,0.0,0.0,0,0.0,no_matches,402.25
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.6,0.75,0.0,0.0,0.0,0,0.0,no_matches,415.23
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,432.077
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,605.641
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,710.562
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,463.904
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.6,0.8,1.0,1.0,0.3333,12,0.0104,partial_matches,826.023
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,254.304
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,447.013
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,397.163
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.6,0.8,1.0,0.5,0.5,5,0.0043,partial_matches,651.51
+V2 Enriched,R10,Family,I am travelling with children,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,260.315
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,386.968
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.6,0.8,0.0,0.0,0.0,0,0.0,no_matches,425.007
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.8,0.6,1.0,1.0,1.0,710,0.6174,supported,462.718
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.8,0.6,1.0,1.0,1.0,655,0.5696,supported,661.591
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.8,0.6,1.0,1.0,1.0,374,0.3252,supported,623.982
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.8,0.6,0.6,0.7,1.0,279,0.2426,supported,490.614
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.8,0.6,1.0,1.0,1.0,744,0.647,supported,608.108
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.8,0.6,1.0,0.8,1.0,154,0.1339,supported,256.635
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.8,0.6,1.0,0.9,1.0,186,0.1617,supported,454.993
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.8,0.6,0.6,0.7,1.0,121,0.1052,supported,391.68
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.8,0.6,1.0,1.0,1.0,976,0.8487,supported,445.269
+V2 Enriched,R10,Family,I am travelling with children,0.8,0.6,0.6,0.6,1.0,18,0.0157,supported,254.966
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.8,0.6,0.2,0.1,1.0,7,0.0061,supported,389.954
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.8,0.6,0.8,0.7,1.0,10,0.0087,supported,416.043
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.8,0.65,1.0,1.0,1.0,452,0.393,supported,458.663
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.8,0.65,1.0,1.0,1.0,243,0.2113,supported,668.478
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.8,0.65,1.0,1.0,1.0,135,0.1174,supported,649.192
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.8,0.65,0.6,0.7,1.0,63,0.0548,supported,498.697
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.8,0.65,1.0,1.0,1.0,218,0.1896,supported,609.452
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.8,0.65,0.0,0.0,0.0,0,0.0,no_matches,274.929
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.8,0.65,1.0,1.0,1.0,12,0.0104,supported,436.47
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.8,0.65,0.6,0.7,1.0,18,0.0157,supported,416.694
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.8,0.65,1.0,1.0,1.0,532,0.4626,supported,475.189
+V2 Enriched,R10,Family,I am travelling with children,0.8,0.65,0.0,0.0,0.0,0,0.0,no_matches,256.392
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.8,0.65,0.2,0.1,1.0,2,0.0017,supported,420.553
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.8,0.65,0.0,0.0,0.0,0,0.0,no_matches,413.512
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.8,0.7,1.0,1.0,1.0,21,0.0183,supported,461.941
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.8,0.7,1.0,1.0,1.0,69,0.06,supported,668.277
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.8,0.7,1.0,1.0,1.0,31,0.027,supported,633.407
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.8,0.7,0.6,0.7,1.0,14,0.0122,supported,475.536
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.8,0.7,1.0,1.0,0.6667,75,0.0652,partial_matches,1027.048
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.8,0.7,0.0,0.0,0.0,0,0.0,no_matches,250.063
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.8,0.7,0.2,0.1,0.5,1,0.0009,partial_matches,654.711
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.8,0.7,0.0,0.0,0.0,0,0.0,no_matches,411.657
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.8,0.7,1.0,1.0,0.5,122,0.1061,partial_matches,680.84
+V2 Enriched,R10,Family,I am travelling with children,0.8,0.7,0.0,0.0,0.0,0,0.0,no_matches,240.248
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.8,0.7,0.0,0.0,0.0,0,0.0,no_matches,415.301
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.8,0.7,0.0,0.0,0.0,0,0.0,no_matches,418.71
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.8,0.75,0.0,0.0,0.0,0,0.0,no_matches,463.782
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.8,0.75,1.0,1.0,0.3333,14,0.0122,partial_matches,858.566
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.8,0.75,0.4,0.2,0.3333,2,0.0017,partial_matches,854.503
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.8,0.75,0.2,0.1,0.5,1,0.0009,partial_matches,715.095
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.8,0.75,1.0,1.0,0.3333,27,0.0235,partial_matches,810.738
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.8,0.75,0.0,0.0,0.0,0,0.0,no_matches,254.415
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.8,0.75,0.0,0.0,0.0,0,0.0,no_matches,431.243
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.8,0.75,0.0,0.0,0.0,0,0.0,no_matches,407.963
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.8,0.75,1.0,1.0,0.5,20,0.0174,partial_matches,690.85
+V2 Enriched,R10,Family,I am travelling with children,0.8,0.75,0.0,0.0,0.0,0,0.0,no_matches,327.123
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.8,0.75,0.0,0.0,0.0,0,0.0,no_matches,389.286
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.8,0.75,0.0,0.0,0.0,0,0.0,no_matches,419.815
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,421.731
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",0.8,0.8,0.2,0.1,0.3333,1,0.0009,partial_matches,816.065
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,626.118
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,504.869
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,620.499
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,221.386
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,462.547
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,395.5
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,0.8,0.8,0.2,0.1,0.5,1,0.0009,partial_matches,680.006
+V2 Enriched,R10,Family,I am travelling with children,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,262.658
+V2 Enriched,R11,Literature,I enjoy poetry and literature,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,391.925
+V2 Enriched,R12,Music,I am interested in music and famous musicians,0.8,0.8,0.0,0.0,0.0,0,0.0,no_matches,416.448
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,1.0,0.6,1.0,1.0,1.0,530,0.4609,supported,451.154
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",1.0,0.6,1.0,1.0,1.0,320,0.2783,supported,654.186
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",1.0,0.6,1.0,1.0,1.0,211,0.1835,supported,637.033
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,1.0,0.6,0.6,0.6,1.0,276,0.24,supported,476.116
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",1.0,0.6,1.0,1.0,1.0,341,0.2965,supported,616.474
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,1.0,0.6,0.2,0.3,1.0,62,0.0539,supported,277.982
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,1.0,0.6,0.6,0.6,1.0,33,0.0287,supported,470.346
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,1.0,0.6,0.4,0.5,1.0,60,0.0522,supported,406.479
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,1.0,0.6,1.0,1.0,1.0,734,0.6383,supported,478.67
+V2 Enriched,R10,Family,I am travelling with children,1.0,0.6,0.2,0.1,1.0,3,0.0026,supported,263.061
+V2 Enriched,R11,Literature,I enjoy poetry and literature,1.0,0.6,0.2,0.1,1.0,2,0.0017,supported,410.821
+V2 Enriched,R12,Music,I am interested in music and famous musicians,1.0,0.6,0.2,0.1,0.5,1,0.0009,partial_matches,614.106
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,1.0,0.65,1.0,1.0,1.0,71,0.0617,supported,496.859
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",1.0,0.65,1.0,1.0,1.0,116,0.1009,supported,680.797
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",1.0,0.65,1.0,1.0,1.0,73,0.0635,supported,635.354
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,1.0,0.65,0.6,0.6,1.0,82,0.0713,supported,479.12
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",1.0,0.65,1.0,1.0,1.0,93,0.0809,supported,602.053
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,1.0,0.65,0.0,0.0,0.0,0,0.0,no_matches,249.497
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,1.0,0.65,0.6,0.3,0.5,3,0.0026,partial_matches,665.39
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,1.0,0.65,0.0,0.0,0.5,4,0.0035,partial_matches,595.709
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,1.0,0.65,1.0,1.0,0.5,221,0.1922,partial_matches,686.141
+V2 Enriched,R10,Family,I am travelling with children,1.0,0.65,0.0,0.0,0.0,0,0.0,no_matches,256.187
+V2 Enriched,R11,Literature,I enjoy poetry and literature,1.0,0.65,0.0,0.0,0.5,1,0.0009,partial_matches,581.397
+V2 Enriched,R12,Music,I am interested in music and famous musicians,1.0,0.65,0.0,0.0,0.0,0,0.0,no_matches,416.753
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,1.0,0.7,0.4,0.2,1.0,2,0.0017,supported,444.363
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",1.0,0.7,1.0,1.0,0.6667,34,0.0296,partial_matches,1065.799
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",1.0,0.7,1.0,0.9,0.6667,9,0.0078,partial_matches,1026.745
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,1.0,0.7,0.6,0.4,1.0,14,0.0122,supported,476.97
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",1.0,0.7,1.0,1.0,0.6667,46,0.04,partial_matches,1016.942
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,1.0,0.7,0.0,0.0,0.0,0,0.0,no_matches,260.541
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,1.0,0.7,0.0,0.0,0.0,0,0.0,no_matches,433.321
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,1.0,0.7,0.0,0.0,0.0,0,0.0,no_matches,399.998
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,1.0,0.7,1.0,1.0,0.5,45,0.0391,partial_matches,786.329
+V2 Enriched,R10,Family,I am travelling with children,1.0,0.7,0.0,0.0,0.0,0,0.0,no_matches,251.95
+V2 Enriched,R11,Literature,I enjoy poetry and literature,1.0,0.7,0.0,0.0,0.0,0,0.0,no_matches,403.237
+V2 Enriched,R12,Music,I am interested in music and famous musicians,1.0,0.7,0.0,0.0,0.0,0,0.0,no_matches,423.03
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,1.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,466.729
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",1.0,0.75,1.0,1.0,0.3333,14,0.0122,partial_matches,901.808
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",1.0,0.75,0.2,0.1,0.3333,1,0.0009,partial_matches,849.426
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,1.0,0.75,0.0,0.0,0.5,1,0.0009,partial_matches,712.383
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",1.0,0.75,1.0,0.5,0.3333,5,0.0043,partial_matches,798.537
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,1.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,255.317
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,1.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,439.584
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,1.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,394.88
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,1.0,0.75,0.6,0.3,0.5,3,0.0026,partial_matches,765.037
+V2 Enriched,R10,Family,I am travelling with children,1.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,252.208
+V2 Enriched,R11,Literature,I enjoy poetry and literature,1.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,414.261
+V2 Enriched,R12,Music,I am interested in music and famous musicians,1.0,0.75,0.0,0.0,0.0,0,0.0,no_matches,406.332
+V2 Enriched,R01,History,I enjoy historical buildings and medieval architecture,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,451.996
+V2 Enriched,R02,Nature,"I love peaceful lakes, waterfalls and beautiful landscapes",1.0,0.8,0.6,0.3,0.3333,3,0.0026,partial_matches,865.234
+V2 Enriched,R03,Adventure,"I enjoy hiking, mountain trails and outdoor adventures",1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,641.047
+V2 Enriched,R04,Food,I want to explore traditional Macedonian food and local restaurants,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,488.061
+V2 Enriched,R05,Art and Culture,"I am interested in art, museums and cultural heritage",1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,569.774
+V2 Enriched,R06,Relaxation,I want a relaxing holiday away from crowded cities,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,252.078
+V2 Enriched,R07,Shopping,I want to buy souvenirs and explore traditional markets,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,447.811
+V2 Enriched,R08,Beach,I enjoy swimming and sunbathing,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,408.715
+V2 Enriched,R09,Archaeology,I want to discover ancient civilisations and archaeological ruins,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,453.39
+V2 Enriched,R10,Family,I am travelling with children,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,251.678
+V2 Enriched,R11,Literature,I enjoy poetry and literature,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,391.63
+V2 Enriched,R12,Music,I am interested in music and famous musicians,1.0,0.8,0.0,0.0,0.0,0,0.0,no_matches,409.356

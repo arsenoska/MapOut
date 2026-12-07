@@ -624,7 +624,7 @@ def main():
             category_embeddings=category_embeddings,
             user_interests=preferences["interests"],
             model=model,
-            alpha=0.2,
+            alpha=0.4,
             min_relevance=0.65
         )
 
