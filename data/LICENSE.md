@@ -74,3 +74,14 @@ No guarantee is provided regarding completeness, accuracy or suitability for a p
 This document records applicable upstream licences. It does not independently grant rights to third-party content.
 
 Public distribution of the combined dataset remains subject to completion of the source attribution and licensing compatibility review.
+
+## Basic Dataset Licence
+
+The MapOut basic attraction database is distributed
+under the Open Data Commons Open Database License
+(ODbL) v1.0, subject to applicable upstream rights.
+
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Copyright © OpenStreetMap contributors.
+Data also obtained through OpenTripMap.
