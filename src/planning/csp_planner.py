@@ -1,15 +1,19 @@
 import math
+from functools import lru_cache
 from src.routing.route_matrix import get_route_matrix
 
 
 MAX_CSP_CANDIDATES = 20
 BEAM_WIDTH = 80
-MAX_SEARCH_NODES = 15000
+MAX_SEARCH_NODES = 60000
 MAX_WALK_BETWEEN_STOPS = 40.0
 EPSILON = 1e-7
 
 NEURAL_RELEVANCE_WEIGHT = 40.0
-INTEREST_COVERAGE_WEIGHT = 25.0
+INTEREST_COVERAGE_WEIGHT = 100.0
+CATEGORY_BALANCE_WEIGHT = 80.0
+VISIT_UTILIZATION_WEIGHT = 400.0
+MAX_ADAPTIVE_CANDIDATES = 40
 MIN_RELEVANCE = 0.65
 
 
@@ -152,7 +156,12 @@ def generate_csp_itinerary(
             )
         )
 
-    suitable = suitable[:MAX_CSP_CANDIDATES]
+    candidate_limit = MAX_CSP_CANDIDATES
+    if use_neural:
+        candidate_limit = min(MAX_ADAPTIVE_CANDIDATES, max(
+            MAX_CSP_CANDIDATES, 10 * days
+        ))
+    suitable = suitable[:candidate_limit]
     n = len(suitable)
 
     def empty_day():
@@ -320,10 +329,14 @@ def generate_csp_itinerary(
             suitable[index]["_duration"],
         )
 
+    if use_neural:
+        candidates = list(range(n))
+
     candidates.sort(key=priority)
 
     # STEP 4: Validate daily routes.
 
+    @lru_cache(maxsize=65536)
     def route_metrics(route):
 
         if not route:
@@ -407,12 +420,31 @@ def generate_csp_itinerary(
                     if score >= min_relevance:
                         covered_interests.add(interest)
 
+            category_counts = {interest: 0 for interest in interests}
+            for index in selected:
+                categories = suitable[index].get("categories", [])
+                if isinstance(categories, str):
+                    categories = categories.split("|")
+                labels = {str(category).strip().lower() for category in categories}
+                for interest in interests & labels:
+                    category_counts[interest] += 1
+
+            counts = list(category_counts.values())
+            category_coverage = sum(count > 0 for count in counts)
+            balance = min(counts) / max(counts) if counts and max(counts) else 0.0
+            visit_utilization = sum(metric[0] for metric in metrics) / (
+                days * minutes_per_day
+            )
+
             return (
-                100 * len(selected)
+                35 * len(selected)
                 + NEURAL_RELEVANCE_WEIGHT * relevance
                 + INTEREST_COVERAGE_WEIGHT * len(covered_interests)
+                + 100 * category_coverage
+                + CATEGORY_BALANCE_WEIGHT * balance
+                + VISIT_UTILIZATION_WEIGHT * visit_utilization
                 - 0.6 * walking_minutes
-                - 0.08 * imbalance
+                - 0.65 * imbalance
             )
 
         relevance = sum(

@@ -101,19 +101,23 @@ SPECIFIC_INTEREST_RULES = {
         "zoological garden", "zoological park"
     },
     "traditional market": {
-        "traditional market", "traditional markets", "historic market",
-        "historic markets", "old bazaar", "old bazaars"
+        "traditional market", "traditional markets",
+        "historic market", "historic markets",
+        "old bazaar", "old bazaars"
     },
     "handicrafts": {
-        "handicraft", "handicrafts", "local crafts", "traditional crafts",
+        "handicraft", "handicrafts",
+        "local crafts", "traditional crafts",
         "artisan crafts", "craft shops"
     },
     "library": {
-        "library", "libraries", "biblioteka", "biblioteki"
+        "library", "libraries",
+        "biblioteka", "biblioteki"
     },
     "literary museum": {
-        "literary museum", "literary museums", "literature museum",
-        "literature museums", "writers museum", "writer museum"
+        "literary museum", "literary museums",
+        "literature museum", "literature museums",
+        "writers museum", "writer museum"
     },
     "museum": {
         "museum", "museums"
@@ -179,10 +183,16 @@ TYPE_ALIASES = {
 
 def normalize_type(value):
     """Convert structured type identifiers into readable phrases."""
+
     value = str(value or "").strip().lower()
+
     if value == "unknown":
         return ""
-    return TYPE_ALIASES.get(value, value.replace("_", " "))
+
+    return TYPE_ALIASES.get(
+        value,
+        value.replace("_", " ")
+    )
 
 
 def contains_term(text, term):
@@ -200,7 +210,11 @@ def get_specific_interest_rules(interest):
 
     interest = interest.lower().strip()
 
-    literary = any(contains_term(interest, term) for term in SPECIFIC_INTEREST_RULES["literary museum"])
+    literary = any(
+        contains_term(interest, term)
+        for term in SPECIFIC_INTEREST_RULES["literary museum"]
+    )
+
     return [
         terms
         for key, terms in SPECIFIC_INTEREST_RULES.items()
@@ -242,33 +256,77 @@ def matches_specific_interest(attraction, interest):
     ]).lower()
 
     def matches_rule(terms):
+
         if terms == SPECIFIC_INTEREST_RULES["traditional market"]:
-            return any(contains_term(evidence, term) for term in (
-                "bazaar", "bazaars", "traditional market", "historic market",
-                "čaršija", "carsija", "bezisten"
-            ))
+
+            return any(
+                contains_term(evidence, term)
+                for term in (
+                    "bazaar",
+                    "bazaars",
+                    "traditional market",
+                    "historic market",
+                    "čaršija",
+                    "carsija",
+                    "bezisten"
+                )
+            )
+
         if terms == SPECIFIC_INTEREST_RULES["handicrafts"]:
+
             # Require identifying evidence or explicit craft activity.
-            if any(contains_term(evidence, term) for term in (
-                "handicraft", "handicrafts", "handmade", "craft shop",
-                "craft shops", "artisan", "craft workshop"
-            )):
+            if any(
+                contains_term(evidence, term)
+                for term in (
+                    "handicraft",
+                    "handicrafts",
+                    "handmade",
+                    "craft shop",
+                    "craft shops",
+                    "artisan",
+                    "craft workshop"
+                )
+            ):
                 return True
-            description = str(attraction.get("description", "") or "").lower()
-            return any(contains_term(description, term) for term in (
-                "craft shops", "local crafts", "traditional crafts",
-                "handicrafts", "handmade paper", "woodwork"
-            ))
+
+            description = str(
+                attraction.get("description", "") or ""
+            ).lower()
+
+            return any(
+                contains_term(description, term)
+                for term in (
+                    "craft shops",
+                    "local crafts",
+                    "traditional crafts",
+                    "handicrafts",
+                    "handmade paper",
+                    "woodwork"
+                )
+            )
+
         if terms == SPECIFIC_INTEREST_RULES["literary museum"]:
-            if any(contains_term(evidence, term) for term in terms):
+
+            if any(
+                contains_term(evidence, term)
+                for term in terms
+            ):
                 return True
+
             return (
                 contains_term(evidence, "museum")
                 and contains_term(evidence, "literature")
             )
-        return any(contains_term(evidence, term) for term in terms)
 
-    return all(matches_rule(terms) for terms in rules)
+        return any(
+            contains_term(evidence, term)
+            for term in terms
+        )
+
+    return all(
+        matches_rule(terms)
+        for terms in rules
+    )
 
 
 def build_attraction_text(attraction):
@@ -277,10 +335,21 @@ def build_attraction_text(attraction):
     name = attraction.get("name", "")
     city = attraction.get("city", "")
     region = attraction.get("region", "")
-    categories = attraction.get("categories", "").replace("|", ", ")
+
+    categories = attraction.get(
+        "categories", ""
+    ).replace("|", ", ")
+
     description = attraction.get("description", "")
-    primary_type = normalize_type(attraction.get("primary_type", ""))
-    type_text = f"Attraction type: {primary_type}. " if primary_type else ""
+
+    primary_type = normalize_type(
+        attraction.get("primary_type", "")
+    )
+
+    type_text = (
+        f"Attraction type: {primary_type}. "
+        if primary_type else ""
+    )
 
     return (
         f"{name}. "
@@ -309,7 +378,12 @@ def generate_attraction_embeddings(attractions, model):
     return embeddings
 
 
-def rank_attractions(attractions, embeddings, user_interests, model):
+def rank_attractions(
+    attractions,
+    embeddings,
+    user_interests,
+    model
+):
     """Rank attractions based on semantic similarity."""
 
     user_embedding = model.encode(
@@ -322,9 +396,13 @@ def rank_attractions(attractions, embeddings, user_interests, model):
 
     ranked_attractions = []
 
-    for attraction, score in zip(attractions, similarity_scores):
+    for attraction, score in zip(
+        attractions,
+        similarity_scores
+    ):
 
         item = attraction.copy()
+
         item["_semantic_score"] = float(score)
 
         ranked_attractions.append(item)
@@ -340,7 +418,9 @@ def rank_attractions(attractions, embeddings, user_interests, model):
 def generate_category_embeddings(model):
     """Generate embeddings for all interest categories."""
 
-    category_texts = list(CATEGORY_DESCRIPTIONS.values())
+    category_texts = list(
+        CATEGORY_DESCRIPTIONS.values()
+    )
 
     return model.encode(
         category_texts,
@@ -349,10 +429,16 @@ def generate_category_embeddings(model):
     )
 
 
-def detect_interest_categories(user_interests, model, category_embeddings):
+def detect_interest_categories(
+    user_interests,
+    model,
+    category_embeddings
+):
     """Calculate semantic relevance for each interest category."""
 
-    category_names = list(CATEGORY_DESCRIPTIONS.keys())
+    category_names = list(
+        CATEGORY_DESCRIPTIONS.keys()
+    )
 
     user_embedding = model.encode(
         user_interests,
@@ -364,7 +450,10 @@ def detect_interest_categories(user_interests, model, category_embeddings):
 
     category_scores = {
         category: float(score)
-        for category, score in zip(category_names, scores)
+        for category, score in zip(
+            category_names,
+            scores
+        )
     }
 
     return dict(
@@ -379,7 +468,10 @@ def detect_interest_categories(user_interests, model, category_embeddings):
 def load_or_generate_embeddings(attractions, model):
     """Load cached attraction embeddings or generate new ones."""
 
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    CACHE_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     texts = [
         build_attraction_text(attraction)
@@ -398,7 +490,9 @@ def load_or_generate_embeddings(attractions, model):
         cache_data.encode("utf-8")
     ).hexdigest()
 
-    cache_file = CACHE_DIR / f"attractions_{fingerprint}.npy"
+    cache_file = (
+        CACHE_DIR / f"attractions_{fingerprint}.npy"
+    )
 
     if cache_file.exists():
 
@@ -416,7 +510,10 @@ def load_or_generate_embeddings(attractions, model):
         model
     )
 
-    np.save(cache_file, embeddings)
+    np.save(
+        cache_file,
+        embeddings
+    )
 
     print("Attraction embeddings saved.")
 
@@ -434,7 +531,9 @@ def rank_attractions_hybrid(
     """Rank attractions using neural and category-based relevance."""
 
     if not 0 <= alpha <= 1:
-        raise ValueError("Alpha must be between 0 and 1.")
+        raise ValueError(
+            "Alpha must be between 0 and 1."
+        )
 
     # Generate the user embedding only once
     user_embedding = model.encode(
@@ -457,10 +556,23 @@ def rank_attractions_hybrid(
         )
     }
 
+    # Identify explicit category requests.
+    # For example: History, Nature, Museum or Culture.
+    explicit_category = next(
+        (
+            category
+            for category in CATEGORY_DESCRIPTIONS
+            if category.casefold()
+            == user_interests.strip().casefold()
+        ),
+        None
+    )
+
     ranked_attractions = []
 
     for attraction, neural_score in zip(
-        attractions, neural_scores
+        attractions,
+        neural_scores
     ):
 
         categories = [
@@ -478,8 +590,27 @@ def rank_attractions_hybrid(
         )
 
         # Normalize cosine similarity to [0, 1]
-        neural_score = (float(neural_score) + 1) / 2
-        symbolic_score = (symbolic_score + 1) / 2
+        neural_score = (
+            float(neural_score) + 1
+        ) / 2
+
+        symbolic_score = (
+            symbolic_score + 1
+        ) / 2
+
+        # Exact category requests use structured membership.
+        category_match = (
+            explicit_category is None
+            or any(
+                category.casefold()
+                == explicit_category.casefold()
+                for category in categories
+            )
+        )
+
+        if explicit_category is not None:
+
+            symbolic_score = float(category_match)
 
         # Combine neural and symbolic relevance
         hybrid_score = (
@@ -493,9 +624,10 @@ def rank_attractions_hybrid(
             user_interests
         )
 
-        # Prevent unsupported specific matches from
-        # entering the itinerary through category similarity.
-        if not specific_match:
+        # Prevent unsupported specific matches and incorrect
+        # explicit category matches from entering the itinerary.
+        if not specific_match or not category_match:
+
             hybrid_score = 0.0
 
         item = attraction.copy()
