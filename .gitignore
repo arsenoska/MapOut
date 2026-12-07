@@ -25,3 +25,11 @@ data/versions/attractions_v2_enriched.csv
 
 # Detailed recommendation evaluation results
 evaluation/recommendation/week10/*_recommendations*.csv
+
+# Detailed system evaluation data - local only
+evaluation/system/week10/system_results*.csv
+evaluation/system/week10/manual_review.csv
+evaluation/system/week10/manual_review_before_fixes.csv
+
+# Local regression evidence
+reports/week10/evidence/*regression_tests.txt

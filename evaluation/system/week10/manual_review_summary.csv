@@ -1,0 +1,16 @@
+scenario,destination,review_status,main_finding
+E01,Bitola,Relevant,Interior access unconfirmed
+E02,Resen,Relevant,No major issue identified
+E03,Kruševo,Relevant,Activity availability requires verification
+E04,Prilep,Needs verification,Insufficient archaeological visitor information
+E05,Strumica,Needs verification,Potential duplicates and accessibility concerns
+E06,Ohrid,Partial compliance,Religious complex recognition incomplete
+E07,Mavrovo,Partial compliance,Hiking access and transport compatibility concerns
+E08,Bitola,Relevant,No shopping violation identified
+E09,Skopje,Needs verification,Public access and event schedules
+E10,Tetovo,Partial coverage,Missing food attractions and potential duplicates
+E11,Štip,Relevant,Opening hours unverified
+E12,Gradsko,Partial itinerary,Insufficient attractions warning implemented
+E13,Gostivar,Expected empty,No matching recommendations
+E14,Skopje,Expected empty,Contradictory preferences
+E15,Berovo,Expected empty,All categories excluded

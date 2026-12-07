@@ -9,6 +9,14 @@ EXCLUSION_RULES = {
     "climbing": {
         "climbing", "climb", "mountaineering"
     },
+    "religious buildings": {
+        "religious building", "religious buildings",
+        "religious site", "religious sites",
+        "church", "churches", "cathedral", "chapel",
+        "monastery", "monasteries", "mosque",
+        "mosques", "tekke", "temple", "synagogue",
+        "basilica"
+    },
     "churches": {
         "church", "churches", "cathedral", "chapel"
     },
@@ -144,11 +152,22 @@ def resolve_preference(preference):
     if not preference:
         return None
 
-    # First attempt exact matching.
+    # Prioritize exact rule names.
+    if preference in EXCLUSION_RULES:
+        return preference
+
+    # Match alternative expressions.
     for rule, terms in EXCLUSION_RULES.items():
 
-        if preference == rule or preference in terms:
+        if rule == "religious buildings":
+            continue
+
+        if preference in terms:
             return rule
+
+    # Match general religious-building expressions.
+    if preference in EXCLUSION_RULES["religious buildings"]:
+        return "religious buildings"
 
     # Avoid fuzzy matching short or multi-word preferences.
     if len(preference) < 5 or len(preference.split()) != 1:
@@ -233,9 +252,10 @@ HIKING_ACCESS_PATTERNS = (
     r"\b(?:reached|accessible|accessed) (?:only )?(?:on foot via|by|via) (?:a |the |marked )?(?:mountain |hiking )?trails?\b",
     r"\b(?:full day|half day) hike\b",
     r"\b(?:reached|accessible|accessed) (?:only )?on foot (?:from|along|via|through) (?:the |a )?(?:park |mountain |hiking )?trails?\b",
-    r"\b(?:day hike|multi day hike|trekking) (?:destination|goal)\b",
+    r"\b(?:day hike|multi day hike|trekking) (?:destination|goal|objective)\b",
     r"\b(?:requires?|requiring) (?:a |an )?(?:long |short |strenuous )?(?:hike|hiking|trek)\b",
-    r"\b(?:hiking|trekking) (?:goal|destination)\b",
+    r"\b(?:hiking|trekking) (?:goal|destination|objective)\b",
+    r"\b(?:reached|accessible|accessed) (?:only )?by (?:a |an )?(?:[\w]+ ){0,6}(?:hike|trek)\b",
 )
 
 

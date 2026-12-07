@@ -544,6 +544,27 @@ def display_itinerary(result, destination, days):
 
     print("\n===== Trip Summary =====")
 
+    planned_days = sum(
+        bool(day["attractions"])
+        for day in result["days"]
+    )
+
+    empty_days = days - planned_days
+
+    print(f"Planned days: {planned_days}/{days}")
+
+    if empty_days > 0:
+        print(
+            f"\nWarning: {empty_days} day(s) could not "
+            "be filled with suitable attractions."
+        )
+
+        print(
+            "Consider reducing your trip duration, "
+            "changing your interests or choosing "
+            "another destination."
+        )
+
     print(
         "Total attractions:",
         result["total_attractions"]
@@ -580,6 +601,15 @@ def display_itinerary(result, destination, days):
 
     print("\nAdmission prices are informational estimates.")
     print("Confirm prices before visiting.")
+    print(
+        "\nOpening hours and accessibility "
+        "requirements are not fully verified."
+    )
+
+    print(
+        "Check opening hours, access conditions "
+        "and transport requirements before visiting."
+    )
     print("========================")
 
 
