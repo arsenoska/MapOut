@@ -87,6 +87,19 @@ when they satisfy the specified constraints.
 | Failed tests | 0 |
 | Test success rate | 100% |
 
+## Related Weekly Development
+
+The following weekly development activities provide additional documentation related to dataset preparation, data validation, baseline implementation and testing.
+
+| Week | Related Development | Documentation |
+|---|---|---|
+| Week 4 | Problem representation, initial attraction dataset, structured data representation, data loading and validation. | [Week 4 Documentation](../../reports/week4/) |
+| Week 5 | Dataset expansion, initial baseline implementation and functional testing. | [Week 5 Documentation](../../reports/week5/) |
+| Week 8 | Further dataset development, automated testing and verification of system functionality. | [Week 8 Documentation](../../reports/week8/) |
+
+These activities document the continued development of the dataset and testing methods beyond the initial synthetic dataset and non-AI baseline presented in this assignment.
+
+
 ## Baseline Limitations
 
 The baseline does not use artificial intelligence.
