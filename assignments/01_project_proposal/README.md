@@ -28,11 +28,28 @@ The non-AI baseline will use category-based attraction matching and sequential i
 
 | Document | Description |
 | --- | --- |
-| [Project Canvas](MirjanaArsenoska_Week1_Canvas.pdf) | Project definition, AI methods, baseline, and success criteria |
-| [Project Report](MirjanaArsenoska_Week1_Report.pdf) | Detailed project proposal, requirements, scope, and evaluation plan |
-| [Presentation](MirjanaArsenoska_Week1_Presentation.pdf) | Overview of the project proposal |
+## Deliverables
+
+| Document | Description |
+|---|---|
+| [Project Canvas](Canvas.pdf) | Project definition, AI methods, baseline, and success criteria |
+| [Project Report](Report.pdf) | Detailed project proposal, requirements, scope, and evaluation plan |
+| [Presentation](Presentation.pdf) | Overview of the project proposal |
 | [Diagrams and Mockups](Diagrams_and_Mockups.pdf) | Initial system diagrams and interface mockups |
-| [Weekly Progress Report](Week1_Progress_Report.pdf) | Completed work, decisions, challenges, and next steps |
+| [Weekly Progress Report](Progress_Report.pdf) | Completed work, decisions, challenges, and next steps |
+
+
+## Related Weekly Development
+
+The following weekly development activities provide additional documentation and support the project proposal and initial system design.
+
+| Week | Related Development | Documentation |
+|---|---|---|
+| Week 2 | Project proposal, problem definition, project objectives, proposed solution and initial project scope. | [Week 2 Documentation](../../reports/week2/) |
+| Week 3 | Intelligent agent concepts, PEAS analysis, initial system architecture and application of AI concepts to MapOut. | [Week 3 Documentation](../../reports/week3/) |
+
+These activities contributed to the definition of the project requirements, proposed AI approach and initial system design.
+
 
 ## Proposed Evaluation Metrics
 
