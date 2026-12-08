@@ -34,7 +34,7 @@ def clean_preference(text):
     text = text.strip(" ,.;!?")
 
     text = re.sub(
-        r"\b(?:but|however|although|except|and)\s*$",
+        r"^(?:(?:to|t)\s+(?:visit|explore|see|do|go)|to)\s+",
         "",
         text,
         flags=re.IGNORECASE

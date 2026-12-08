@@ -54,7 +54,7 @@ def format_attraction_price(attraction):
         if price == 0:
             return "Free"
 
-        return f"Estimated в‚¬{price:.2f}"
+        return f"Estimated {price:.2f} EUR"
 
     except (ValueError, TypeError):
         return "Price unavailable"
@@ -464,6 +464,12 @@ def display_itinerary(result, destination, days):
 
             print(f"  - {attraction['name']}")
 
+            description = str(attraction.get("description") or "").strip()
+            if description:
+                print(f"    Description: {description}")
+            else:
+                print("    Description: Unavailable")
+
             legs = day.get("stop_legs", [])
 
             leg = (
@@ -645,8 +651,10 @@ def main():
 
     print("\n===== Dataset Information =====")
     print(f"Active dataset: {dataset_path.name}")
-    if dataset_path != ENRICHED_DATA_PATH:
-        print("Expanded dataset unavailable. Using the original dataset.")
+    if dataset_path.name == "attractions_v2_basic.csv":
+        print("Using the public expanded dataset.")
+    elif dataset_path.name == "attractions.csv":
+        print("Expanded datasets unavailable. Using the original dataset.")
     print(f"Total attractions: {total}")
     print(f"Total destinations: {len(destinations)}")
     print(f"Valid attractions: {valid}/{total}")

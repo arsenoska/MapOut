@@ -11,13 +11,21 @@ ENRICHED_DATA_PATH = (
     DATA_DIR / "versions" / "attractions_v2_enriched.csv"
 )
 
+BASIC_DATA_PATH = (
+    DATA_DIR / "versions" / "attractions_v2_basic.csv"
+)
+
 
 def get_active_dataset_path():
-    # Prefer the expanded dataset when available
+    # Prefer the expanded enriched dataset
     if ENRICHED_DATA_PATH.is_file():
         return ENRICHED_DATA_PATH
 
-    # Use the original dataset as a fallback
+    # Use the public expanded dataset if available
+    if BASIC_DATA_PATH.is_file():
+        return BASIC_DATA_PATH
+
+    # Use the original dataset as a final fallback
     return DATA_PATH
 
 

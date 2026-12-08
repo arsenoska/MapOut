@@ -118,3 +118,18 @@ print(f"Failed: {len(TEST_CASES) - passed}")
 print(f"Success rate: {passed / len(TEST_CASES):.2%}")
 
 assert passed == len(TEST_CASES), "Preference parser tests failed."
+
+import unittest
+
+
+class TestPreferenceTypoRegression(unittest.TestCase):
+
+    def test_missing_letter_in_negative_preference(self):
+        result = parse_preferences(
+            "I don't want t visit churches or monasteries."
+        )
+
+        self.assertEqual(
+            result["negative_preferences"],
+            ["churches", "monasteries"]
+        )

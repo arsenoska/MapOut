@@ -1,4 +1,3 @@
-
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -13,13 +12,9 @@ class TestDataLoader(unittest.TestCase):
         self.temp_dir = TemporaryDirectory()
         self.addCleanup(self.temp_dir.cleanup)
 
-        self.original_path = (
-            Path(self.temp_dir.name) / "original.csv"
-        )
-
-        self.enriched_path = (
-            Path(self.temp_dir.name) / "enriched.csv"
-        )
+        self.original_path = Path(self.temp_dir.name) / "original.csv"
+        self.basic_path = Path(self.temp_dir.name) / "basic.csv"
+        self.enriched_path = Path(self.temp_dir.name) / "enriched.csv"
 
         self.csv_header = (
             "id,name,city,region,categories,latitude,"
@@ -31,20 +26,15 @@ class TestDataLoader(unittest.TestCase):
             self.original_path, "Original Attraction"
         )
 
-        original_patch = patch.object(
-            data_loader, "DATA_PATH", self.original_path
-        )
-
-        enriched_patch = patch.object(
-            data_loader, "ENRICHED_DATA_PATH",
-            self.enriched_path
-        )
-
-        original_patch.start()
-        enriched_patch.start()
-
-        self.addCleanup(original_patch.stop)
-        self.addCleanup(enriched_patch.stop)
+        # Use temporary paths instead of the actual datasets
+        for attribute, path in [
+            ("DATA_PATH", self.original_path),
+            ("BASIC_DATA_PATH", self.basic_path),
+            ("ENRICHED_DATA_PATH", self.enriched_path),
+        ]:
+            dataset_patch = patch.object(data_loader, attribute, path)
+            dataset_patch.start()
+            self.addCleanup(dataset_patch.stop)
 
     def create_dataset(self, path, name):
         row = (
@@ -59,6 +49,10 @@ class TestDataLoader(unittest.TestCase):
 
     def test_enriched_dataset_selected(self):
         self.create_dataset(
+            self.basic_path, "Basic Attraction"
+        )
+
+        self.create_dataset(
             self.enriched_path, "Enriched Attraction"
         )
 
@@ -71,6 +65,22 @@ class TestDataLoader(unittest.TestCase):
 
         self.assertEqual(
             records[0]["name"], "Enriched Attraction"
+        )
+
+    def test_basic_dataset_fallback(self):
+        self.create_dataset(
+            self.basic_path, "Basic Attraction"
+        )
+
+        self.assertEqual(
+            data_loader.get_active_dataset_path(),
+            self.basic_path
+        )
+
+        records = data_loader.load_attractions()
+
+        self.assertEqual(
+            records[0]["name"], "Basic Attraction"
         )
 
     def test_original_dataset_fallback(self):
@@ -87,6 +97,10 @@ class TestDataLoader(unittest.TestCase):
 
     def test_explicit_dataset_path(self):
         self.create_dataset(
+            self.basic_path, "Basic Attraction"
+        )
+
+        self.create_dataset(
             self.enriched_path, "Enriched Attraction"
         )
 
@@ -98,7 +112,7 @@ class TestDataLoader(unittest.TestCase):
             records[0]["name"], "Original Attraction"
         )
 
-    def test_both_datasets_missing(self):
+    def test_all_datasets_missing(self):
         self.original_path.unlink()
 
         with self.assertRaises(FileNotFoundError):
