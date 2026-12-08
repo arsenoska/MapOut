@@ -2,9 +2,12 @@
 
 ## Overview
 
-This assignment demonstrates the structured data model,
-data validation and non-AI baseline of MapOut using
-a synthetic dataset.
+This assignment focuses on the structured data model,
+data preprocessing, validation and non-AI baseline of
+MapOut using a synthetic dataset.
+
+The baseline provides a reference for evaluating the
+improvements introduced by AI in later stages of the project.
 
 ## Requirements
 
@@ -16,11 +19,24 @@ do not require external AI models or API keys.
 
 ## Running the Baseline
 
-Open a terminal in the MapOut project root directory.
+Open a terminal in the MapOut project root directory
+and run:
 
-Run the following command:
+```bash
+python assignments/02_dataset_and_baseline/tests/test_baseline.py
+```
 
-    python assignments/02_dataset_and_baseline/test_baseline.py
+## Data Model
+
+The synthetic dataset contains 20 attraction records
+across three fictional destinations.
+
+The data schema defines the required fields, data types
+and validation constraints. The data dictionary explains
+the purpose and meaning of each field.
+
+Data preprocessing handles missing values, invalid
+records and duplicate identifiers.
 
 ## Baseline Functionality
 
@@ -37,26 +53,48 @@ when they satisfy the specified constraints.
 
 ## Assignment Files
 
-- synthetic_attractions.csv — Synthetic dataset.
-- data_dictionary.md — Data model and field descriptions.
-- test_baseline.py — Baseline and validation tests.
-- Test_Log.csv — Expected and actual test results.
+### Documentation
+
+- [Assignment Report](Report.pdf)
+- [Presentation](Presentation.pdf)
+- [Weekly Progress Report](Progress_Report.pdf)
+
+### Dataset and Data Model
+
+- [Synthetic Dataset](data/synthetic_attractions.csv)
+- [Data Schema](data/schema.json)
+- [Data Dictionary](data/data_dictionary.md)
+
+### Testing
+
+- [Baseline Testing Script](tests/test_baseline.py)
+- [Test Log – CSV](tests/Test_Log.csv)
+- [Test Log – Excel](tests/Test_Log.xlsx)
+
+### Evidence
+
+- [Screenshots](evidence/)
 
 ## Verified Results
 
-- Total dataset records: 20
-- Valid records: 18
-- Rejected records: 2
-- Total tests: 12
-- Passed tests: 12
-- Failed tests: 0
-- Test success rate: 100%
+| Metric | Result |
+|---|---:|
+| Total dataset records | 20 |
+| Valid records | 18 |
+| Rejected records | 2 |
+| Total tests | 12 |
+| Passed tests | 12 |
+| Failed tests | 0 |
+| Test success rate | 100% |
 
 ## Baseline Limitations
 
 The baseline does not use artificial intelligence.
 It relies on predefined rules and processes attractions
-in dataset order without optimizing their selection.
+in dataset order without optimising their selection.
 
 It does not consider travel time between attractions
 or detailed opening hours.
+
+These limitations provide a starting point for further
+development and evaluation of the AI-powered system.

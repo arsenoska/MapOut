@@ -3,14 +3,14 @@ import sys
 from pathlib import Path
 
 # Project root
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
 from src.dataset.validator import validate_attractions
 from src.planning.planner import generate_itinerary
 
 # Load synthetic dataset
-dataset_path = Path(__file__).parent / "synthetic_attractions.csv"
+dataset_path = Path(__file__).resolve().parent.parent / "data" / "synthetic_attractions.csv"
 
 with open(dataset_path, encoding="utf-8-sig") as file:
     raw_attractions = list(csv.DictReader(file))
