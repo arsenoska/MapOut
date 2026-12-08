@@ -169,8 +169,7 @@ MapOut is a non-commercial academic project. Generated descriptions and estimate
 | `scripts/` | Dataset collection and processing |
 | `tests/` | Component tests and validation scenarios |
 | `evaluation/` | Experiments, benchmarks and comparison results |
-| `reports/` | Weekly reports and supporting evidence |
-| `evidence/` | Development screenshots |
+| `docs/` | Weekly reports and supporting evidence |
 | `requirements.txt` | Python dependencies |
 
 ## Running the Project

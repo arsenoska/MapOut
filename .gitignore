@@ -31,4 +31,4 @@ evaluation/system/week10/manual_review.csv
 evaluation/system/week10/manual_review_before_fixes.csv
 
 # Local regression evidence
-reports/week10/evidence/*regression_tests.txt
+docs/week10/evidence/*regression_tests.txt

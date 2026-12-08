@@ -45,8 +45,8 @@ The following weekly development activities provide additional documentation and
 
 | Week | Related Development | Documentation |
 |---|---|---|
-| Week 2 | Project proposal, problem definition, project objectives, proposed solution and initial project scope. | [Week 2 Documentation](../../reports/week2/) |
-| Week 3 | Intelligent agent concepts, PEAS analysis, initial system architecture and application of AI concepts to MapOut. | [Week 3 Documentation](../../reports/week3/) |
+| Week 2 | Project proposal, problem definition, project objectives, proposed solution and initial project scope. | [Week 2 Documentation](../../docs/week2/) |
+| Week 3 | Intelligent agent concepts, PEAS analysis, initial system architecture and application of AI concepts to MapOut. | [Week 3 Documentation](../../docs/week3/) |
 
 These activities contributed to the definition of the project requirements, proposed AI approach and initial system design.
 

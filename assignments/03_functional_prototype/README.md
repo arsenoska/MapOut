@@ -75,12 +75,12 @@ The functional prototype presented in this assignment was developed progressivel
 
 | Development week | Contribution |
 |---|---|
-| [Week 3](../../reports/week3/) | Initial system architecture and workflow design. |
-| [Week 4](../../reports/week4/) | Search problem representation and preparation of the initial dataset. |
-| [Week 6](../../reports/week6/) | Implementation of constraint satisfaction, backtracking, multi-day itinerary planning and routing integration. |
-| [Week 7](../../reports/week7/) | Search optimisation and completion of the functional MVP. |
-| [Week 8](../../reports/week8/) | Improved daily scheduling, starting location integration, walking and driving estimates, and automated testing. |
-| [Week 9](../../reports/week9/) | Neural recommendations, natural language preference processing and integration of the neuro-symbolic approach. |
+| [Week 3](../../docs/week3/) | Initial system architecture and workflow design. |
+| [Week 4](../../docs/week4/) | Search problem representation and preparation of the initial dataset. |
+| [Week 6](../../docs/week6/) | Implementation of constraint satisfaction, backtracking, multi-day itinerary planning and routing integration. |
+| [Week 7](../../docs/week7/) | Search optimisation and completion of the functional MVP. |
+| [Week 8](../../docs/week8/) | Improved daily scheduling, starting location integration, walking and driving estimates, and automated testing. |
+| [Week 9](../../docs/week9/) | Neural recommendations, natural language preference processing and integration of the neuro-symbolic approach. |
 
 Further implementation details, technical decisions, identified problems, testing results and supporting evidence are available in the corresponding weekly development reports.
 

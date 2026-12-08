@@ -93,9 +93,9 @@ The following weekly development activities provide additional documentation rel
 
 | Week | Related Development | Documentation |
 |---|---|---|
-| Week 4 | Problem representation, initial attraction dataset, structured data representation, data loading and validation. | [Week 4 Documentation](../../reports/week4/) |
-| Week 5 | Dataset expansion, initial baseline implementation and functional testing. | [Week 5 Documentation](../../reports/week5/) |
-| Week 8 | Further dataset development, automated testing and verification of system functionality. | [Week 8 Documentation](../../reports/week8/) |
+| Week 4 | Problem representation, initial attraction dataset, structured data representation, data loading and validation. | [Week 4 Documentation](../../docs/week4/) |
+| Week 5 | Dataset expansion, initial baseline implementation and functional testing. | [Week 5 Documentation](../../docs/week5/) |
+| Week 8 | Further dataset development, automated testing and verification of system functionality. | [Week 8 Documentation](../../docs/week8/) |
 
 These activities document the continued development of the dataset and testing methods beyond the initial synthetic dataset and non-AI baseline presented in this assignment.
 
