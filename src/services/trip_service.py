@@ -1,0 +1,272 @@
+
+from functools import lru_cache
+from sentence_transformers import SentenceTransformer
+
+from src.dataset.data_loader import (
+    load_attractions,
+    get_active_dataset_path
+)
+from src.dataset.validator import validate_attractions
+from src.dataset.operations_loader import load_operational_data
+
+from src.recommendation.neural_recommender import (
+    MODEL_NAME,
+    load_or_generate_embeddings,
+    generate_category_embeddings
+)
+from src.recommendation.recommendation_pipeline import (
+    recommend_attractions
+)
+
+from src.planning.csp_planner import generate_csp_itinerary
+from src.planning.travel_schedule import build_travel_days
+from src.planning.admission_costs import calculate_trip_admission
+
+
+def load_validated_dataset():
+
+    dataset_path = get_active_dataset_path()
+    attractions = load_attractions(dataset_path)
+
+    if not attractions:
+        raise ValueError("No attractions available.")
+
+    _, total, valid, warnings = validate_attractions(
+        attractions,
+        verbose=False
+    )
+
+    if valid != total or warnings:
+        raise ValueError(
+            f"Dataset validation failed: {valid}/{total} valid."
+        )
+
+    return dataset_path, attractions
+
+
+@lru_cache(maxsize=1)
+def get_model():
+
+    return SentenceTransformer(MODEL_NAME)
+
+
+@lru_cache(maxsize=1)
+def get_category_embeddings():
+
+    return generate_category_embeddings(
+        get_model()
+    )
+
+
+def get_destinations(attractions):
+
+    return sorted({
+        str(attraction["city"]).strip()
+        for attraction in attractions
+        if str(attraction["city"]).strip()
+    })
+
+
+def get_destination_categories(attractions, destination):
+
+    categories = set()
+
+    for attraction in attractions:
+
+        if attraction["city"].strip().lower() != destination.lower():
+            continue
+
+        values = attraction.get("categories", [])
+
+        if isinstance(values, str):
+            values = values.split("|")
+
+        for category in values:
+
+            category = str(category).strip()
+
+            if category:
+                categories.add(category)
+
+    return sorted(categories)
+
+
+def generate_trip(
+    preferences,
+    dataset_path=None,
+    attractions=None
+):
+
+    if dataset_path is None or attractions is None:
+
+        dataset_path, attractions = load_validated_dataset()
+
+    destination = preferences["destination"].strip()
+    interests = preferences["interests"].strip()
+
+    if not interests:
+        raise ValueError("Travel interests are required.")
+
+    destinations = get_destinations(attractions)
+
+    destination = next(
+        (
+            city for city in destinations
+            if city.lower() == destination.lower()
+        ),
+        None
+    )
+
+    if destination is None:
+        raise ValueError("Destination not found.")
+
+    days = preferences["days"]
+    minutes_per_day = preferences["minutes_per_day"]
+
+    travel_days = build_travel_days(
+        preferences["start_date"],
+        days,
+        preferences["daily_start_time"],
+        minutes_per_day
+    )
+
+    destination_attractions = [
+        attraction
+        for attraction in attractions
+        if attraction["city"].strip().lower()
+        == destination.lower()
+    ]
+
+    model = get_model()
+
+    attraction_embeddings = load_or_generate_embeddings(
+        destination_attractions,
+        model
+    )
+
+    category_embeddings = get_category_embeddings()
+
+    recommendation_result = recommend_attractions(
+        attractions=destination_attractions,
+        attraction_embeddings=attraction_embeddings,
+        category_embeddings=category_embeddings,
+        user_interests=interests,
+        model=model,
+        alpha=0.4,
+        min_relevance=0.65
+    )
+
+    recommendations = recommendation_result[
+        "recommendations"
+    ]
+
+    response = {
+        "status": "success",
+        "destination": destination,
+        "dataset": dataset_path.name,
+        "recommendation": recommendation_result,
+        "itinerary": None,
+        "warnings": []
+    }
+
+    if not recommendations:
+
+        response["status"] = "no_matches"
+
+        response["warnings"].append(
+            "No matching attractions were found."
+        )
+
+        return response
+
+    if recommendation_result["unsupported_interests"]:
+
+        response["warnings"].append(
+            "Some interests could not be matched."
+        )
+
+    operational_data = (
+        load_operational_data()
+        if dataset_path.name == "attractions_v3_enriched.csv"
+        else None
+    )
+
+    result = generate_csp_itinerary(
+        attractions=recommendations,
+        destination=destination,
+        interests=recommendation_result["eligible_interests"],
+        days=days,
+        minutes_per_day=minutes_per_day,
+        starting_point=preferences.get("starting_point"),
+        use_neural=True,
+        travel_days=(
+            travel_days
+            if operational_data is not None
+            else None
+        ),
+        operational_data=operational_data
+    )
+
+    for day, schedule in zip(
+        result["days"],
+        travel_days
+    ):
+        day["schedule"] = schedule
+
+    if operational_data is not None:
+
+        result["admission_costs"] = calculate_trip_admission(
+            operational_data,
+            result
+        )
+
+    else:
+
+        response["warnings"].append(
+            "Operational schedules and prices are unavailable."
+        )
+
+    response["itinerary"] = result
+
+    if not result["total_attractions"]:
+
+        response["status"] = "no_feasible_itinerary"
+
+        response["warnings"].append(
+            "Matching attractions exist, but none fit "
+            "the current itinerary constraints."
+        )
+
+        return response
+
+    if result.get("candidate_limit_applied"):
+
+        response["warnings"].append(
+            "Planning used a subset of eligible attractions."
+        )
+
+    if result.get("search_limit_reached"):
+
+        response["warnings"].append(
+            "Search limit reached. A better itinerary may exist."
+        )
+
+    empty_days = sum(
+        not day["attractions"]
+        for day in result["days"]
+    )
+
+    if empty_days:
+
+        response["warnings"].append(
+            f"{empty_days} day(s) could not be filled."
+        )
+
+    response["warnings"].extend([
+        "Opening hours and accessibility are not fully verified.",
+        "Admission prices are informational estimates.",
+        "Daily scheduling uses walking estimates.",
+        "Return travel is not included."
+    ])
+
+    return response

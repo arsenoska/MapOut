@@ -1,0 +1,205 @@
+
+import logging
+from threading import Lock
+
+import numpy as np
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.encoders import jsonable_encoder
+from pydantic import BaseModel, Field
+
+from src.services.trip_service import (
+    load_validated_dataset,
+    get_destinations,
+    get_destination_categories,
+    generate_trip
+)
+
+
+app = FastAPI(
+    title="MapOut API",
+    description="AI-powered travel itinerary planner",
+    version="1.0.0"
+)
+
+logger = logging.getLogger(__name__)
+planning_lock = Lock()
+
+
+# Allow the local frontend to communicate with the backend.
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"]
+)
+
+
+# Request format for itinerary generation.
+
+class TripRequest(BaseModel):
+
+    destination: str = Field(
+        min_length=1,
+        max_length=100
+    )
+
+    interests: str = Field(
+        min_length=1,
+        max_length=1000
+    )
+
+    days: int = Field(
+        ge=1,
+        le=14
+    )
+
+    minutes_per_day: int = Field(
+        ge=1,
+        le=960
+    )
+
+    start_date: str
+
+    daily_start_time: str = "09:00"
+
+
+# Convert NumPy values into JSON-compatible values.
+
+def prepare_response(data):
+
+    return jsonable_encoder(
+        data,
+        custom_encoder={
+            np.integer: int,
+            np.floating: float,
+            np.bool_: bool,
+            np.ndarray: lambda value: value.tolist()
+        }
+    )
+
+
+# API information.
+
+@app.get("/")
+def home():
+
+    return {
+        "name": "MapOut API",
+        "status": "running",
+        "version": "1.0.0",
+        "documentation": "/docs"
+    }
+
+
+# Check whether the server is running.
+
+@app.get("/api/health")
+def health():
+
+    return {
+        "status": "healthy"
+    }
+
+
+# Return dataset information.
+
+@app.get("/api/dataset")
+def dataset_information():
+
+    path, attractions = load_validated_dataset()
+
+    return {
+        "dataset": path.name,
+        "total_attractions": len(attractions),
+        "total_destinations": len(
+            get_destinations(attractions)
+        )
+    }
+
+
+# Return all available destinations.
+
+@app.get("/api/destinations")
+def destinations():
+
+    _, attractions = load_validated_dataset()
+
+    return {
+        "destinations": get_destinations(attractions)
+    }
+
+
+# Return categories for a selected destination.
+
+@app.get("/api/destinations/{destination}/categories")
+def destination_categories(destination: str):
+
+    _, attractions = load_validated_dataset()
+
+    available = get_destinations(attractions)
+
+    selected = next(
+        (
+            city for city in available
+            if city.lower() == destination.strip().lower()
+        ),
+        None
+    )
+
+    if selected is None:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Destination not found."
+        )
+
+    return {
+        "destination": selected,
+        "categories": get_destination_categories(
+            attractions,
+            selected
+        )
+    }
+
+
+# Generate a personalised itinerary.
+
+@app.post("/api/itinerary")
+def create_itinerary(request: TripRequest):
+
+    try:
+
+        preferences = request.model_dump()
+
+        preferences["starting_point"] = None
+
+        with planning_lock:
+
+            response = generate_trip(preferences)
+
+        return prepare_response(response)
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
+
+    except Exception:
+
+        logger.exception("Itinerary generation failed")
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to generate itinerary."
+        )

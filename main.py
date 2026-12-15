@@ -1,21 +1,16 @@
-from sentence_transformers import SentenceTransformer
-
-from src.dataset.data_loader import (
-    load_attractions,
-    get_active_dataset_path,
-    ENRICHED_DATA_PATH
+from src.services.trip_service import (
+    load_validated_dataset,
+    generate_trip,
+    get_destination_categories
 )
-from src.dataset.validator import validate_attractions
-from src.planning.csp_planner import generate_csp_itinerary
+
 from src.routing.geocoding import find_starting_location
 
-from src.recommendation.neural_recommender import (
-    MODEL_NAME,
-    load_or_generate_embeddings,
-    generate_category_embeddings
+from src.planning.travel_schedule import (
+    parse_travel_date,
+    parse_start_time,
+    build_travel_days
 )
-
-from src.recommendation.recommendation_pipeline import recommend_attractions
 
 
 def ask_positive_int(prompt, max_value=None):
@@ -61,31 +56,11 @@ def format_attraction_price(attraction):
 
 
 def get_available_categories(attractions, destination):
-    """Return categories available in the selected destination."""
 
-    categories = set()
-
-    for attraction in attractions:
-
-        if (
-            str(attraction.get("city", "")).strip().lower()
-            != destination.lower()
-        ):
-            continue
-
-        values = attraction.get("categories", [])
-
-        if isinstance(values, str):
-            values = values.split("|")
-
-        for category in values:
-
-            category = str(category).strip()
-
-            if category:
-                categories.add(category)
-
-    return sorted(categories)
+    return get_destination_categories(
+        attractions,
+        destination
+    )
 
 
 def choose_categories(available_categories):
@@ -198,6 +173,33 @@ def get_user_preferences(attractions):
         "Available sightseeing hours per day: ",
         max_value=16
     )
+
+    while True:
+        try:
+            start_date = parse_travel_date(
+                input("Travel start date (YYYY-MM-DD): ")
+            ).isoformat()
+            break
+
+        except ValueError as error:
+            print(error)
+
+    while True:
+        try:
+            daily_start_time = parse_start_time(
+                input("Daily starting time (HH:MM): ")
+            ).strftime("%H:%M")
+
+            travel_days = build_travel_days(
+                start_date,
+                days,
+                daily_start_time,
+                hours * 60
+            )
+            break
+
+        except ValueError as error:
+            print(error)
 
     available_categories = get_available_categories(
         attractions,
@@ -315,6 +317,9 @@ def get_user_preferences(attractions):
         "input_mode": mode,
         "days": days,
         "minutes_per_day": hours * 60,
+        "start_date": start_date,
+        "daily_start_time": daily_start_time,
+        "travel_days": travel_days,
         "starting_point": starting_point,
     }
 
@@ -409,6 +414,16 @@ def display_recommendations(result):
                 )
 
 
+def format_schedule_time(minutes):
+
+    seconds = round(minutes * 60)
+
+    hours, remainder = divmod(seconds, 3600)
+    mins, secs = divmod(remainder, 60)
+
+    return f"{hours:02d}:{mins:02d}:{secs:02d}"
+
+
 def display_itinerary(result, destination, days):
 
     print(
@@ -453,16 +468,82 @@ def display_itinerary(result, destination, days):
         start=1
     ):
 
-        print(f"\nDay {day_number}:")
+        schedule = day.get("schedule")
+
+        if schedule:
+            print(
+                f"\nDay {day_number} - "
+                f"{schedule['weekday']}, "
+                f"{schedule['date']}"
+            )
+
+            print(
+                f"  Sightseeing window: "
+                f"{schedule['start_time']} - "
+                f"{schedule['end_time']}"
+            )
+
+        else:
+            print(f"\nDay {day_number}:")
 
         if not day["attractions"]:
             print("  No attractions planned for this day.")
+
+        admission = result.get("admission_costs")
+
+        daily_admission = (
+            admission["daily_costs"][day_number - 1]
+            if admission is not None
+            else None
+        )
 
         for position, attraction in enumerate(
             day["attractions"]
         ):
 
             print(f"  - {attraction['name']}")
+
+            slots = day.get("visit_slots", [])
+
+            if position < len(slots):
+
+                slot = slots[position]
+
+                arrival = format_schedule_time(
+                    slot["arrival_minute"]
+                )
+
+                visit_start = format_schedule_time(
+                    slot["visit_start_minute"]
+                )
+
+                visit_end = format_schedule_time(
+                    slot["visit_end_minute"]
+                )
+
+                print(f"    Arrival: {arrival}")
+                print(f"    Visit: {visit_start} - {visit_end}")
+
+                if slot["waiting_minutes"] > 0:
+                    print(
+                        f"    Waiting: "
+                        f"{slot['waiting_minutes']:.1f} minutes"
+                    )
+
+                print(
+                    f"    Opening hours: "
+                    f"{slot['schedule_status']} "
+                    f"({slot['season']})"
+                )
+
+                if (
+                    slot["data_basis"] != "published"
+                    or slot["schedule_status"] != "verified"
+                ):
+                    print(
+                        "    Warning: Opening hours are uncertain. "
+                        "Confirm before visiting."
+                    )
 
             description = str(attraction.get("description") or "").strip()
             if description:
@@ -505,10 +586,45 @@ def display_itinerary(result, destination, days):
                 f"{attraction['visit_duration_min']} minutes"
             )
 
-            print(
-                f"    Admission: "
-                f"{format_attraction_price(attraction)}"
-            )
+            if daily_admission is not None:
+
+                price = daily_admission["details"][position]
+                amount = price["admission_eur"]
+
+                if amount is None:
+
+                    print("    Admission: Unknown")
+
+                else:
+
+                    print(
+                        f"    Admission: {amount:.2f} EUR"
+                    )
+
+                    print(
+                        f"    Price status: "
+                        f"{price['admission_label']}"
+                    )
+
+                for optional in price["optional_prices"]:
+
+                    activity = optional["ticket_type"].replace(
+                        "_", " "
+                    )
+
+                    print(
+                        f"    Optional activity: {activity} "
+                        f"({optional['amount_eur']:.2f} EUR, "
+                        f"{optional['data_basis']}, "
+                        f"not included)"
+                    )
+
+            else:
+
+                print(
+                    f"    Admission: "
+                    f"{format_attraction_price(attraction)}"
+                )
 
             if attraction.get("_best_interest"):
 
@@ -541,12 +657,33 @@ def display_itinerary(result, destination, days):
         )
 
         print(
+            f"  Waiting time: "
+            f"{day.get('waiting_minutes', 0):.1f} minutes"
+        )
+
+        print(
             f"  Total time: {day['minutes']:.1f} minutes"
         )
 
         print(
             f"  Route distance: {day['distance_km']:.2f} km"
         )
+
+        if daily_admission is not None:
+
+            amount = daily_admission["admission_total_eur"]
+            unknown = daily_admission["unknown_price_count"]
+
+            print(
+                f"  Estimated admission subtotal: "
+                f"{amount:.2f} EUR"
+            )
+
+            if unknown:
+                print(
+                    f"  Warning: {unknown} unknown price(s). "
+                    f"Admission total is incomplete."
+                )
 
     print("\n===== Trip Summary =====")
 
@@ -587,6 +724,11 @@ def display_itinerary(result, destination, days):
     )
 
     print(
+        f"Total waiting time: "
+        f"{result.get('total_waiting_minutes', 0):.1f} minutes"
+    )
+
+    print(
         f"Total route distance: "
         f"{result['total_distance_km']:.2f} km"
     )
@@ -605,6 +747,43 @@ def display_itinerary(result, destination, days):
             "from a subset of eligible attractions."
         )
 
+    admission = result.get("admission_costs")
+
+    if admission is not None:
+
+        print("\n===== Admission Cost Summary =====")
+        print("Visitor: One adult foreign visitor")
+
+        for daily in admission["daily_costs"]:
+
+            print(
+                f"Day {daily['day_number']}: "
+                f"{daily['admission_total_eur']:.2f} EUR"
+            )
+
+        print(
+            f"Total estimated admission subtotal: "
+            f"{admission['total_admission_eur']:.2f} EUR"
+        )
+
+        print(
+            f"Uncertain prices: "
+            f"{admission['uncertain_price_count']}"
+        )
+
+        print(
+            f"Unknown prices: "
+            f"{admission['unknown_price_count']}"
+        )
+
+        if admission["unknown_price_count"]:
+            print(
+                "Warning: Admission total is incomplete."
+            )
+
+        print("Optional spending: Not included")
+        print("Transport, food and accommodation: Not included")
+
     print("\nAdmission prices are informational estimates.")
     print("Confirm prices before visiting.")
     print(
@@ -621,161 +800,69 @@ def display_itinerary(result, destination, days):
 
 def main():
 
-    # Select and validate the active dataset before accepting user input
-    try:
-        dataset_path = get_active_dataset_path()
-        attractions = load_attractions(dataset_path)
-
-        if not attractions:
-            print("\nNo attractions are available in the dataset.")
-            print("Please check the dataset and try again.")
-            return
-
-        _, total, valid, warnings = validate_attractions(
-            attractions, verbose=False
-        )
-
-        if valid != total or warnings:
-            print(f"\nDataset validation failed: {valid}/{total} valid rows.")
-            print("Please correct the dataset and try again.")
-            return
-
-    except (OSError, ValueError) as error:
-        print(f"\nUnable to load dataset: {error}")
-        return
-
-    # Keep the original CSV records for recommendation and planning
-    destinations = {
-        attraction["city"].strip() for attraction in attractions
-    }
-
-    print("\n===== Dataset Information =====")
-    print(f"Active dataset: {dataset_path.name}")
-    if dataset_path.name == "attractions_v2_basic.csv":
-        print("Using the public expanded dataset.")
-    elif dataset_path.name == "attractions.csv":
-        print("Expanded datasets unavailable. Using the original dataset.")
-    print(f"Total attractions: {total}")
-    print(f"Total destinations: {len(destinations)}")
-    print(f"Valid attractions: {valid}/{total}")
-    print(f"Validation warnings: {warnings}")
-
-    preferences = get_user_preferences(attractions)
-
     try:
 
-        # Load the pretrained neural model
-        print("\nLoading neural recommendation model...")
+        dataset_path, attractions = load_validated_dataset()
 
-        model = SentenceTransformer(MODEL_NAME)
-
-        # Select attractions from the requested destination
-        destination_attractions = [
-            attraction
+        destinations = {
+            attraction["city"].strip()
             for attraction in attractions
-            if str(attraction.get("city", "")).strip().lower()
-            == preferences["destination"].lower()
-        ]
+        }
 
-        # Load or generate attraction embeddings
-        attraction_embeddings = load_or_generate_embeddings(
-            destination_attractions,
-            model
+        print("\n===== Dataset Information =====")
+        print(f"Active dataset: {dataset_path.name}")
+        print(f"Total attractions: {len(attractions)}")
+        print(f"Total destinations: {len(destinations)}")
+        print(
+            f"Valid attractions: "
+            f"{len(attractions)}/{len(attractions)}"
         )
+        print("Validation warnings: 0")
 
-        # Generate semantic category embeddings
-        category_embeddings = generate_category_embeddings(
-            model
-        )
+        preferences = get_user_preferences(attractions)
 
-        # Process preferences and generate recommendations
-        print("\nAnalysing your travel preferences...")
-
-        recommendation_result = recommend_attractions(
-            attractions=destination_attractions,
-            attraction_embeddings=attraction_embeddings,
-            category_embeddings=category_embeddings,
-            user_interests=preferences["interests"],
-            model=model,
-            alpha=0.4,
-            min_relevance=0.65
-        )
-
-        display_recommendations(recommendation_result)
-
-        recommendations = recommendation_result[
-            "recommendations"
-        ]
-
-        # No suitable attractions found
-        if not recommendations:
-
-            if (
-                recommendation_result["total_attractions"] > 0
-                and recommendation_result["allowed_count"] == 0
-            ):
-                print(
-                    f"\nAll available attractions in "
-                    f"{preferences['destination']} were excluded "
-                    f"based on your preferences."
-                )
-
-            else:
-                print(
-                    f"\nNo matching attractions were found in "
-                    f"{preferences['destination']} in our current dataset."
-                )
-
-            print("You can:")
-            print("  1. Change your interests")
-            print("  2. Choose another destination")
-            print("  3. Explore alternative attractions in this destination")
-            print("Run MapOut again to choose new preferences.")
-
-            return
-
-        # Only some interests can be satisfied
-        if recommendation_result["unsupported_interests"]:
-
-            print(
-                "\nSome interests could not be matched. "
-                "Continuing with supported interests only."
-            )
-
-        # Generate a feasible neuro-symbolic itinerary
         print("\nGenerating your personalised itinerary...")
 
-        result = generate_csp_itinerary(
-            attractions=recommendations,
-            destination=preferences["destination"],
-            interests=recommendation_result["eligible_interests"],
-            days=preferences["days"],
-            minutes_per_day=preferences["minutes_per_day"],
-            starting_point=preferences["starting_point"],
-            use_neural=True
+        response = generate_trip(
+            preferences,
+            dataset_path=dataset_path,
+            attractions=attractions
         )
 
-        # Matching attractions exist but cannot be scheduled
-        if not result["total_attractions"]:
+        display_recommendations(
+            response["recommendation"]
+        )
+
+        if response["status"] == "no_matches":
+
+            print("\nNo matching attractions were found.")
+            print("Try changing your interests or destination.")
+            return
+
+        if response["status"] == "no_feasible_itinerary":
 
             print(
-                "\nMatching attractions were found, but none fit "
-                "your current itinerary constraints."
+                "\nMatching attractions exist, "
+                "but none fit your itinerary constraints."
             )
 
             print(
-                "Try increasing your available sightseeing time."
+                "Try changing your dates or "
+                "available sightseeing time."
             )
 
             return
 
+        for warning in response["warnings"]:
+            print(f"Note: {warning}")
+
         display_itinerary(
-            result,
-            preferences["destination"],
+            response["itinerary"],
+            response["destination"],
             preferences["days"]
         )
 
-    except (ValueError, RuntimeError) as error:
+    except (OSError, ValueError, RuntimeError) as error:
 
         print(f"\nUnable to generate itinerary: {error}")
 
