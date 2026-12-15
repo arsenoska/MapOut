@@ -13,6 +13,17 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 
+import sys
+
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.dataset.json_storage import (
+    save_json_atomic,
+    load_json
+)
+
+
 load_dotenv(ROOT / ".env")
 
 API_KEY = os.getenv("OPENTRIPMAP_API_KEY")
@@ -41,6 +52,17 @@ MAX_CONCURRENT_REQUESTS = 4
 def load_progress():
     completed = {}
 
+    # Load previously saved attraction details.
+    if OUTPUT_FILE.exists():
+        records = load_json(OUTPUT_FILE)
+
+        if not isinstance(records, list):
+            raise ValueError("Invalid saved enrichment dataset.")
+
+        for record in records:
+            completed[record["xid"]] = record
+
+    # Recover newer records from the checkpoint.
     if CHECKPOINT_FILE.exists():
         with CHECKPOINT_FILE.open(
             encoding="utf-8"
@@ -68,20 +90,10 @@ def save_record(record):
 
 
 def save_dataset(completed):
-    temporary_file = OUTPUT_FILE.with_suffix(".tmp")
-
-    with temporary_file.open(
-        "w", encoding="utf-8"
-    ) as file:
-
-        json.dump(
-            list(completed.values()),
-            file,
-            ensure_ascii=False,
-            indent=2
-        )
-
-    temporary_file.replace(OUTPUT_FILE)
+    save_json_atomic(
+        OUTPUT_FILE,
+        list(completed.values())
+    )
 
 
 class RateLimiter:
@@ -273,6 +285,13 @@ async def worker(
 
 
 async def main(max_requests):
+
+    if not INPUT_FILE.exists():
+        raise FileNotFoundError(
+            "Filtered dataset is missing. "
+            "Run scripts/filter_country.py first."
+        )
+
 
     if not API_KEY:
         raise ValueError(
