@@ -1,3 +1,4 @@
+
 import csv
 from pathlib import Path
 
@@ -6,6 +7,10 @@ from pathlib import Path
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 DATA_PATH = DATA_DIR / "attractions.csv"
+
+OPERATIONAL_DATA_PATH = (
+    DATA_DIR / "versions" / "attractions_v3_enriched.csv"
+)
 
 ENRICHED_DATA_PATH = (
     DATA_DIR / "versions" / "attractions_v2_enriched.csv"
@@ -17,40 +22,56 @@ BASIC_DATA_PATH = (
 
 
 def get_active_dataset_path():
-    # Prefer the expanded enriched dataset
+
+    # Prefer the newest validated dataset
+    if OPERATIONAL_DATA_PATH.is_file():
+        return OPERATIONAL_DATA_PATH
+
+    # Fall back to the previous enriched dataset
     if ENRICHED_DATA_PATH.is_file():
         return ENRICHED_DATA_PATH
 
-    # Use the public expanded dataset if available
+    # Fall back to the basic expanded dataset
     if BASIC_DATA_PATH.is_file():
         return BASIC_DATA_PATH
 
-    # Use the original dataset as a final fallback
+    # Original dataset as a final fallback
     return DATA_PATH
 
 
 def load_attractions(data_path=None):
-    # Select the active dataset if no path is provided
+
     if data_path is None:
         data_path = get_active_dataset_path()
 
     data_path = Path(data_path)
 
-    # Check whether the dataset exists
     if not data_path.is_file():
         raise FileNotFoundError(
             f"Dataset file not found: {data_path}"
         )
 
-    # Open and read the CSV file
-    with open(data_path, "r", encoding="utf-8-sig", newline="") as file:
+    with open(
+        data_path,
+        "r",
+        encoding="utf-8-sig",
+        newline=""
+    ) as file:
+
         reader = csv.DictReader(file)
 
-        # Required dataset columns
         required_columns = [
-            "id", "name", "city", "region", "categories",
-            "latitude", "longitude", "estimated_cost_eur",
-            "visit_duration_min", "availability", "source"
+            "id",
+            "name",
+            "city",
+            "region",
+            "categories",
+            "latitude",
+            "longitude",
+            "estimated_cost_eur",
+            "visit_duration_min",
+            "availability",
+            "source"
         ]
 
         if not reader.fieldnames or any(
