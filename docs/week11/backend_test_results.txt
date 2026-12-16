@@ -1,0 +1,1161 @@
+﻿MAPOUT - WEEK 11 BACKEND TESTING
+Date: 2026-12-16 12:39:31
+Commit: fb68ea0d7e2013c92c29fe5b156d7e28624c2d2e
+
+===== tests.dataset.test_data_loader =====
+test_all_datasets_missing (__main__.TestDataLoader.test_all_datasets_missing) ... ok
+test_basic_dataset_fallback (__main__.TestDataLoader.test_basic_dataset_fallback) ... ok
+test_empty_dataset (__main__.TestDataLoader.test_empty_dataset) ... ok
+test_enriched_dataset_selected (__main__.TestDataLoader.test_enriched_dataset_selected) ... ok
+test_explicit_dataset_path (__main__.TestDataLoader.test_explicit_dataset_path) ... ok
+test_invalid_enriched_dataset (__main__.TestDataLoader.test_invalid_enriched_dataset) ... ok
+test_invalid_operational_dataset (__main__.TestDataLoader.test_invalid_operational_dataset) ... ok
+test_operational_dataset_fallback (__main__.TestDataLoader.test_operational_dataset_fallback) ... ok
+test_operational_dataset_selected (__main__.TestDataLoader.test_operational_dataset_selected) ... ok
+test_original_dataset_fallback (__main__.TestDataLoader.test_original_dataset_fallback) ... ok
+test_original_dataset_format_preserved (__main__.TestDataLoader.test_original_dataset_format_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.045s
+
+OK
+Exit code: 0
+
+===== tests.dataset.test_dataset_versions =====
+test_basic_dataset (__main__.TestDatasetVersions.test_basic_dataset) ... ok
+test_enriched_dataset (__main__.TestDatasetVersions.test_enriched_dataset) ... ok
+test_original_dataset (__main__.TestDatasetVersions.test_original_dataset) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.047s
+
+OK
+Exit code: 0
+
+===== tests.dataset.test_operational_dataset =====
+test_attraction_count (__main__.TestOperationalDataset.test_attraction_count) ... ok
+test_attraction_validation (__main__.TestOperationalDataset.test_attraction_validation) ... ok
+test_data_basis (__main__.TestOperationalDataset.test_data_basis) ... ok
+test_exception_references (__main__.TestOperationalDataset.test_exception_references) ... ok
+test_operations_coverage (__main__.TestOperationalDataset.test_operations_coverage) ... ok
+test_original_ids_preserved (__main__.TestOperationalDataset.test_original_ids_preserved) ... ok
+test_price_coverage (__main__.TestOperationalDataset.test_price_coverage) ... ok
+test_schedule_coverage (__main__.TestOperationalDataset.test_schedule_coverage) ... ok
+test_schedule_weekdays (__main__.TestOperationalDataset.test_schedule_weekdays) ... ok
+test_source_references (__main__.TestOperationalDataset.test_source_references) ... ok
+test_unique_attraction_ids (__main__.TestOperationalDataset.test_unique_attraction_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.091s
+
+OK
+Exit code: 0
+
+===== tests.dataset.test_json_storage =====
+test_failed_save_preserves_original (__main__.TestJsonStorage.test_failed_save_preserves_original) ... ok
+test_merge_dataset_and_checkpoint (__main__.TestJsonStorage.test_merge_dataset_and_checkpoint) ... ok
+test_no_previous_data (__main__.TestJsonStorage.test_no_previous_data) ... ok
+test_recover_without_checkpoint (__main__.TestJsonStorage.test_recover_without_checkpoint) ... ok
+test_replace_existing_file (__main__.TestJsonStorage.test_replace_existing_file) ... ok
+test_save_and_load (__main__.TestJsonStorage.test_save_and_load) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.046s
+
+OK
+Exit code: 0
+
+===== tests.recommendation.test_recommendation_pipeline =====
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|тЦИтЦИтЦИтЦИтЦИтЦИтЦИтЦИтЦИтЦИ| 103/103 [00:00<00:00, 3044.66it/s]
+Loading cached attraction embeddings...
+
+===========================================================================
+Test 1: PASSED
+===========================================================================
+Original query: I enjoy nature but I don't like hiking
+Destination: All destinations
+Positive query: I enjoy nature
+Positive preferences: ['I enjoy nature']
+Negative preferences: ['hiking']
+Extracted interests: ['nature']
+Supported interests: ['nature']
+Unsupported interests: []
+Recommendation status: supported
+Total attractions: 114
+Allowed attractions: 110
+Excluded attractions: 4
+Recommended attractions: 43
+Execution time: 37.03 ms
+
+Excluded attractions:
+ - Titov Vrv Hiking Route | Reason: hiking
+ - Korab Mountain Trail Area | Reason: hiking
+ - Bistra Mountain Hiking Area | Reason: hiking
+ - Kamenjane Waterfalls Trail Area | Reason: hiking
+
+Top 10 recommendations:
+1. Biljana's Springs | Interest: nature | Neural: 0.6551 | Symbolic: 1.0000 | Hybrid: 0.9310
+2. Vardar River Source at Vrutok | Interest: nature | Neural: 0.6252 | Symbolic: 1.0000 | Hybrid: 0.9250
+3. Gali─Нica Paragliding Take-off | Interest: nature | Neural: 0.6243 | Symbolic: 1.0000 | Hybrid: 0.9249
+4. Mavrovo Lake | Interest: nature | Neural: 0.6150 | Symbolic: 1.0000 | Hybrid: 0.9230
+5. Gorna Le┼бnica Waterfall | Interest: nature | Neural: 0.6146 | Symbolic: 1.0000 | Hybrid: 0.9229
+6. Matka Canyon | Interest: nature | Neural: 0.6133 | Symbolic: 1.0000 | Hybrid: 0.9227
+7. Duf Waterfall | Interest: nature | Neural: 0.6122 | Symbolic: 1.0000 | Hybrid: 0.9224
+8. Vev─Нani Springs | Interest: nature | Neural: 0.6122 | Symbolic: 1.0000 | Hybrid: 0.9224
+9. Magaro Peak | Interest: nature | Neural: 0.6116 | Symbolic: 1.0000 | Hybrid: 0.9223
+10. ┼аar Mountain National Park | Interest: nature | Neural: 0.6055 | Symbolic: 1.0000 | Hybrid: 0.9211
+
+Validation checks:
+ - No excluded recommendations: PASS
+ - Correct exclusion count: PASS
+ - Correct excluded identities: PASS
+ - Correct dataset partition: PASS
+ - Recommendations are allowed: PASS
+ - Correct ranking and no duplicates: PASS
+ - Correct recommendation status: PASS
+ - Correct interest partition: PASS
+ - Correct supported interests: PASS
+ - Correct unsupported interests: PASS
+ - Relevance threshold respected: PASS
+ - Specific attraction requirements respected: PASS
+ - Only supported interest scores retained: PASS
+ - Supported interest coverage: PASS
+ - Correct recommendation availability: PASS
+
+===========================================================================
+Test 2: PASSED
+===========================================================================
+Original query: I want to explore historical places but not churches or monasteries
+Destination: All destinations
+Positive query: I want to explore historical places
+Positive preferences: ['I want to explore historical places']
+Negative preferences: ['churches', 'monasteries']
+Extracted interests: ['historical places']
+Supported interests: ['historical places']
+Unsupported interests: []
+Recommendation status: supported
+Total attractions: 114
+Allowed attractions: 98
+Excluded attractions: 16
+Recommended attractions: 98
+Execution time: 34.71 ms
+
+Excluded attractions:
+ - Church of St. John at Kaneo | Reason: churches
+ - Monastery of Saint Naum | Reason: monasteries
+ - Church of Saint Sophia | Reason: churches
+ - Church of St. Panteleimon, Gorno Nerezi | Reason: churches
+ - Church of Saints Cyril and Methodius | Reason: churches
+ - Le┼бok Monastery | Reason: monasteries
+ - Church of the Holy Mother of God | Reason: churches
+ - Church of St. Nicholas, Su┼бica | Reason: churches
+ - Church of Saint Demetrius | Reason: churches
+ - Submerged Church of St. Nicholas | Reason: churches
+ - Saint Jovan Bigorski Monastery | Reason: monasteries
+ - Kali┼бta Monastery and Cave Church | Reason: churches
+ - Church of St. John the Baptist | Reason: churches
+ - Church of Saint Nicholas | Reason: churches
+ - Church of St. George in Lazaropole | Reason: churches
+ - Treskavec Monastery | Reason: monasteries
+
+Top 10 recommendations:
+1. Samuel's Fortress | Interest: historical places | Neural: 0.7361 | Symbolic: 0.8203 | Hybrid: 0.8034
+2. Plao┼бnik Archaeological Site | Interest: historical places | Neural: 0.7277 | Symbolic: 0.8203 | Hybrid: 0.8017
+3. Memorial House of Mother Teresa | Interest: historical places | Neural: 0.7065 | Symbolic: 0.8203 | Hybrid: 0.7975
+4. Ancient Theatre of Ohrid | Interest: historical places | Neural: 0.7034 | Symbolic: 0.8203 | Hybrid: 0.7969
+5. Bay of Bones Museum | Interest: historical places | Neural: 0.7012 | Symbolic: 0.8203 | Hybrid: 0.7965
+6. Bey's House (Daut Boletini House) | Interest: historical places | Neural: 0.6960 | Symbolic: 0.8203 | Hybrid: 0.7954
+7. Nikola Karev Monument | Interest: historical places | Neural: 0.6943 | Symbolic: 0.8203 | Hybrid: 0.7951
+8. Robevci Family House | Interest: historical places | Neural: 0.6937 | Symbolic: 0.8203 | Hybrid: 0.7949
+9. National Workshop for Handmade Paper | Interest: historical places | Neural: 0.6854 | Symbolic: 0.8203 | Hybrid: 0.7933
+10. Archaeological Museum of the Republic of North Macedonia | Interest: historical places | Neural: 0.6851 | Symbolic: 0.8203 | Hybrid: 0.7932
+
+Validation checks:
+ - No excluded recommendations: PASS
+ - Correct exclusion count: PASS
+ - Correct excluded identities: PASS
+ - Correct dataset partition: PASS
+ - Recommendations are allowed: PASS
+ - Correct ranking and no duplicates: PASS
+ - Correct recommendation status: PASS
+ - Correct interest partition: PASS
+ - Correct supported interests: PASS
+ - Correct unsupported interests: PASS
+ - Relevance threshold respected: PASS
+ - Specific attraction requirements respected: PASS
+ - Only supported interest scores retained: PASS
+ - Supported interest coverage: PASS
+ - Correct recommendation availability: PASS
+
+===========================================================================
+Test 3: PASSED
+===========================================================================
+Original query: I love history but I don't want museums
+Destination: All destinations
+Positive query: I love history
+Positive preferences: ['I love history']
+Negative preferences: ['museums']
+Extracted interests: ['history']
+Supported interests: ['history']
+Unsupported interests: []
+Recommendation status: supported
+Total attractions: 114
+Allowed attractions: 102
+Excluded attractions: 12
+Recommended attractions: 52
+Execution time: 28.29 ms
+
+Excluded attractions:
+ - Bay of Bones Museum | Reason: museums
+ - Archaeological Museum of the Republic of North Macedonia | Reason: museums
+ - Museum of the Macedonian Struggle | Reason: museums
+ - Tetovo Regional Museum | Reason: museums
+ - Small Ethnological Museum, D┼╛ep─Нi┼бte | Reason: museums
+ - Museum of Bitola / Old Military Academy | Reason: museums
+ - Dr. Nikola Nezlobinski Museum | Reason: museums
+ - Ilinden Monument (Makedonium) | Reason: museums
+ - To┼бe Proeski Memorial House | Reason: museums
+ - Ilinden Uprising Weapons Foundry Museum | Reason: museums
+ - National Liberation War Museum | Reason: museums
+ - Ilinden Uprising and Kru┼бevo Republic Museum | Reason: museums
+
+Top 10 recommendations:
+1. Samuel's Fortress | Interest: history | Neural: 0.6501 | Symbolic: 1.0000 | Hybrid: 0.9300
+2. National Workshop for Handmade Paper | Interest: history | Neural: 0.6038 | Symbolic: 1.0000 | Hybrid: 0.9208
+3. Ancient Theatre of Ohrid | Interest: history | Neural: 0.6028 | Symbolic: 1.0000 | Hybrid: 0.9206
+4. Plao┼бnik Archaeological Site | Interest: history | Neural: 0.5970 | Symbolic: 1.0000 | Hybrid: 0.9194
+5. Icon Gallery of Ohrid | Interest: history | Neural: 0.5927 | Symbolic: 1.0000 | Hybrid: 0.9185
+6. Ali Pasha Mosque | Interest: history | Neural: 0.5911 | Symbolic: 1.0000 | Hybrid: 0.9182
+7. Memorial House of Mother Teresa | Interest: history | Neural: 0.5837 | Symbolic: 1.0000 | Hybrid: 0.9167
+8. Robevci Family House | Interest: history | Neural: 0.5830 | Symbolic: 1.0000 | Hybrid: 0.9166
+9. Mustafa Pasha Mosque | Interest: history | Neural: 0.5828 | Symbolic: 1.0000 | Hybrid: 0.9166
+10. Skopje Aqueduct | Interest: history | Neural: 0.5797 | Symbolic: 1.0000 | Hybrid: 0.9159
+
+Validation checks:
+ - No excluded recommendations: PASS
+ - Correct exclusion count: PASS
+ - Correct excluded identities: PASS
+ - Correct dataset partition: PASS
+ - Recommendations are allowed: PASS
+ - Correct ranking and no duplicates: PASS
+ - Correct recommendation status: PASS
+ - Correct interest partition: PASS
+ - Correct supported interests: PASS
+ - Correct unsupported interests: PASS
+ - Relevance threshold respected: PASS
+ - Specific attraction requirements respected: PASS
+ - Only supported interest scores retained: PASS
+ - Supported interest coverage: PASS
+ - Correct recommendation availability: PASS
+
+===========================================================================
+Test 4: PASSED
+===========================================================================
+Original query: I love nature but not hiking, climbing or skiing
+Destination: All destinations
+Positive query: I love nature
+Positive preferences: ['I love nature']
+Negative preferences: ['hiking', 'climbing', 'skiing']
+Extracted interests: ['nature']
+Supported interests: ['nature']
+Unsupported interests: []
+Recommendation status: supported
+Total attractions: 114
+Allowed attractions: 107
+Excluded attractions: 7
+Recommended attractions: 40
+Execution time: 40.30 ms
+
+Excluded attractions:
+ - Popova ┼аapka Ski Centre | Reason: skiing
+ - Titov Vrv Hiking Route | Reason: hiking
+ - Zare Lazarevski Ski Centre | Reason: skiing
+ - Korab Mountain Trail Area | Reason: hiking
+ - Bistra Mountain Hiking Area | Reason: hiking
+ - Kru┼бevo Ski Area (Stani─Н) | Reason: skiing
+ - Kamenjane Waterfalls Trail Area | Reason: hiking
+
+Top 10 recommendations:
+1. Biljana's Springs | Interest: nature | Neural: 0.6551 | Symbolic: 1.0000 | Hybrid: 0.9310
+2. Vardar River Source at Vrutok | Interest: nature | Neural: 0.6252 | Symbolic: 1.0000 | Hybrid: 0.9250
+3. Gali─Нica Paragliding Take-off | Interest: nature | Neural: 0.6243 | Symbolic: 1.0000 | Hybrid: 0.9249
+4. Mavrovo Lake | Interest: nature | Neural: 0.6150 | Symbolic: 1.0000 | Hybrid: 0.9230
+5. Gorna Le┼бnica Waterfall | Interest: nature | Neural: 0.6146 | Symbolic: 1.0000 | Hybrid: 0.9229
+6. Matka Canyon | Interest: nature | Neural: 0.6133 | Symbolic: 1.0000 | Hybrid: 0.9227
+7. Duf Waterfall | Interest: nature | Neural: 0.6122 | Symbolic: 1.0000 | Hybrid: 0.9224
+8. Vev─Нani Springs | Interest: nature | Neural: 0.6122 | Symbolic: 1.0000 | Hybrid: 0.9224
+9. Magaro Peak | Interest: nature | Neural: 0.6116 | Symbolic: 1.0000 | Hybrid: 0.9223
+10. ┼аar Mountain National Park | Interest: nature | Neural: 0.6055 | Symbolic: 1.0000 | Hybrid: 0.9211
+
+Validation checks:
+ - No excluded recommendations: PASS
+ - Correct exclusion count: PASS
+ - Correct excluded identities: PASS
+ - Correct dataset partition: PASS
+ - Recommendations are allowed: PASS
+ - Correct ranking and no duplicates: PASS
+ - Correct recommendation status: PASS
+ - Correct interest partition: PASS
+ - Correct supported interests: PASS
+ - Correct unsupported interests: PASS
+ - Relevance threshold respected: PASS
+ - Specific attraction requirements respected: PASS
+ - Only supported interest scores retained: PASS
+ - Supported interest coverage: PASS
+ - Correct recommendation availability: PASS
+
+===========================================================================
+Test 5: PASSED
+===========================================================================
+Original query: I enjoy museums and traditional food
+Destination: All destinations
+Positive query: I enjoy museums and traditional food
+Positive preferences: ['I enjoy museums and traditional food']
+Negative preferences: []
+Extracted interests: ['museums', 'traditional food']
+Supported interests: ['museums', 'traditional food']
+Unsupported interests: []
+Recommendation status: supported
+Total attractions: 114
+Allowed attractions: 114
+Excluded attractions: 0
+Recommended attractions: 80
+Execution time: 55.61 ms
+
+Top 10 recommendations:
+1. Dr. Nikola Nezlobinski Museum | Interest: museums | Neural: 0.7550 | Symbolic: 0.8959 | Hybrid: 0.8677
+2. Kru┼бevska Odaja Restaurant | Interest: traditional food | Neural: 0.6597 | Symbolic: 0.8097 | Hybrid: 0.7797
+3. Archaeological Museum of the Republic of North Macedonia | Interest: museums | Neural: 0.7477 | Symbolic: 0.8959 | Hybrid: 0.8663
+4. Tutto Restaurant | Interest: traditional food | Neural: 0.6553 | Symbolic: 0.8097 | Hybrid: 0.7789
+5. Tetovo Regional Museum | Interest: museums | Neural: 0.7311 | Symbolic: 0.8959 | Hybrid: 0.8630
+6. Panorama Restaurant Vrutok | Interest: traditional food | Neural: 0.6392 | Symbolic: 0.8097 | Hybrid: 0.7756
+7. Museum of Bitola / Old Military Academy | Interest: museums | Neural: 0.7281 | Symbolic: 0.8959 | Hybrid: 0.8624
+8. Restaurant Sv. Nikola | Interest: traditional food | Neural: 0.6365 | Symbolic: 0.8097 | Hybrid: 0.7751
+9. Small Ethnological Museum, D┼╛ep─Нi┼бte | Interest: museums | Neural: 0.7258 | Symbolic: 0.8959 | Hybrid: 0.8619
+10. Restaurant / Caf├й area on ┼аirok Sokak | Interest: traditional food | Neural: 0.6283 | Symbolic: 0.8097 | Hybrid: 0.7734
+
+Validation checks:
+ - No excluded recommendations: PASS
+ - Correct exclusion count: PASS
+ - Correct excluded identities: PASS
+ - Correct dataset partition: PASS
+ - Recommendations are allowed: PASS
+ - Correct ranking and no duplicates: PASS
+ - Correct recommendation status: PASS
+ - Correct interest partition: PASS
+ - Correct supported interests: PASS
+ - Correct unsupported interests: PASS
+ - Relevance threshold respected: PASS
+ - Specific attraction requirements respected: PASS
+ - Only supported interest scores retained: PASS
+ - Supported interest coverage: PASS
+ - Correct recommendation availability: PASS
+
+===========================================================================
+Test 6: PASSED
+===========================================================================
+Original query: I want beautiful landscapes but no beaches
+Destination: All destinations
+Positive query: I want beautiful landscapes
+Positive preferences: ['I want beautiful landscapes']
+Negative preferences: ['beaches']
+Extracted interests: ['beautiful landscapes']
+Supported interests: ['beautiful landscapes']
+Unsupported interests: []
+Recommendation status: supported
+Total attractions: 114
+Allowed attractions: 108
+Excluded attractions: 6
+Recommended attractions: 108
+Execution time: 39.51 ms
+
+Excluded attractions:
+ - Ljubani┼бta Beach | Reason: beaches
+ - Cuba Libre Beach & Bar | Reason: beaches
+ - Lake Ohrid City Beach / Male Beach | Reason: beaches
+ - Women's Beach (┼╜enska Pla┼╛a) | Reason: beaches
+ - Galeb Beach | Reason: beaches
+ - Rado┼╛da Lakeshore and Village | Reason: beaches
+
+Top 10 recommendations:
+1. Duf Waterfall | Interest: beautiful landscapes | Neural: 0.7037 | Symbolic: 0.8305 | Hybrid: 0.8051
+2. Biljana's Springs | Interest: beautiful landscapes | Neural: 0.6868 | Symbolic: 0.8305 | Hybrid: 0.8017
+3. Mavrovo National Park Scenic Drive | Interest: beautiful landscapes | Neural: 0.6809 | Symbolic: 0.8305 | Hybrid: 0.8005
+4. Mavrovo Lake | Interest: beautiful landscapes | Neural: 0.6762 | Symbolic: 0.8305 | Hybrid: 0.7996
+5. Mavrovi Anovi Lakeshore | Interest: beautiful landscapes | Neural: 0.6744 | Symbolic: 0.8305 | Hybrid: 0.7993
+6. Matka Canyon | Interest: beautiful landscapes | Neural: 0.6717 | Symbolic: 0.8305 | Hybrid: 0.7987
+7. Gorna Le┼бnica Waterfall | Interest: beautiful landscapes | Neural: 0.6705 | Symbolic: 0.8305 | Hybrid: 0.7985
+8. Kamenjane Waterfalls Trail Area | Interest: beautiful landscapes | Neural: 0.6632 | Symbolic: 0.8305 | Hybrid: 0.7970
+9. ┼аar Mountain National Park | Interest: beautiful landscapes | Neural: 0.6590 | Symbolic: 0.8305 | Hybrid: 0.7962
+10. Gali─Нica Paragliding Take-off | Interest: beautiful landscapes | Neural: 0.6589 | Symbolic: 0.8305 | Hybrid: 0.7962
+
+Validation checks:
+ - No excluded recommendations: PASS
+ - Correct exclusion count: PASS
+ - Correct excluded identities: PASS
+ - Correct dataset partition: PASS
+ - Recommendations are allowed: PASS
+ - Correct ranking and no duplicates: PASS
+ - Correct recommendation status: PASS
+ - Correct interest partition: PASS
+ - Correct supported interests: PASS
+ - Correct unsupported interests: PASS
+ - Relevance threshold respected: PASS
+ - Specific attraction requirements respected: PASS
+ - Only supported interest scores retained: PASS
+ - Supported interest coverage: PASS
+ - Correct recommendation availability: PASS
+
+===========================================================================
+Test 7: PASSED
+===========================================================================
+Original query: I don't want museums
+Destination: All destinations
+Positive query: 
+Positive preferences: []
+Negative preferences: ['museums']
+Extracted interests: []
+Supported interests: []
+Unsupported interests: []
+Recommendation status: negative_only
+Total attractions: 114
+Allowed attractions: 102
+Excluded attractions: 12
+Recommended attractions: 102
+Execution time: 4.84 ms
+
+Excluded attractions:
+ - Bay of Bones Museum | Reason: museums
+ - Archaeological Museum of the Republic of North Macedonia | Reason: museums
+ - Museum of the Macedonian Struggle | Reason: museums
+ - Tetovo Regional Museum | Reason: museums
+ - Small Ethnological Museum, D┼╛ep─Нi┼бte | Reason: museums
+ - Museum of Bitola / Old Military Academy | Reason: museums
+ - Dr. Nikola Nezlobinski Museum | Reason: museums
+ - Ilinden Monument (Makedonium) | Reason: museums
+ - To┼бe Proeski Memorial House | Reason: museums
+ - Ilinden Uprising Weapons Foundry Museum | Reason: museums
+ - National Liberation War Museum | Reason: museums
+ - Ilinden Uprising and Kru┼бevo Republic Museum | Reason: museums
+
+Top 10 recommendations:
+1. Samuel's Fortress | Interest: None | Neural: 0.0000 | Symbolic: 0.0000 | Hybrid: 0.0000
+2. Ancient Theatre of Ohrid | Interest: None | Neural: 0.0000 | Symbolic: 0.0000 | Hybrid: 0.0000
+3. Church of St. John at Kaneo | Interest: None | Neural: 0.0000 | Symbolic: 0.0000 | Hybrid: 0.0000
+4. Plao┼бnik Archaeological Site | Interest: None | Neural: 0.0000 | Symbolic: 0.0000 | Hybrid: 0.0000
+5. Robevci Family House | Interest: None | Neural: 0.0000 | Symbolic: 0.0000 | Hybrid: 0.0000
+6. Gali─Нica Paragliding Take-off | Interest: None | Neural: 0.0000 | Symbolic: 0.0000 | Hybrid: 0.0000
+7. Ljubani┼бta Beach | Interest: None | Neural: 0.0000 | Symbolic: 0.0000 | Hybrid: 0.0000
+8. Cuba Libre Beach & Bar | Interest: None | Neural: 0.0000 | Symbolic: 0.0000 | Hybrid: 0.0000
+9. Monastery of Saint Naum | Interest: None | Neural: 0.0000 | Symbolic: 0.0000 | Hybrid: 0.0000
+10. Biljana's Springs | Interest: None | Neural: 0.0000 | Symbolic: 0.0000 | Hybrid: 0.0000
+
+Validation checks:
+ - No excluded recommendations: PASS
+ - Correct exclusion count: PASS
+ - Correct excluded identities: PASS
+ - Correct dataset partition: PASS
+ - Recommendations are allowed: PASS
+ - Correct ranking and no duplicates: PASS
+ - Correct recommendation status: PASS
+ - Correct interest partition: PASS
+ - Correct supported interests: PASS
+ - Correct unsupported interests: PASS
+ - Relevance threshold respected: PASS
+ - Specific attraction requirements respected: PASS
+ - Only supported interest scores retained: PASS
+ - Supported interest coverage: PASS
+ - Correct recommendation availability: PASS
+
+===========================================================================
+Test 8: PASSED
+===========================================================================
+Original query: I prefer peaceful places away from busy cities
+Destination: All destinations
+Positive query: I prefer peaceful places
+Positive preferences: ['I prefer peaceful places']
+Negative preferences: ['busy cities']
+Extracted interests: ['peaceful places']
+Supported interests: ['peaceful places']
+Unsupported interests: []
+Recommendation status: supported
+Total attractions: 114
+Allowed attractions: 114
+Excluded attractions: 0
+Recommended attractions: 103
+Execution time: 36.69 ms
+
+Top 10 recommendations:
+1. Rado┼╛da Lakeshore and Village | Interest: peaceful places | Neural: 0.6616 | Symbolic: 0.8754 | Hybrid: 0.8327
+2. Poetry Bridge | Interest: peaceful places | Neural: 0.6576 | Symbolic: 0.8754 | Hybrid: 0.8319
+3. Kali┼бta Monastery and Cave Church | Interest: peaceful places | Neural: 0.6520 | Symbolic: 0.8754 | Hybrid: 0.8307
+4. Galeb Beach | Interest: peaceful places | Neural: 0.6504 | Symbolic: 0.8754 | Hybrid: 0.8304
+5. Monastery of Saint Naum | Interest: peaceful places | Neural: 0.6496 | Symbolic: 0.8754 | Hybrid: 0.8303
+6. Le┼бok Monastery | Interest: peaceful places | Neural: 0.6489 | Symbolic: 0.8754 | Hybrid: 0.8301
+7. Vardar River Source at Vrutok | Interest: peaceful places | Neural: 0.6368 | Symbolic: 0.8754 | Hybrid: 0.8277
+8. Skopje Fortress (Kale) | Interest: peaceful places | Neural: 0.6365 | Symbolic: 0.8754 | Hybrid: 0.8277
+9. Lazaropole Village | Interest: peaceful places | Neural: 0.6344 | Symbolic: 0.8754 | Hybrid: 0.8272
+10. Saint Jovan Bigorski Monastery | Interest: peaceful places | Neural: 0.6339 | Symbolic: 0.8754 | Hybrid: 0.8271
+
+Validation checks:
+ - No excluded recommendations: PASS
+ - Correct exclusion count: PASS
+ - Correct excluded identities: PASS
+ - Correct dataset partition: PASS
+ - Recommendations are allowed: PASS
+ - Correct ranking and no duplicates: PASS
+ - Correct recommendation status: PASS
+ - Correct interest partition: PASS
+ - Correct supported interests: PASS
+ - Correct unsupported interests: PASS
+ - Relevance threshold respected: PASS
+ - Specific attraction requirements respected: PASS
+ - Only supported interest scores retained: PASS
+ - Supported interest coverage: PASS
+ - Correct recommendation availability: PASS
+
+===========================================================================
+Test 9: PASSED
+===========================================================================
+Original query: Aquariums and amusement parks
+Destination: Gostivar
+Positive query: Aquariums and amusement parks
+Positive preferences: ['Aquariums and amusement parks']
+Negative preferences: []
+Extracted interests: ['Aquariums', 'amusement parks']
+Supported interests: []
+Unsupported interests: ['Aquariums', 'amusement parks']
+Recommendation status: no_matches
+Total attractions: 9
+Allowed attractions: 9
+Excluded attractions: 0
+Recommended attractions: 0
+Execution time: 20.52 ms
+
+No matching attractions found.
+
+Validation checks:
+ - No excluded recommendations: PASS
+ - Correct exclusion count: PASS
+ - Correct excluded identities: PASS
+ - Correct dataset partition: PASS
+ - Recommendations are allowed: PASS
+ - Correct ranking and no duplicates: PASS
+ - Correct recommendation status: PASS
+ - Correct interest partition: PASS
+ - Correct supported interests: PASS
+ - Correct unsupported interests: PASS
+ - Relevance threshold respected: PASS
+ - Specific attraction requirements respected: PASS
+ - Only supported interest scores retained: PASS
+ - Supported interest coverage: PASS
+ - Correct recommendation availability: PASS
+
+===========================================================================
+Test 10: PASSED
+===========================================================================
+Original query: Nature and amusement parks
+Destination: Gostivar
+Positive query: Nature and amusement parks
+Positive preferences: ['Nature and amusement parks']
+Negative preferences: []
+Extracted interests: ['Nature', 'amusement parks']
+Supported interests: ['Nature']
+Unsupported interests: ['amusement parks']
+Recommendation status: partial_matches
+Total attractions: 9
+Allowed attractions: 9
+Excluded attractions: 0
+Recommended attractions: 2
+Execution time: 18.36 ms
+
+Top 10 recommendations:
+1. Vardar River Source at Vrutok | Interest: Nature | Neural: 0.6252 | Symbolic: 1.0000 | Hybrid: 0.9250
+2. Gostivar City Park / Vardar Promenade | Interest: Nature | Neural: 0.5667 | Symbolic: 1.0000 | Hybrid: 0.9133
+
+Validation checks:
+ - No excluded recommendations: PASS
+ - Correct exclusion count: PASS
+ - Correct excluded identities: PASS
+ - Correct dataset partition: PASS
+ - Recommendations are allowed: PASS
+ - Correct ranking and no duplicates: PASS
+ - Correct recommendation status: PASS
+ - Correct interest partition: PASS
+ - Correct supported interests: PASS
+ - Correct unsupported interests: PASS
+ - Relevance threshold respected: PASS
+ - Specific attraction requirements respected: PASS
+ - Only supported interest scores retained: PASS
+ - Supported interest coverage: PASS
+ - Correct recommendation availability: PASS
+
+===========================================================================
+Test 11: PASSED
+===========================================================================
+Original query: I want to visit museums
+Destination: All destinations
+Positive query: I want to visit museums
+Positive preferences: ['I want to visit museums']
+Negative preferences: []
+Extracted interests: ['museums']
+Supported interests: ['museums']
+Unsupported interests: []
+Recommendation status: supported
+Total attractions: 114
+Allowed attractions: 114
+Excluded attractions: 0
+Recommended attractions: 12
+Execution time: 27.49 ms
+
+Top 10 recommendations:
+1. Dr. Nikola Nezlobinski Museum | Interest: museums | Neural: 0.7550 | Symbolic: 0.8959 | Hybrid: 0.8677
+2. Archaeological Museum of the Republic of North Macedonia | Interest: museums | Neural: 0.7477 | Symbolic: 0.8959 | Hybrid: 0.8663
+3. Tetovo Regional Museum | Interest: museums | Neural: 0.7311 | Symbolic: 0.8959 | Hybrid: 0.8630
+4. Museum of Bitola / Old Military Academy | Interest: museums | Neural: 0.7281 | Symbolic: 0.8959 | Hybrid: 0.8624
+5. Small Ethnological Museum, D┼╛ep─Нi┼бte | Interest: museums | Neural: 0.7258 | Symbolic: 0.8959 | Hybrid: 0.8619
+6. Museum of the Macedonian Struggle | Interest: museums | Neural: 0.7252 | Symbolic: 0.8959 | Hybrid: 0.8618
+7. Ilinden Uprising Weapons Foundry Museum | Interest: museums | Neural: 0.7118 | Symbolic: 0.8959 | Hybrid: 0.8591
+8. National Liberation War Museum | Interest: museums | Neural: 0.7094 | Symbolic: 0.8959 | Hybrid: 0.8586
+9. Ilinden Uprising and Kru┼бevo Republic Museum | Interest: museums | Neural: 0.7019 | Symbolic: 0.8959 | Hybrid: 0.8571
+10. To┼бe Proeski Memorial House | Interest: museums | Neural: 0.6736 | Symbolic: 0.8959 | Hybrid: 0.8515
+
+Validation checks:
+ - No excluded recommendations: PASS
+ - Correct exclusion count: PASS
+ - Correct excluded identities: PASS
+ - Correct dataset partition: PASS
+ - Recommendations are allowed: PASS
+ - Correct ranking and no duplicates: PASS
+ - Correct recommendation status: PASS
+ - Correct interest partition: PASS
+ - Correct supported interests: PASS
+ - Correct unsupported interests: PASS
+ - Relevance threshold respected: PASS
+ - Specific attraction requirements respected: PASS
+ - Only supported interest scores retained: PASS
+ - Supported interest coverage: PASS
+ - Correct recommendation availability: PASS
+
+===========================================================================
+Test 12: PASSED
+===========================================================================
+Original query: I enjoy museums but no museums
+Destination: All destinations
+Positive query: I enjoy museums
+Positive preferences: ['I enjoy museums']
+Negative preferences: ['museums']
+Extracted interests: ['museums']
+Supported interests: []
+Unsupported interests: ['museums']
+Recommendation status: no_matches
+Total attractions: 114
+Allowed attractions: 102
+Excluded attractions: 12
+Recommended attractions: 0
+Execution time: 29.08 ms
+
+Excluded attractions:
+ - Bay of Bones Museum | Reason: museums
+ - Archaeological Museum of the Republic of North Macedonia | Reason: museums
+ - Museum of the Macedonian Struggle | Reason: museums
+ - Tetovo Regional Museum | Reason: museums
+ - Small Ethnological Museum, D┼╛ep─Нi┼бte | Reason: museums
+ - Museum of Bitola / Old Military Academy | Reason: museums
+ - Dr. Nikola Nezlobinski Museum | Reason: museums
+ - Ilinden Monument (Makedonium) | Reason: museums
+ - To┼бe Proeski Memorial House | Reason: museums
+ - Ilinden Uprising Weapons Foundry Museum | Reason: museums
+ - National Liberation War Museum | Reason: museums
+ - Ilinden Uprising and Kru┼бevo Republic Museum | Reason: museums
+
+No matching attractions found.
+
+Validation checks:
+ - No excluded recommendations: PASS
+ - Correct exclusion count: PASS
+ - Correct excluded identities: PASS
+ - Correct dataset partition: PASS
+ - Recommendations are allowed: PASS
+ - Correct ranking and no duplicates: PASS
+ - Correct recommendation status: PASS
+ - Correct interest partition: PASS
+ - Correct supported interests: PASS
+ - Correct unsupported interests: PASS
+ - Relevance threshold respected: PASS
+ - Specific attraction requirements respected: PASS
+ - Only supported interest scores retained: PASS
+ - Supported interest coverage: PASS
+ - Correct recommendation availability: PASS
+
+===========================================================================
+FINAL TEST SUMMARY
+===========================================================================
+Total tests: 12
+Passed: 12
+Failed: 0
+Success rate: 100.00%
+Average execution time: 31.04 ms
+Minimum execution time: 4.84 ms
+Maximum execution time: 55.61 ms
+Exit code: 0
+
+===== tests.recommendation.test_multi_interest_recommender =====
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|тЦИтЦИтЦИтЦИтЦИтЦИтЦИтЦИтЦИтЦИ| 103/103 [00:00<00:00, 3252.06it/s]
+Loading cached attraction embeddings...
+
+=====================================================================================
+Test 1: PASSED
+=====================================================================================
+Original query: I enjoy museums and traditional food
+Extracted interests: ['museums', 'traditional food']
+Eligible interests: ['museums', 'traditional food']
+Negative preferences: []
+Total attractions: 114
+Allowed attractions: 114
+Excluded attractions: 0
+Execution time: 80.37 ms
+
+Top 10 balanced recommendations:
+1. Dr. Nikola Nezlobinski Museum | Interest: museums | Hybrid: 0.8677
+2. Kru┼бevska Odaja Restaurant | Interest: traditional food | Hybrid: 0.7797
+3. Archaeological Museum of the Republic of North Macedonia | Interest: museums | Hybrid: 0.8663
+4. Tutto Restaurant | Interest: traditional food | Hybrid: 0.7789
+5. Tetovo Regional Museum | Interest: museums | Hybrid: 0.8630
+6. Panorama Restaurant Vrutok | Interest: traditional food | Hybrid: 0.7756
+7. Museum of Bitola / Old Military Academy | Interest: museums | Hybrid: 0.8624
+8. Restaurant Sv. Nikola | Interest: traditional food | Hybrid: 0.7751
+9. Small Ethnological Museum, D┼╛ep─Нi┼бte | Interest: museums | Hybrid: 0.8619
+10. Restaurant / Caf├й area on ┼аirok Sokak | Interest: traditional food | Hybrid: 0.7734
+
+Interest distribution:
+ - museums: 5
+ - traditional food: 5
+
+Validation checks:
+ - No duplicates: True
+ - Exclusions respected: True
+ - All interests represented: True
+ - Complete ranking: True
+ - Correct positions: True
+
+=====================================================================================
+Test 2: PASSED
+=====================================================================================
+Original query: I enjoy historical landmarks and beautiful natural landscapes
+Extracted interests: ['historical landmarks', 'beautiful natural landscapes']
+Eligible interests: ['historical landmarks', 'beautiful natural landscapes']
+Negative preferences: []
+Total attractions: 114
+Allowed attractions: 114
+Excluded attractions: 0
+Execution time: 68.27 ms
+
+Top 10 balanced recommendations:
+1. Nikola Karev Monument | Interest: historical landmarks | Hybrid: 0.8361
+2. Duf Waterfall | Interest: beautiful natural landscapes | Hybrid: 0.8355
+3. Memorial House of Mother Teresa | Interest: historical landmarks | Hybrid: 0.8307
+4. Biljana's Springs | Interest: beautiful natural landscapes | Hybrid: 0.8353
+5. Samuel's Fortress | Interest: historical landmarks | Hybrid: 0.8267
+6. Mavrovo National Park Scenic Drive | Interest: beautiful natural landscapes | Hybrid: 0.8321
+7. Mustafa Pasha Mosque | Interest: historical landmarks | Hybrid: 0.8260
+8. Matka Canyon | Interest: beautiful natural landscapes | Hybrid: 0.8320
+9. Plao┼бnik Archaeological Site | Interest: historical landmarks | Hybrid: 0.8255
+10. Mavrovo Lake | Interest: beautiful natural landscapes | Hybrid: 0.8312
+
+Interest distribution:
+ - historical landmarks: 5
+ - beautiful natural landscapes: 5
+
+Validation checks:
+ - No duplicates: True
+ - Exclusions respected: True
+ - All interests represented: True
+ - Complete ranking: True
+ - Correct positions: True
+
+=====================================================================================
+Test 3: PASSED
+=====================================================================================
+Original query: I want to visit museums and try traditional local food
+Extracted interests: ['museums', 'traditional local food']
+Eligible interests: ['museums', 'traditional local food']
+Negative preferences: []
+Total attractions: 114
+Allowed attractions: 114
+Excluded attractions: 0
+Execution time: 76.97 ms
+
+Top 10 balanced recommendations:
+1. Dr. Nikola Nezlobinski Museum | Interest: museums | Hybrid: 0.8677
+2. Kru┼бevska Odaja Restaurant | Interest: traditional local food | Hybrid: 0.8188
+3. Archaeological Museum of the Republic of North Macedonia | Interest: museums | Hybrid: 0.8663
+4. Tutto Restaurant | Interest: traditional local food | Hybrid: 0.8175
+5. Tetovo Regional Museum | Interest: museums | Hybrid: 0.8630
+6. Restaurant Sv. Nikola | Interest: traditional local food | Hybrid: 0.8163
+7. Museum of Bitola / Old Military Academy | Interest: museums | Hybrid: 0.8624
+8. Old Bazaar and Bezisten | Interest: traditional local food | Hybrid: 0.8141
+9. Small Ethnological Museum, D┼╛ep─Нi┼бte | Interest: museums | Hybrid: 0.8619
+10. Panorama Restaurant Vrutok | Interest: traditional local food | Hybrid: 0.8140
+
+Interest distribution:
+ - museums: 5
+ - traditional local food: 5
+
+Validation checks:
+ - No duplicates: True
+ - Exclusions respected: True
+ - All interests represented: True
+ - Complete ranking: True
+ - Correct positions: True
+
+=====================================================================================
+Test 4: PASSED
+=====================================================================================
+Original query: I love hiking, swimming and outdoor adventures
+Extracted interests: ['hiking', 'swimming', 'outdoor adventures']
+Eligible interests: ['hiking', 'swimming', 'outdoor adventures']
+Negative preferences: []
+Total attractions: 114
+Allowed attractions: 114
+Excluded attractions: 0
+Execution time: 90.96 ms
+
+Top 10 balanced recommendations:
+1. Titov Vrv Hiking Route | Interest: hiking | Hybrid: 0.7999
+2. Galeb Beach | Interest: swimming | Hybrid: 0.7370
+3. Kamenjane Waterfalls Trail Area | Interest: outdoor adventures | Hybrid: 0.7777
+4. Korab Mountain Trail Area | Interest: hiking | Hybrid: 0.7961
+5. Lake Ohrid City Beach / Male Beach | Interest: swimming | Hybrid: 0.7327
+6. Pelister Peak | Interest: outdoor adventures | Hybrid: 0.7768
+7. Bistra Mountain Hiking Area | Interest: hiking | Hybrid: 0.7958
+8. Ljubani┼бta Beach | Interest: swimming | Hybrid: 0.7325
+9. Gali─Нica Paragliding Take-off | Interest: outdoor adventures | Hybrid: 0.7741
+10. Mavrovo National Park Scenic Drive | Interest: hiking | Hybrid: 0.7891
+
+Interest distribution:
+ - hiking: 4
+ - swimming: 3
+ - outdoor adventures: 3
+
+Validation checks:
+ - No duplicates: True
+ - Exclusions respected: True
+ - All interests represented: True
+ - Complete ranking: True
+ - Correct positions: True
+
+=====================================================================================
+Test 5: PASSED
+=====================================================================================
+Original query: I am interested in art, museums and cultural heritage
+Extracted interests: ['art', 'museums', 'cultural heritage']
+Eligible interests: ['art', 'museums', 'cultural heritage']
+Negative preferences: []
+Total attractions: 114
+Allowed attractions: 114
+Excluded attractions: 0
+Execution time: 83.24 ms
+
+Top 10 balanced recommendations:
+1. Nikola Martinoski Art Gallery | Interest: art | Hybrid: 0.9362
+2. Dr. Nikola Nezlobinski Museum | Interest: museums | Hybrid: 0.8677
+3. Nikola Karev Monument | Interest: cultural heritage | Hybrid: 0.7825
+4. Vangel Kod┼╛oman Gallery | Interest: art | Hybrid: 0.9352
+5. Archaeological Museum of the Republic of North Macedonia | Interest: museums | Hybrid: 0.8663
+6. National Workshop for Handmade Paper | Interest: cultural heritage | Hybrid: 0.7824
+7. Icon Gallery of Ohrid | Interest: art | Hybrid: 0.9303
+8. Tetovo Regional Museum | Interest: museums | Hybrid: 0.8630
+9. Daut Pasha Hamam / National Gallery | Interest: cultural heritage | Hybrid: 0.7821
+10. Old Hamam / Tetovo Art Gallery | Interest: art | Hybrid: 0.9297
+
+Interest distribution:
+ - art: 4
+ - museums: 3
+ - cultural heritage: 3
+
+Validation checks:
+ - No duplicates: True
+ - Exclusions respected: True
+ - All interests represented: True
+ - Complete ranking: True
+ - Correct positions: True
+
+=====================================================================================
+Test 6: PASSED
+=====================================================================================
+Original query: I want to explore villages and experience local traditions
+Extracted interests: ['villages', 'local traditions']
+Eligible interests: ['villages', 'local traditions']
+Negative preferences: []
+Total attractions: 114
+Allowed attractions: 114
+Excluded attractions: 0
+Execution time: 56.37 ms
+
+Top 10 balanced recommendations:
+1. Gali─Нnik Village | Interest: villages | Hybrid: 0.7456
+2. National Workshop for Handmade Paper | Interest: local traditions | Hybrid: 0.7838
+3. Jan─Нe Village | Interest: villages | Hybrid: 0.7428
+4. Small Ethnological Museum, D┼╛ep─Нi┼бte | Interest: local traditions | Hybrid: 0.7813
+5. Old Bazaar and Bezisten | Interest: villages | Hybrid: 0.7424
+6. Robevci Family House | Interest: local traditions | Hybrid: 0.7812
+7. Struga Old Bazaar | Interest: villages | Hybrid: 0.7403
+8. Bey's House (Daut Boletini House) | Interest: local traditions | Hybrid: 0.7781
+9. Kali┼бta Monastery and Cave Church | Interest: villages | Hybrid: 0.7401
+10. ASNOM Cultural Centre | Interest: local traditions | Hybrid: 0.7780
+
+Interest distribution:
+ - villages: 5
+ - local traditions: 5
+
+Validation checks:
+ - No duplicates: True
+ - Exclusions respected: True
+ - All interests represented: True
+ - Complete ranking: True
+ - Correct positions: True
+
+=====================================================================================
+Test 7: PASSED
+=====================================================================================
+Original query: I enjoy nature but I don't like hiking
+Extracted interests: ['nature']
+Eligible interests: ['nature']
+Negative preferences: ['hiking']
+Total attractions: 114
+Allowed attractions: 110
+Excluded attractions: 4
+Execution time: 33.57 ms
+
+Top 10 balanced recommendations:
+1. Biljana's Springs | Interest: nature | Hybrid: 0.9310
+2. Vardar River Source at Vrutok | Interest: nature | Hybrid: 0.9250
+3. Gali─Нica Paragliding Take-off | Interest: nature | Hybrid: 0.9249
+4. Mavrovo Lake | Interest: nature | Hybrid: 0.9230
+5. Gorna Le┼бnica Waterfall | Interest: nature | Hybrid: 0.9229
+6. Matka Canyon | Interest: nature | Hybrid: 0.9227
+7. Duf Waterfall | Interest: nature | Hybrid: 0.9224
+8. Vev─Нani Springs | Interest: nature | Hybrid: 0.9224
+9. Magaro Peak | Interest: nature | Hybrid: 0.9223
+10. ┼аar Mountain National Park | Interest: nature | Hybrid: 0.9211
+
+Interest distribution:
+ - nature: 10
+
+Validation checks:
+ - No duplicates: True
+ - Exclusions respected: True
+ - All interests represented: True
+ - Complete ranking: True
+ - Correct positions: True
+
+=====================================================================================
+Test 8: PASSED
+=====================================================================================
+Original query: I want to explore historical places but not churches or monasteries
+Extracted interests: ['historical places']
+Eligible interests: ['historical places']
+Negative preferences: ['churches', 'monasteries']
+Total attractions: 114
+Allowed attractions: 98
+Excluded attractions: 16
+Execution time: 35.77 ms
+
+Top 10 balanced recommendations:
+1. Samuel's Fortress | Interest: historical places | Hybrid: 0.8034
+2. Plao┼бnik Archaeological Site | Interest: historical places | Hybrid: 0.8017
+3. Memorial House of Mother Teresa | Interest: historical places | Hybrid: 0.7975
+4. Ancient Theatre of Ohrid | Interest: historical places | Hybrid: 0.7969
+5. Bay of Bones Museum | Interest: historical places | Hybrid: 0.7965
+6. Bey's House (Daut Boletini House) | Interest: historical places | Hybrid: 0.7954
+7. Nikola Karev Monument | Interest: historical places | Hybrid: 0.7951
+8. Robevci Family House | Interest: historical places | Hybrid: 0.7949
+9. National Workshop for Handmade Paper | Interest: historical places | Hybrid: 0.7933
+10. Archaeological Museum of the Republic of North Macedonia | Interest: historical places | Hybrid: 0.7932
+
+Interest distribution:
+ - historical places: 10
+
+Validation checks:
+ - No duplicates: True
+ - Exclusions respected: True
+ - All interests represented: True
+ - Complete ranking: True
+ - Correct positions: True
+
+=====================================================================================
+Test 9: PASSED
+=====================================================================================
+Original query: I would love to spend a day surrounded by mountains and fresh air
+Extracted interests: ['spend a day surrounded by mountains', 'fresh air']
+Eligible interests: ['spend a day surrounded by mountains']
+Negative preferences: []
+Total attractions: 114
+Allowed attractions: 114
+Excluded attractions: 0
+Execution time: 62.54 ms
+
+Top 10 balanced recommendations:
+1. ┼аar Mountain National Park | Interest: spend a day surrounded by mountains | Hybrid: 0.7130
+2. Mavrovo National Park Scenic Drive | Interest: spend a day surrounded by mountains | Hybrid: 0.7048
+3. Lazaropole Village | Interest: spend a day surrounded by mountains | Hybrid: 0.7043
+4. Mavrovo Lake | Interest: spend a day surrounded by mountains | Hybrid: 0.7040
+5. Dolna Le┼бnica Valley | Interest: spend a day surrounded by mountains | Hybrid: 0.7039
+6. Duf Waterfall | Interest: spend a day surrounded by mountains | Hybrid: 0.7035
+7. Biljana's Springs | Interest: spend a day surrounded by mountains | Hybrid: 0.7033
+8. Ljubani┼бta Beach | Interest: spend a day surrounded by mountains | Hybrid: 0.7017
+9. Kali┼бta Monastery and Cave Church | Interest: spend a day surrounded by mountains | Hybrid: 0.7007
+10. Great Pelister Lake (Big Lake) | Interest: spend a day surrounded by mountains | Hybrid: 0.6985
+
+Interest distribution:
+ - spend a day surrounded by mountains: 10
+ - fresh air: 0
+
+Validation checks:
+ - No duplicates: True
+ - Exclusions respected: True
+ - All interests represented: True
+ - Complete ranking: True
+ - Correct positions: True
+
+=====================================================================================
+Test 10: PASSED
+=====================================================================================
+Original query: I want to taste authentic local dishes
+Extracted interests: ['authentic local dishes']
+Eligible interests: ['authentic local dishes']
+Negative preferences: []
+Total attractions: 114
+Allowed attractions: 114
+Excluded attractions: 0
+Execution time: 33.25 ms
+
+Top 10 balanced recommendations:
+1. Panorama Restaurant Vrutok | Interest: authentic local dishes | Hybrid: 0.7839
+2. Tutto Restaurant | Interest: authentic local dishes | Hybrid: 0.7829
+3. Kru┼бevska Odaja Restaurant | Interest: authentic local dishes | Hybrid: 0.7803
+4. Restaurant Sv. Nikola | Interest: authentic local dishes | Hybrid: 0.7784
+5. Restaurant / Caf├й area on ┼аirok Sokak | Interest: authentic local dishes | Hybrid: 0.7781
+6. Ohrid Old Bazaar | Interest: authentic local dishes | Hybrid: 0.7761
+7. Old Bazaar and Bezisten | Interest: authentic local dishes | Hybrid: 0.7758
+8. Restaurant Pelister | Interest: authentic local dishes | Hybrid: 0.7747
+9. ┼аirok Sokak | Interest: authentic local dishes | Hybrid: 0.7731
+10. Struga Old Bazaar | Interest: authentic local dishes | Hybrid: 0.7724
+
+Interest distribution:
+ - authentic local dishes: 10
+
+Validation checks:
+ - No duplicates: True
+ - Exclusions respected: True
+ - All interests represented: True
+ - Complete ranking: True
+ - Correct positions: True
+
+=====================================================================================
+Test 11: PASSED
+=====================================================================================
+Original query: I enjoy shopping, museums and traditional food
+Extracted interests: ['shopping', 'museums', 'traditional food']
+Eligible interests: ['shopping', 'museums', 'traditional food']
+Negative preferences: []
+Total attractions: 114
+Allowed attractions: 114
+Excluded attractions: 0
+Execution time: 89.82 ms
+
+Top 10 balanced recommendations:
+1. Ohrid Old Bazaar | Interest: shopping | Hybrid: 0.9313
+2. Dr. Nikola Nezlobinski Museum | Interest: museums | Hybrid: 0.8677
+3. Kru┼бevska Odaja Restaurant | Interest: traditional food | Hybrid: 0.7797
+4. Old Bazaar and Bezisten | Interest: shopping | Hybrid: 0.9277
+5. Archaeological Museum of the Republic of North Macedonia | Interest: museums | Hybrid: 0.8663
+6. Tutto Restaurant | Interest: traditional food | Hybrid: 0.7789
+7. Struga Old Bazaar | Interest: shopping | Hybrid: 0.9274
+8. Tetovo Regional Museum | Interest: museums | Hybrid: 0.8630
+9. Panorama Restaurant Vrutok | Interest: traditional food | Hybrid: 0.7756
+10. Old Bazaar (Stara ─Мar┼бija) | Interest: shopping | Hybrid: 0.9230
+
+Interest distribution:
+ - shopping: 4
+ - museums: 3
+ - traditional food: 3
+
+Validation checks:
+ - No duplicates: True
+ - Exclusions respected: True
+ - All interests represented: True
+ - Complete ranking: True
+ - Correct positions: True
+
+=====================================================================================
+Test 12: PASSED
+=====================================================================================
+Original query: I love nature and history but not churches or monasteries
+Extracted interests: ['nature', 'history']
+Eligible interests: ['nature', 'history']
+Negative preferences: ['churches', 'monasteries']
+Total attractions: 114
+Allowed attractions: 98
+Excluded attractions: 16
+Execution time: 64.66 ms
+
+Top 10 balanced recommendations:
+1. Biljana's Springs | Interest: nature | Hybrid: 0.9310
+2. Samuel's Fortress | Interest: history | Hybrid: 0.9300
+3. Vardar River Source at Vrutok | Interest: nature | Hybrid: 0.9250
+4. National Workshop for Handmade Paper | Interest: history | Hybrid: 0.9208
+5. Gali─Нica Paragliding Take-off | Interest: nature | Hybrid: 0.9249
+6. Ancient Theatre of Ohrid | Interest: history | Hybrid: 0.9206
+7. Mavrovo Lake | Interest: nature | Hybrid: 0.9230
+8. Plao┼бnik Archaeological Site | Interest: history | Hybrid: 0.9194
+9. Gorna Le┼бnica Waterfall | Interest: nature | Hybrid: 0.9229
+10. Icon Gallery of Ohrid | Interest: history | Hybrid: 0.9185
+
+Interest distribution:
+ - nature: 5
+ - history: 5
+
+Validation checks:
+ - No duplicates: True
+ - Exclusions respected: True
+ - All interests represented: True
+ - Complete ranking: True
+ - Correct positions: True
+
+=====================================================================================
+FINAL TEST SUMMARY
+=====================================================================================
+Total tests: 12
+Passed: 12
+Failed: 0
+Success rate: 100.00%
+Average execution time: 64.65 ms
+Minimum execution time: 33.25 ms
+Maximum execution time: 90.96 ms
+Exit code: 0
+
+===== tests.planning.test_csp_planner =====
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+OK
+Exit code: 0
+
+===== tests.planning.test_neural_planner =====
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.201s
+
+OK
+Exit code: 0
+
+===== FINAL SUMMARY =====
+Successful module executions: 8/8
+Failed module executions: 0
