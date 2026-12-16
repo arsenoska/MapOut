@@ -1,5 +1,6 @@
 import math
 from functools import lru_cache
+from src.planning.opening_hours import find_visit_slot
 from src.routing.route_matrix import get_route_matrix
 
 
@@ -28,6 +29,8 @@ def generate_csp_itinerary(
     max_transfer_minutes=None,
     use_neural=False,
     min_relevance=MIN_RELEVANCE,
+    travel_days=None,
+    operational_data=None,
 ):
     """Generate a multi-day itinerary without budget constraints."""
 
@@ -40,6 +43,27 @@ def generate_csp_itinerary(
     if max_transfer_minutes is not None:
         if not math.isfinite(float(max_transfer_minutes)) or max_transfer_minutes <= 0:
             raise ValueError("Invalid maximum transfer time.")
+
+    calendar_enabled = travel_days is not None
+
+    if calendar_enabled != (operational_data is not None):
+        raise ValueError(
+            "Travel days and operational data must be supplied together."
+        )
+
+    if calendar_enabled:
+        if len(travel_days) != days:
+            raise ValueError("Travel calendar length does not match trip days.")
+
+        for day in travel_days:
+            if not (
+                0 <= day["start_minute"]
+                < day["end_minute"] <= 1440
+            ):
+                raise ValueError("Invalid daily sightseeing window.")
+
+            if day["end_minute"] - day["start_minute"] != minutes_per_day:
+                raise ValueError("Daily sightseeing duration does not match.")
 
     # Walking remains the conservative scheduling estimate.
     transfer_limit = (
@@ -132,6 +156,23 @@ def generate_csp_itinerary(
         item["_duration"] = duration
         item["_interest_matches"] = len(matches)
 
+        if calendar_enabled:
+
+            available = any(
+                find_visit_slot(
+                    operational_data,
+                    item["id"],
+                    day["date"],
+                    day["start_minute"],
+                    duration,
+                    day["end_minute"]
+                ) is not None
+                for day in travel_days
+            )
+
+            if not available:
+                continue
+
         suitable.append(item)
 
     matching_count = len(suitable)
@@ -169,6 +210,8 @@ def generate_csp_itinerary(
         return {
             "attractions": [],
             "stop_legs": [],
+            "visit_slots": [],
+            "waiting_minutes": 0.0,
             "visit_minutes": 0,
             "travel_minutes": 0.0,
             "minutes": 0.0,
@@ -186,6 +229,7 @@ def generate_csp_itinerary(
             "total_attractions": 0,
             "total_visit_minutes": 0,
             "total_travel_minutes": 0.0,
+            "total_waiting_minutes": 0.0,
             "total_distance_km": 0.0,
             "total_matching_attractions": matching_count,
             "csp_candidates_considered": n,
@@ -337,38 +381,90 @@ def generate_csp_itinerary(
     # STEP 4: Validate daily routes.
 
     @lru_cache(maxsize=65536)
-    def route_metrics(route):
+    def route_metrics(route, day_index=0):
 
         if not route:
-            return (0, 0.0, 0.0)
+            return (0, 0.0, 0.0, 0.0, ())
 
-        visiting = sum(
-            suitable[i]["_duration"]
-            for i in route
+        visiting = 0
+        traveling = 0.0
+        distance = 0.0
+        waiting = 0.0
+        visit_slots = []
+
+        schedule = (
+            travel_days[day_index]
+            if calendar_enabled
+            else None
         )
 
-        first_leg = hotel_leg(route[0])
+        current_minute = (
+            schedule["start_minute"]
+            if schedule else 0
+        )
 
-        if first_leg is None:
-            return None
+        for position, index in enumerate(route):
 
-        traveling = first_leg[0]
-        distance = first_leg[1]
+            if position == 0:
+                leg = hotel_leg(index)
 
-        for a, b in zip(route, route[1:]):
+            else:
+                leg = walking_leg(
+                    route[position - 1],
+                    index
+                )
 
-            leg = walking_leg(a, b)
+            if leg is None:
+                return None
 
-            if leg is None or leg[0] > transfer_limit:
+            if position > 0 and leg[0] > transfer_limit:
                 return None
 
             traveling += leg[0]
             distance += leg[1]
 
-        if visiting + traveling > minutes_per_day + EPSILON:
-            return None
+            current_minute += leg[0]
 
-        return visiting, traveling, distance
+            attraction = suitable[index]
+            duration = attraction["_duration"]
+
+            if calendar_enabled:
+
+                slot = find_visit_slot(
+                    operational_data,
+                    attraction["id"],
+                    schedule["date"],
+                    current_minute,
+                    duration,
+                    schedule["end_minute"]
+                )
+
+                if slot is None:
+                    return None
+
+                waiting += slot["waiting_minutes"]
+                current_minute = slot["visit_end_minute"]
+
+                visit_slots.append(slot)
+
+            else:
+                current_minute += duration
+
+            visiting += duration
+
+            if (
+                visiting + traveling + waiting
+                > minutes_per_day + EPSILON
+            ):
+                return None
+
+        return (
+            visiting,
+            traveling,
+            distance,
+            waiting,
+            tuple(visit_slots)
+        )
 
     # STEP 5: Score feasible itineraries.
 
@@ -381,8 +477,8 @@ def generate_csp_itinerary(
         ]
 
         metrics = [
-            route_metrics(route)
-            for route in routes
+            route_metrics(route, day_index)
+            for day_index, route in enumerate(routes)
         ]
 
         if any(metric is None for metric in metrics):
@@ -394,7 +490,7 @@ def generate_csp_itinerary(
         )
 
         daily_loads = [
-            metric[0] + metric[1]
+            metric[0] + metric[1] + metric[3]
             for metric in metrics
         ]
 
@@ -498,7 +594,7 @@ def generate_csp_itinerary(
                         + old_route[position:]
                     )
 
-                    if route_metrics(new_route) is None:
+                    if route_metrics(new_route, day_index) is None:
                         continue
 
                     new_routes = list(routes)
@@ -536,12 +632,20 @@ def generate_csp_itinerary(
 
     # STEP 7: Format daily results.
 
-    def format_day(route):
+    def format_day(route, day_index):
 
         if not route:
-            return empty_day()
 
-        visiting, traveling, distance = route_metrics(route)
+            result = empty_day()
+
+            if calendar_enabled:
+                result["schedule"] = travel_days[day_index]
+
+            return result
+
+        visiting, traveling, distance, waiting, visit_slots = (
+            route_metrics(route, day_index)
+        )
 
         stop_legs = []
 
@@ -619,12 +723,23 @@ def generate_csp_itinerary(
 
             "stop_legs": stop_legs,
 
+            "visit_slots": [
+                dict(slot) for slot in visit_slots
+            ],
+
+            "waiting_minutes": round(waiting, 1),
+
+            "schedule": (
+                travel_days[day_index]
+                if calendar_enabled else None
+            ),
+
             "visit_minutes": visiting,
 
             "travel_minutes": round(traveling, 1),
 
             "minutes": round(
-                visiting + traveling, 1
+                visiting + traveling + waiting, 1
             ),
 
             "distance_km": round(distance, 2),
@@ -639,13 +754,18 @@ def generate_csp_itinerary(
         }
 
     daily = [
-        format_day(route)
-        for route in best_routes
+        format_day(route, day_index)
+        for day_index, route in enumerate(best_routes)
     ]
 
     return {
 
         "days": daily,
+
+        "total_waiting_minutes": round(
+            sum(day["waiting_minutes"] for day in daily),
+            1
+        ),
 
         "starting_point": starting_point,
 

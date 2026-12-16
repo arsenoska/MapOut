@@ -9,6 +9,17 @@ from shapely.prepared import prep
 
 ROOT = Path(__file__).resolve().parents[1]
 
+import sys
+
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.dataset.json_storage import (
+    save_json_atomic,
+    load_json
+)
+
+
 RAW_FILE = ROOT / "data/raw/opentripmap_places.json"
 
 BOUNDARY_DIR = ROOT / "data/boundaries"
@@ -25,13 +36,7 @@ BOUNDARY_API = (
 
 
 def save_json(path, data):
-    with path.open("w", encoding="utf-8") as file:
-        json.dump(
-            data,
-            file,
-            ensure_ascii=False,
-            indent=2
-        )
+    save_json_atomic(path, data)
 
 
 def download_boundary():

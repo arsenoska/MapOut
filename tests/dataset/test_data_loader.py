@@ -1,3 +1,4 @@
+
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -15,6 +16,7 @@ class TestDataLoader(unittest.TestCase):
         self.original_path = Path(self.temp_dir.name) / "original.csv"
         self.basic_path = Path(self.temp_dir.name) / "basic.csv"
         self.enriched_path = Path(self.temp_dir.name) / "enriched.csv"
+        self.operational_path = Path(self.temp_dir.name) / "operational.csv"
 
         self.csv_header = (
             "id,name,city,region,categories,latitude,"
@@ -26,13 +28,16 @@ class TestDataLoader(unittest.TestCase):
             self.original_path, "Original Attraction"
         )
 
-        # Use temporary paths instead of the actual datasets
+        # Isolate all four dataset versions
         for attribute, path in [
             ("DATA_PATH", self.original_path),
             ("BASIC_DATA_PATH", self.basic_path),
             ("ENRICHED_DATA_PATH", self.enriched_path),
+            ("OPERATIONAL_DATA_PATH", self.operational_path),
         ]:
-            dataset_patch = patch.object(data_loader, attribute, path)
+            dataset_patch = patch.object(
+                data_loader, attribute, path
+            )
             dataset_patch.start()
             self.addCleanup(dataset_patch.stop)
 
@@ -46,6 +51,65 @@ class TestDataLoader(unittest.TestCase):
             self.csv_header + row,
             encoding="utf-8"
         )
+
+    def test_operational_dataset_selected(self):
+        self.create_dataset(
+            self.basic_path, "Basic Attraction"
+        )
+
+        self.create_dataset(
+            self.enriched_path, "Enriched Attraction"
+        )
+
+        self.create_dataset(
+            self.operational_path, "Operational Attraction"
+        )
+
+        self.assertEqual(
+            data_loader.get_active_dataset_path(),
+            self.operational_path
+        )
+
+        records = data_loader.load_attractions()
+
+        self.assertEqual(
+            records[0]["name"], "Operational Attraction"
+        )
+
+    def test_operational_dataset_fallback(self):
+        self.create_dataset(
+            self.enriched_path, "Enriched Attraction"
+        )
+
+        self.create_dataset(
+            self.operational_path, "Operational Attraction"
+        )
+
+        self.operational_path.unlink()
+
+        self.assertEqual(
+            data_loader.get_active_dataset_path(),
+            self.enriched_path
+        )
+
+        records = data_loader.load_attractions()
+
+        self.assertEqual(
+            records[0]["name"], "Enriched Attraction"
+        )
+
+    def test_invalid_operational_dataset(self):
+        self.create_dataset(
+            self.enriched_path, "Enriched Attraction"
+        )
+
+        self.operational_path.write_text(
+            "id,name\n1,Invalid Attraction\n",
+            encoding="utf-8"
+        )
+
+        with self.assertRaises(ValueError):
+            data_loader.load_attractions()
 
     def test_enriched_dataset_selected(self):
         self.create_dataset(
@@ -102,6 +166,10 @@ class TestDataLoader(unittest.TestCase):
 
         self.create_dataset(
             self.enriched_path, "Enriched Attraction"
+        )
+
+        self.create_dataset(
+            self.operational_path, "Operational Attraction"
         )
 
         records = data_loader.load_attractions(

@@ -6,7 +6,7 @@ Instead of simply listing attractions, MapOut combines neural recommendations wi
 
 The project is being developed as part of the **Introduction to Artificial Intelligence** course.
 
-**Current status:** Functional command-line prototype completed; Week 10 dataset integration, recommendation optimization and system evaluation completed.
+**Current status:** Week 11 local web prototype operational; FastAPI and React integration completed. Controlled AI evaluation and redistribution review remain pending.
 
 ## Project Goals
 
@@ -120,7 +120,7 @@ The dataset loader and validator support both the original and enriched formats.
 
 The expanded dataset passed validation with **1,150 valid attractions and zero validation warnings**. Structural validation does not establish that every visitor detail is factually verified.
 
-The application automatically loads `data/versions/attractions_v2_enriched.csv` when available. Otherwise, it falls back to `data/attractions.csv` (114 attractions). The public basic dataset is available for inspection and experiments but is not currently selected automatically by the application.
+The loader selects the operational V3 dataset first, followed by V2 enriched, V2 basic and the original dataset. An invalid selected dataset is rejected rather than silently replaced.
 
 ### Dataset Availability and Licensing
 
@@ -174,12 +174,12 @@ MapOut is a non-commercial academic project. Generated descriptions and estimate
 
 ## Running the Project
 
-Clone the repository and select the Week 10 development branch:
+Clone the repository and select the Week 11 development branch:
 
 ```bash
 git clone https://github.com/arsenoska/MapOut.git
 cd MapOut
-git switch week-10
+git switch week-11-development
 ```
 
 Install the required dependencies:
@@ -345,7 +345,7 @@ MapOut is intended to support travel decisions, not replace official visitor inf
 - Natural language extraction is partly rule-based. Broad requests, daily dining requirements and complex constraints are not consistently supported.
 - Exclusion filtering may miss indirect references, ambiguous religious sites or difficult hiking access.
 - Semantic recommendations may occasionally include less relevant attractions.
-- Opening hours, seasonal availability, reservations and accessibility are not yet fully incorporated into scheduling.
+- Opening hours and seasonal availability are incorporated using local operational records, many of which are estimated. Reservations and accessibility are not fully modeled.
 - Admission prices and visit durations are incomplete or estimated. The planner does not enforce a trip budget.
 - Walking is the current scheduling mode; driving estimates are informational.
 - Hotel searches and routing estimates depend on external services and may be inaccurate or unavailable.
@@ -353,25 +353,38 @@ MapOut is intended to support travel decisions, not replace official visitor inf
 - Bounded heuristic search does not guarantee global optimality.
 - The local enriched dataset is required to reproduce the expanded-dataset experiments; public redistribution remains under review.
 - Evaluation uses limited fixed scenarios and category-based metrics rather than a large independent user study.
-- The current interface is command-line based.
+- The CLI and local web interface are available; public deployment and comprehensive frontend error handling remain pending.
+
+## Week 11 — Web prototype and operational planning
+
+- Removed repeated interest scoring and introduced shared atomic JSON storage and checkpoint recovery.
+- Integrated local `data/versions/attractions_v3_enriched.csv` and `data/operations/` for 1,150 attractions across 35 destinations.
+- Added travel dates, daily start times, seasonal opening windows, waiting time and estimated admission totals. Optional spending is excluded; no budget constraint is enforced.
+- Shared trip service supports CLI and FastAPI. The web API does not yet support hotel starting locations.
+- React/TypeScript frontend supports live planning, destination exploration, attraction guides and itinerary maps. Map lines indicate stop order, not actual road geometry.
+
+### Run the web prototype
+
+From the backend root, after installing requirements and configuring ORS:
+
+```bash
+python -m uvicorn api:app --reload
+```
+
+API documentation: http://127.0.0.1:8000/docs
+
+Frontend: https://github.com/arsenoska/MapOut-Frontend (private; authorized access required). In the frontend root run `npm ci`, configure `.env` with `VITE_MAPOUT_MODE=live` and `VITE_MAPOUT_API_URL=http://127.0.0.1:8000`, then run `npm run dev`. Open http://localhost:3000.
+
+The V3 dataset and operational tables remain local pending redistribution review. A fresh clone cannot reproduce the complete operational prototype without authorized access to these files. The frontend contains provisional imagery and preview data; do not publish before review.
+
+### Week 11 verification
+
+70 targeted backend regression checks passed, three attraction API checks passed, and frontend TypeScript validation and production build passed. Recommendation regression scenarios used the original dataset; operational validation covered all 1,150 records. See [test summary](docs/week11/test_summary.md).
 
 ## Future Development
 
-The next development stage focuses on:
-
-- Improving natural language preference extraction and complex user constraints.
-- Enriching verified opening hours, admission prices and accessibility information.
-- Introducing date-aware scheduling and opening-hour constraints.
-- Improving transport-aware planning and attraction access filtering.
-- Conducting a controlled comparison of AI-assisted and non-AI planning under consistent evaluation conditions.
-- Continuing regression testing and manual verification.
-
-Longer-term goals include an interactive user interface, map visualization and improved hotel selection. These features are planned and are not part of the current completed prototype.
+Week 12 priorities: controlled AI versus non-AI experiment (Assignment 5), licensing and attribution, verified photographs, route geometry, error handling, broader testing, deployment and final prototype (Assignment 6). Week 13: defence.
 
 ## Project Status
 
-**Functional prototype completed – Week 10 evaluation completed – under active development.**
-
-MapOut currently combines semantic attraction recommendations, preference filtering and constraint-based itinerary planning in a working Python application. The expanded dataset has been integrated locally, recommendation parameters have been evaluated, the planner has been optimized and system behavior has been tested across normal, boundary and exceptional scenarios.
-
-The project remains an academic prototype with documented limitations and a defined plan for further improvement.
+Functional local web prototype completed for the revised Week 11 scope. The project remains an academic prototype, not a deployed or fully verified tourism service.

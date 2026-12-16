@@ -11,6 +11,17 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 
+import sys
+
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.dataset.json_storage import (
+    save_json_atomic,
+    load_json
+)
+
+
 load_dotenv(ROOT / ".env")
 
 API_KEY = os.getenv("OPENTRIPMAP_API_KEY")
@@ -36,19 +47,7 @@ request_count = 0
 
 
 def save_json(path, data):
-    temporary_path = path.with_suffix(".tmp")
-
-    with temporary_path.open(
-        "w", encoding="utf-8"
-    ) as file:
-        json.dump(
-            data,
-            file,
-            ensure_ascii=False,
-            indent=2
-        )
-
-    temporary_path.replace(path)
+    save_json_atomic(path, data)
 
 
 def api_request(bounds, response_format):

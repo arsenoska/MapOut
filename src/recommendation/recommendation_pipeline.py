@@ -1,3 +1,4 @@
+
 import numpy as np
 
 from src.recommendation.preference_parser import parse_preferences
@@ -5,7 +6,8 @@ from src.recommendation.preference_filter import filter_attractions
 from src.recommendation.interest_extractor import extract_interests
 
 from src.recommendation.multi_interest_recommender import (
-    rank_multiple_interests
+    calculate_interest_rankings,
+    build_balanced_ranking
 )
 
 
@@ -19,8 +21,11 @@ def recommend_attractions(
     min_relevance=0.65
 ):
     """
-    Generate personalised recommendations using
-    neural ranking and symbolic preference rules.
+    Generate personalised recommendations using neural
+    ranking and symbolic preference rules.
+
+    Interest rankings are calculated once and reused
+    to avoid redundant AI processing.
     """
 
     if len(attractions) != len(attraction_embeddings):
@@ -34,22 +39,22 @@ def recommend_attractions(
             "and no greater than 1."
         )
 
-    # Step 1: Interpret user preferences
+    # Step 1: Interpret user preferences.
     preferences = parse_preferences(user_interests)
 
     positive_preferences = preferences["positive_preferences"]
     negative_preferences = preferences["negative_preferences"]
 
-    # Step 2: Extract individual interests
+    # Step 2: Extract individual interests.
     interests = extract_interests(positive_preferences)
 
-    # Step 3: Apply negative preference rules
+    # Step 3: Apply negative preference rules.
     allowed, excluded = filter_attractions(
         attractions,
         negative_preferences
     )
 
-    # Step 4: Preserve attraction-embedding alignment
+    # Step 4: Preserve attraction-embedding alignment.
     allowed_ids = {
         attraction["id"] for attraction in allowed
     }
@@ -64,28 +69,56 @@ def recommend_attractions(
         np.array(allowed_indices, dtype=int)
     ]
 
-    # Step 5: Generate balanced recommendations
-    if not allowed:
+    # Step 5: Calculate interest rankings only once.
+    interest_rankings = {}
 
-        ranked = []
+    if allowed and interests:
 
-    elif interests:
-
-        ranked = rank_multiple_interests(
+        interest_rankings = calculate_interest_rankings(
             allowed,
             allowed_embeddings,
             category_embeddings,
             interests,
             model,
-            alpha=alpha,
-            min_relevance=min_relevance
+            alpha=alpha
         )
 
-    else:
+    # Step 6: Identify sufficiently supported interests
+    # directly from the previously calculated rankings.
+    eligible_interests = [
+        interest
+        for interest in interests
+        if any(
+            attraction["_hybrid_score"] >= min_relevance
+            for attraction in interest_rankings.get(
+                interest, []
+            )
+        )
+    ]
+
+    unsupported_interests = [
+        interest
+        for interest in interests
+        if interest not in eligible_interests
+    ]
+
+    # Step 7: Generate the final recommendations.
+    ranked = []
+
+    if interests and not eligible_interests:
+
+        # No positive interests can be satisfied.
+        recommendation_status = "no_matches"
+
+    elif not allowed:
+
+        recommendation_status = "no_matches"
+
+    elif not interests:
 
         # Negative-only requests do not require
         # positive semantic relevance scores.
-        ranked = []
+        recommendation_status = "negative_only"
 
         for index, attraction in enumerate(allowed, start=1):
 
@@ -105,59 +138,24 @@ def recommend_attractions(
 
             ranked.append(item)
 
-    # Step 6: Identify sufficiently supported interests
-    eligible_interests = [
-        interest
-        for interest in interests
-        if any(
-            attraction["_interest_scores"].get(interest, 0)
-            >= min_relevance
-            for attraction in ranked
-        )
-    ]
+    else:
 
-    unsupported_interests = [
-        interest
-        for interest in interests
-        if interest not in eligible_interests
-    ]
-
-    # Step 7: Handle unsupported interests
-    if interests and not eligible_interests:
-
-        # No positive interests can be satisfied.
-        # Do not generate an unrelated itinerary.
-        ranked = []
-
-        recommendation_status = "no_matches"
-
-    elif unsupported_interests:
-
-        # Some interests are supported.
-        # Rebuild rankings using only supported interests.
-        ranked = rank_multiple_interests(
+        # Reuse existing scores and build the balanced
+        # ranking using only supported interests.
+        ranked = build_balanced_ranking(
             allowed,
-            allowed_embeddings,
-            category_embeddings,
+            interest_rankings,
             eligible_interests,
-            model,
-            alpha=alpha,
             min_relevance=min_relevance
         )
 
-        recommendation_status = "partial_matches"
+        if unsupported_interests:
 
-    elif not allowed:
+            recommendation_status = "partial_matches"
 
-        recommendation_status = "no_matches"
+        else:
 
-    elif not interests:
-
-        recommendation_status = "negative_only"
-
-    else:
-
-        recommendation_status = "supported"
+            recommendation_status = "supported"
 
     # Step 8: Remove insufficiently relevant recommendations.
     # Negative-only requests retain all allowed attractions.
@@ -174,7 +172,7 @@ def recommend_attractions(
 
             attraction["_balanced_rank"] = index
 
-    # Step 9: Return recommendations and metadata
+    # Step 9: Return recommendations and metadata.
     return {
         "original_query": user_interests,
         "positive_query": ". ".join(positive_preferences),
