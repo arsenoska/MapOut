@@ -203,3 +203,43 @@ def create_itinerary(request: TripRequest):
             status_code=500,
             detail="Unable to generate itinerary."
         )
+
+
+# ======================================================
+# ATTRACTION CATALOG API
+# ======================================================
+
+@app.get("/api/attractions")
+def list_attractions():
+    dataset_path, attractions = load_validated_dataset()
+
+    return prepare_response({
+        "dataset": dataset_path.name,
+        "total_attractions": len(attractions),
+        "attractions": attractions
+    })
+
+
+@app.get("/api/attractions/{attraction_id}")
+def attraction_details(attraction_id: str):
+    dataset_path, attractions = load_validated_dataset()
+
+    selected = next(
+        (
+            attraction
+            for attraction in attractions
+            if str(attraction["id"]) == attraction_id
+        ),
+        None
+    )
+
+    if selected is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Attraction not found."
+        )
+
+    return prepare_response({
+        "dataset": dataset_path.name,
+        "attraction": selected
+    })
