@@ -1,0 +1,15 @@
+﻿test_blank_grade (tests.recommendation.test_evaluate_comparison.TestEvaluation.test_blank_grade) ... ok
+test_comparison (tests.recommendation.test_evaluate_comparison.TestEvaluation.test_comparison) ... ok
+test_duplicate_review (tests.recommendation.test_evaluate_comparison.TestEvaluation.test_duplicate_review) ... ok
+test_execution_time_calculation (tests.recommendation.test_evaluate_comparison.TestEvaluation.test_execution_time_calculation) ... ok
+test_group_comparison (tests.recommendation.test_evaluate_comparison.TestEvaluation.test_group_comparison) ... ok
+test_invalid_grade (tests.recommendation.test_evaluate_comparison.TestEvaluation.test_invalid_grade) ... ok
+test_missing_expected_outcome (tests.recommendation.test_evaluate_comparison.TestEvaluation.test_missing_expected_outcome) ... ok
+test_missing_review (tests.recommendation.test_evaluate_comparison.TestEvaluation.test_missing_review) ... ok
+test_output_files_created (tests.recommendation.test_evaluate_comparison.TestEvaluation.test_output_files_created) ... ok
+test_unsupported_metrics (tests.recommendation.test_evaluate_comparison.TestEvaluation.test_unsupported_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.230s
+
+OK
