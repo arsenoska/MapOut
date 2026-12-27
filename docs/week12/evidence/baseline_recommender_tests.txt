@@ -1,0 +1,21 @@
+﻿test_balanced_interests_without_duplicates (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_balanced_interests_without_duplicates) ... ok
+test_category_vocabulary (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_category_vocabulary) ... ok
+test_complete_rankings (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_complete_rankings) ... ok
+test_deterministic_and_non_mutating (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_deterministic_and_non_mutating) ... ok
+test_empty_candidates (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_empty_candidates) ... ok
+test_explicit_category (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_explicit_category) ... ok
+test_natural_language_query (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_natural_language_query) ... ok
+test_negative_only (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_negative_only) ... ok
+test_negative_preferences (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_negative_preferences) ... ok
+test_no_neural_dependencies (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_no_neural_dependencies) ... ok
+test_partial_matches (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_partial_matches) ... ok
+test_phrase_match_ranked_first (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_phrase_match_ranked_first) ... ok
+test_relevance_threshold (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_relevance_threshold) ... ok
+test_specific_attraction_requirement (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_specific_attraction_requirement) ... ok
+test_unsupported_interest (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_unsupported_interest) ... ok
+test_word_matching_not_substrings (tests.recommendation.test_baseline_recommender.TestBaselineRecommender.test_word_matching_not_substrings) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.123s
+
+OK
