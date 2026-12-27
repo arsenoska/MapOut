@@ -1,0 +1,15 @@
+﻿test_candidate_order (tests.recommendation.test_experiment_reproducibility.TestExperimentReproducibility.test_candidate_order) ... ok
+test_checksum_format (tests.recommendation.test_experiment_reproducibility.TestExperimentReproducibility.test_checksum_format) ... ok
+test_clean_repository (tests.recommendation.test_experiment_reproducibility.TestExperimentReproducibility.test_clean_repository) ... ok
+test_different_candidates (tests.recommendation.test_experiment_reproducibility.TestExperimentReproducibility.test_different_candidates) ... ok
+test_empty_candidates (tests.recommendation.test_experiment_reproducibility.TestExperimentReproducibility.test_empty_candidates) ... ok
+test_git_commit_format (tests.recommendation.test_experiment_reproducibility.TestExperimentReproducibility.test_git_commit_format) ... ok
+test_identical_candidates (tests.recommendation.test_experiment_reproducibility.TestExperimentReproducibility.test_identical_candidates) ... ok
+test_modified_repository (tests.recommendation.test_experiment_reproducibility.TestExperimentReproducibility.test_modified_repository) ... ok
+test_removed_candidate (tests.recommendation.test_experiment_reproducibility.TestExperimentReproducibility.test_removed_candidate) ... ok
+test_staged_changes (tests.recommendation.test_experiment_reproducibility.TestExperimentReproducibility.test_staged_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.049s
+
+OK

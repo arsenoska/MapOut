@@ -109,6 +109,42 @@ def get_git_commit():
     ).strip()
 
 
+def has_uncommitted_changes():
+    """Check whether tracked project files have changed."""
+
+    status = subprocess.check_output(
+        [
+            "git",
+            "status",
+            "--porcelain",
+            "--untracked-files=no"
+        ],
+        cwd=ROOT,
+        text=True
+    )
+
+    return bool(status.strip())
+
+
+def calculate_candidate_checksum(candidates):
+    """Identify the exact ordered candidate attraction IDs."""
+
+    ids = [
+        str(attraction["id"])
+        for attraction in candidates
+    ]
+
+    content = json.dumps(
+        ids,
+        ensure_ascii=False,
+        separators=(",", ":")
+    )
+
+    return hashlib.sha256(
+        content.encode("utf-8")
+    ).hexdigest()
+
+
 def load_queries(path):
 
     with open(
@@ -332,6 +368,19 @@ def main():
 
     else:
 
+        if has_uncommitted_changes():
+
+            raise RuntimeError(
+                "Commit tracked changes before running "
+                "the final experiment."
+            )
+
+        if "v4" not in dataset_path.stem.casefold():
+
+            raise ValueError(
+                "The final experiment requires the V4 dataset."
+            )
+
         queries = load_queries(QUERY_PATH)
 
         if len(queries) != 60:
@@ -414,6 +463,13 @@ def main():
         "mode": args.mode,
         "timestamp_utc": timestamp,
         "git_commit": get_git_commit(),
+        "uncommitted_tracked_changes": has_uncommitted_changes(),
+        "runner_sha256": calculate_checksum(Path(__file__)),
+        "ranking_metric_depth": TOP_K,
+        "timing_method": "time.perf_counter",
+        "execution_order": "alternating",
+        "model_initialization_included_in_timing": False,
+        "embedding_preparation_included_in_timing": False,
         "dataset": dataset_path.name,
         "dataset_sha256": calculate_checksum(dataset_path),
         "dataset_size": len(attractions),
@@ -514,6 +570,7 @@ def main():
                 "query": query,
                 "method": method,
                 "candidate_count": len(candidates),
+                "candidate_sha256": calculate_candidate_checksum(candidates),
                 "recommendation_count": len(recommendations),
                 "status": result["recommendation_status"],
                 "eligible_interests": " | ".join(
