@@ -1,0 +1,14 @@
+﻿test_destination_distribution (tests.recommendation.test_experiment_queries.TestExperimentQueries.test_destination_distribution) ... ok
+test_each_destination_has_all_scenarios (tests.recommendation.test_experiment_queries.TestExperimentQueries.test_each_destination_has_all_scenarios) ... ok
+test_identifier_format (tests.recommendation.test_experiment_queries.TestExperimentQueries.test_identifier_format) ... ok
+test_no_missing_values (tests.recommendation.test_experiment_queries.TestExperimentQueries.test_no_missing_values) ... ok
+test_required_columns (tests.recommendation.test_experiment_queries.TestExperimentQueries.test_required_columns) ... ok
+test_scenario_distribution (tests.recommendation.test_experiment_queries.TestExperimentQueries.test_scenario_distribution) ... ok
+test_total_queries (tests.recommendation.test_experiment_queries.TestExperimentQueries.test_total_queries) ... ok
+test_unique_identifiers (tests.recommendation.test_experiment_queries.TestExperimentQueries.test_unique_identifiers) ... ok
+test_unique_queries (tests.recommendation.test_experiment_queries.TestExperimentQueries.test_unique_queries) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
