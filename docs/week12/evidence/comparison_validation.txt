@@ -1,0 +1,24 @@
+﻿test_anonymous_assessment (tests.recommendation.test_comparison_results.TestComparisonResults.test_anonymous_assessment) ... ok
+test_assessment_pool (tests.recommendation.test_comparison_results.TestComparisonResults.test_assessment_pool) ... ok
+test_average_execution_times (tests.recommendation.test_comparison_results.TestComparisonResults.test_average_execution_times) ... ok
+test_both_methods_per_scenario (tests.recommendation.test_comparison_results.TestComparisonResults.test_both_methods_per_scenario) ... ok
+test_configuration (tests.recommendation.test_comparison_results.TestComparisonResults.test_configuration) ... ok
+test_dataset_checksum_format (tests.recommendation.test_comparison_results.TestComparisonResults.test_dataset_checksum_format) ... ok
+test_empty_assessment_template (tests.recommendation.test_comparison_results.TestComparisonResults.test_empty_assessment_template) ... ok
+test_execution_count (tests.recommendation.test_comparison_results.TestComparisonResults.test_execution_count) ... ok
+test_execution_repetitions (tests.recommendation.test_comparison_results.TestComparisonResults.test_execution_repetitions) ... ok
+test_identical_candidate_counts (tests.recommendation.test_comparison_results.TestComparisonResults.test_identical_candidate_counts) ... ok
+test_identical_queries (tests.recommendation.test_comparison_results.TestComparisonResults.test_identical_queries) ... ok
+test_model_configuration (tests.recommendation.test_comparison_results.TestComparisonResults.test_model_configuration) ... ok
+test_no_duplicate_attractions (tests.recommendation.test_comparison_results.TestComparisonResults.test_no_duplicate_attractions) ... ok
+test_no_match_consistency (tests.recommendation.test_comparison_results.TestComparisonResults.test_no_match_consistency) ... ok
+test_ranking_counts (tests.recommendation.test_comparison_results.TestComparisonResults.test_ranking_counts) ... ok
+test_relevance_score_range (tests.recommendation.test_comparison_results.TestComparisonResults.test_relevance_score_range) ... ok
+test_scenario_count (tests.recommendation.test_comparison_results.TestComparisonResults.test_scenario_count) ... ok
+test_sequential_ranking (tests.recommendation.test_comparison_results.TestComparisonResults.test_sequential_ranking) ... ok
+test_valid_execution_times (tests.recommendation.test_comparison_results.TestComparisonResults.test_valid_execution_times) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.040s
+
+OK
