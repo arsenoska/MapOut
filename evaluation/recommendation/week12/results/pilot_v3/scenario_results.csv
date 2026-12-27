@@ -1,0 +1,13 @@
+﻿scenario_id,scenario_type,destination,query,method,candidate_count,recommendation_count,status,eligible_interests,unsupported_interests,average_execution_ms
+P01,explicit,Ohrid,History,baseline,112,72,supported,History,,27.8864
+P01,explicit,Ohrid,History,ai,112,72,supported,History,,35.479033
+P02,natural,Skopje,I enjoy visiting historical buildings,baseline,206,1,supported,visiting historical buildings,,68.508033
+P02,natural,Skopje,I enjoy visiting historical buildings,ai,206,135,supported,visiting historical buildings,,77.574
+P03,indirect,Ohrid,Somewhere peaceful with beautiful views,baseline,112,0,no_matches,,Somewhere peaceful with beautiful views,41.564067
+P03,indirect,Ohrid,Somewhere peaceful with beautiful views,ai,112,35,supported,Somewhere peaceful with beautiful views,,38.120633
+P04,multiple,Skopje,Museums and traditional markets,baseline,206,18,supported,Museums | traditional markets,,96.3905
+P04,multiple,Skopje,Museums and traditional markets,ai,206,17,supported,Museums | traditional markets,,134.5217
+P05,negative,Ohrid,I enjoy nature but no hiking,baseline,112,12,supported,nature,,42.2795
+P05,negative,Ohrid,I enjoy nature but no hiking,ai,112,12,supported,nature,,45.4842
+P06,difficult,Tetovo,I want to visit an aquarium,baseline,64,0,no_matches,,an aquarium,15.807333
+P06,difficult,Tetovo,I want to visit an aquarium,ai,64,0,no_matches,,an aquarium,21.925766
