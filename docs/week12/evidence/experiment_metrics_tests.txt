@@ -1,0 +1,15 @@
+﻿test_exclusion (tests.recommendation.test_experiment_metrics.TestMetrics.test_exclusion) ... ok
+test_failure_rate (tests.recommendation.test_experiment_metrics.TestMetrics.test_failure_rate) ... ok
+test_ideal_order (tests.recommendation.test_experiment_metrics.TestMetrics.test_ideal_order) ... ok
+test_invalid_ids (tests.recommendation.test_experiment_metrics.TestMetrics.test_invalid_ids) ... ok
+test_missing_interest (tests.recommendation.test_experiment_metrics.TestMetrics.test_missing_interest) ... ok
+test_no_matches (tests.recommendation.test_experiment_metrics.TestMetrics.test_no_matches) ... ok
+test_partial_matches (tests.recommendation.test_experiment_metrics.TestMetrics.test_partial_matches) ... ok
+test_precision_with_short_list (tests.recommendation.test_experiment_metrics.TestMetrics.test_precision_with_short_list) ... ok
+test_shared_ideal (tests.recommendation.test_experiment_metrics.TestMetrics.test_shared_ideal) ... ok
+test_wrong_recommendation (tests.recommendation.test_experiment_metrics.TestMetrics.test_wrong_recommendation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
