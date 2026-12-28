@@ -1,0 +1,15 @@
+﻿group,method,scenarios,failure_rate,violations,mean_ms,precision_at_5,precision_at_5_count,ndcg_at_5,ndcg_at_5_count,interest_coverage,interest_coverage_count
+overall,baseline,6,0.3333333333333333,0,48.7393055,0.6,5,0.452613616857976,5,0.6,5
+overall,ai,6,0.0,0,58.85088866666667,0.8,5,0.8267769157663217,5,1.0,5
+difficult,baseline,1,0.0,0,15.807333,,0,,0,,0
+difficult,ai,1,0.0,0,21.925766,,0,,0,,0
+explicit,baseline,1,0.0,0,27.8864,1.0,1,1.0,1,1.0,1
+explicit,ai,1,0.0,0,35.479033,1.0,1,0.8869465982421281,1,1.0,1
+indirect,baseline,1,1.0,0,41.564067,0.0,1,0.0,1,0.0,1
+indirect,ai,1,0.0,0,38.120633,0.4,1,0.5437713091520254,1,1.0,1
+multiple,baseline,1,0.0,0,96.3905,1.0,1,0.773893196484256,1,1.0,1
+multiple,ai,1,0.0,0,134.5217,1.0,1,1.0,1,1.0,1
+natural,baseline,1,1.0,0,68.508033,0.0,1,0.0,1,0.0,1
+natural,ai,1,0.0,0,77.574,0.6,1,0.7031666714374551,1,1.0,1
+negative,baseline,1,0.0,0,42.2795,1.0,1,0.48917488780562407,1,1.0,1
+negative,ai,1,0.0,0,45.4842,1.0,1,1.0,1,1.0,1

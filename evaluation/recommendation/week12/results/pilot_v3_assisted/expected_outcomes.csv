@@ -1,0 +1,7 @@
+﻿scenario_id,scenario_type,destination,query,expected_status,targets,excluded_interests,justification
+P01,explicit,Ohrid,History,supported,history,,Provisional pilot assumption
+P02,natural,Skopje,I enjoy visiting historical buildings,supported,historical buildings,,Provisional pilot assumption
+P03,indirect,Ohrid,Somewhere peaceful with beautiful views,supported,peaceful|views,,Provisional pilot assumption
+P04,multiple,Skopje,Museums and traditional markets,supported,museums|markets,,Provisional pilot assumption
+P05,negative,Ohrid,I enjoy nature but no hiking,supported,nature,hiking,Provisional pilot assumption
+P06,difficult,Tetovo,I want to visit an aquarium,no_matches,,,Provisional pilot assumption

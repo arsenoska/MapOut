@@ -1,0 +1,3 @@
+﻿scenario_id,scenario_type,destination,query,method,expected,actual,ms,precision_at_5,ndcg_at_5,interest_coverage,exclusion_violations,failed
+P02,natural,Skopje,I enjoy visiting historical buildings,baseline,supported,supported,68.508033,0.0,0.0,0.0,0,True
+P03,indirect,Ohrid,Somewhere peaceful with beautiful views,baseline,supported,no_matches,41.564067,0.0,0.0,0.0,0,True

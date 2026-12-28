@@ -1,0 +1,13 @@
+﻿scenario_id,scenario_type,destination,query,method,expected,actual,ms,precision_at_5,ndcg_at_5,interest_coverage,exclusion_violations,failed
+P01,explicit,Ohrid,History,baseline,supported,supported,27.8864,1.0,1.0,1.0,0,False
+P01,explicit,Ohrid,History,ai,supported,supported,35.479033,1.0,0.8869465982421281,1.0,0,False
+P02,natural,Skopje,I enjoy visiting historical buildings,baseline,supported,supported,68.508033,0.0,0.0,0.0,0,True
+P02,natural,Skopje,I enjoy visiting historical buildings,ai,supported,supported,77.574,0.6,0.7031666714374551,1.0,0,False
+P03,indirect,Ohrid,Somewhere peaceful with beautiful views,baseline,supported,no_matches,41.564067,0.0,0.0,0.0,0,True
+P03,indirect,Ohrid,Somewhere peaceful with beautiful views,ai,supported,supported,38.120633,0.4,0.5437713091520254,1.0,0,False
+P04,multiple,Skopje,Museums and traditional markets,baseline,supported,supported,96.3905,1.0,0.773893196484256,1.0,0,False
+P04,multiple,Skopje,Museums and traditional markets,ai,supported,supported,134.5217,1.0,1.0,1.0,0,False
+P05,negative,Ohrid,I enjoy nature but no hiking,baseline,supported,supported,42.2795,1.0,0.48917488780562407,1.0,0,False
+P05,negative,Ohrid,I enjoy nature but no hiking,ai,supported,supported,45.4842,1.0,1.0,1.0,0,False
+P06,difficult,Tetovo,I want to visit an aquarium,baseline,no_matches,no_matches,15.807333,,,,0,False
+P06,difficult,Tetovo,I want to visit an aquarium,ai,no_matches,no_matches,21.925766,,,,0,False

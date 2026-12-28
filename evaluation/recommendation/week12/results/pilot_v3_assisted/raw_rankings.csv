@@ -1,0 +1,375 @@
+﻿scenario_id,method,rank,attraction_id,name,categories,matched_interest,score
+P01,baseline,1,1,Samuel's Fortress,History|Culture,History,1.0
+P01,baseline,2,2,Ancient Theatre of Ohrid,History|Culture,History,1.0
+P01,baseline,3,3,Church of St. John at Kaneo,History|Culture,History,1.0
+P01,baseline,4,4,Plaošnik Archaeological Site,History|Culture,History,1.0
+P01,baseline,5,5,Robevci Family House,History|Culture,History,1.0
+P01,baseline,6,6,Bay of Bones Museum,History|Culture|Museum,History,1.0
+P01,baseline,7,10,Monastery of Saint Naum,History|Culture,History,1.0
+P01,baseline,8,12,National Workshop for Handmade Paper,Culture|History|Shopping|Museum,History,1.0
+P01,baseline,9,14,Church of Saint Sophia,History|Culture,History,1.0
+P01,baseline,10,15,Icon Gallery of Ohrid,History|Culture|Art|Museum,History,1.0
+P01,baseline,11,102,Ali Pasha Mosque,History|Culture,History,1.0
+P01,baseline,12,389,"Basilica of the Holy Mother of God, Raštani",History|Culture|Archaeology,History,1.0
+P01,baseline,13,390,"Church of the Holy Mother of God, Belčišta",History|Culture,History,1.0
+P01,baseline,14,393,"Lešani Monastery and Church of All Saints, Zlesti",History|Culture,History,1.0
+P01,baseline,15,394,Trebeništa Necropolis,History|Culture|Archaeology,History,1.0
+P01,baseline,16,415,"Aard den Doolaard Monument, Ohrid",History|Culture,History,1.0
+P01,baseline,17,416,"Church of St. Cosmas and Damian, Ohrid",History|Culture,History,1.0
+P01,baseline,18,417,"Church of St. Demetrius Mirotočiv, Ohrid",History|Culture,History,1.0
+P01,baseline,19,418,"Church of St. Elijah, Lagadin",History|Culture,History,1.0
+P01,baseline,20,419,"Church of St. Erasmus and Basilica, Ohrid",History|Culture,History,1.0
+P01,baseline,21,420,"Church of St. George, Rečica",History|Culture,History,1.0
+P01,baseline,22,421,"Church of St. Nicholas (Old Church), Kosel",History|Culture,History,1.0
+P01,baseline,23,422,"Church of St. Nicholas Bolnichki, Ohrid",History|Culture,History,1.0
+P01,baseline,24,423,"Church of St. Nicholas Gerakomija, Ohrid",History|Culture,History,1.0
+P01,baseline,25,424,"Church of St. Nicholas the Wonderworker, Ohrid",History|Culture,History,1.0
+P01,baseline,26,425,"Church of St. Spas, Leskoec",History|Culture,History,1.0
+P01,baseline,27,426,"Church of Sts. Constantine and Helena, Ohrid",History|Culture,History,1.0
+P01,baseline,28,427,"Church of the Dormition of the Theotokos Kamensko, Ohrid",History|Culture,History,1.0
+P01,baseline,29,428,"Church of the Dormition of the Theotokos, Velestovo",History|Culture,History,1.0
+P01,baseline,30,429,"Church of the Forty Martyrs of Sebaste, Ohrid",History|Culture,History,1.0
+P01,baseline,31,430,"Church of the Theotokos Pandonos, Ohrid",History|Culture,History,1.0
+P01,baseline,32,431,"Church of the Theotokos Perivleptos (St. Clement), Ohrid",History|Culture,History,1.0
+P01,baseline,33,432,"Church of the Theotokos Čelnica, Ohrid",History|Culture,History,1.0
+P01,baseline,34,433,Clock Tower of Ohrid,History|Culture,History,1.0
+P01,baseline,35,436,"Emin Mahmud Mosque, Ohrid",History|Culture,History,1.0
+P01,baseline,36,437,"Engelana (Kulište) Archaeological Site, Ohrid",History|Culture|Archaeology,History,1.0
+P01,baseline,37,438,"Eski Hamam, Ohrid",History|Culture,History,1.0
+P01,baseline,38,440,"Hadži Hamza Mosque, Ohrid",History|Culture,History,1.0
+P01,baseline,39,441,"Hajdar Pasha Mosque, Ohrid",History|Culture,History,1.0
+P01,baseline,40,442,"Haji Durgut Mosque, Ohrid",History|Culture,History,1.0
+P01,baseline,41,443,"Hayati Baba Türbe, Ohrid",History|Culture,History,1.0
+P01,baseline,42,444,"Kanevčev House, Ohrid",History|Culture,History,1.0
+P01,baseline,43,445,"Keşanlı Mosque, Ohrid",History|Culture,History,1.0
+P01,baseline,44,446,"Kuloğlu Mosque, Ohrid",History|Culture,History,1.0
+P01,baseline,45,450,Parlichev House,History|Culture|Museum,History,1.0
+P01,baseline,46,451,"Paunčev House, Ohrid",History|Culture,History,1.0
+P01,baseline,47,453,"Skopakov House, Ohrid",History|Culture,History,1.0
+P01,baseline,48,454,Skrebatno Monastery (with Church of the Dormition),History|Culture,History,1.0
+P01,baseline,49,456,"Studenčišta Basilica (Early Christian), Ohrid",History|Culture|Archaeology,History,1.0
+P01,baseline,50,458,Urania House,History|Culture|Museum,History,1.0
+P01,baseline,51,459,Uzunov House,History|Culture|Museum,History,1.0
+P01,baseline,52,460,Voska Hamam,History|Culture,History,1.0
+P01,baseline,53,461,Zaum Monastery (Holy Mother of God Zahumska),History|Culture,History,1.0
+P01,baseline,54,462,"Zeynel Abidin Pasha Mosque, Ohrid",History|Culture,History,1.0
+P01,baseline,55,463,Šipokno Monastery (with Church of St. Stephen),History|Culture,History,1.0
+P01,baseline,56,2559,Belio,Archaeology|History,History,1.0
+P01,baseline,57,2560,Gorica,Archaeology|History,History,1.0
+P01,baseline,58,2561,Leleshnica,Archaeology|History,History,1.0
+P01,baseline,59,2562,Lychnidos,Archaeology|History,History,1.0
+P01,baseline,60,2563,Manchevci,Archaeology|History,History,1.0
+P01,baseline,61,2838,St. Demetrius of Salonica,History|Culture,History,1.0
+P01,baseline,62,2839,St. Eliyah,History|Culture,History,1.0
+P01,baseline,63,2840,St. Eliyah,History|Culture,History,1.0
+P01,baseline,64,2841,St. Clement of Ohrid / St. Pantaleon,History|Culture,History,1.0
+P01,baseline,65,2843,St. Naum of Ohrid,History|Culture,History,1.0
+P01,baseline,66,2844,St. Kyriaki,History|Culture,History,1.0
+P01,baseline,67,2846,St. Nicholas,History|Culture,History,1.0
+P01,baseline,68,2848,St. Nicholas,History|Culture,History,1.0
+P01,baseline,69,2849,St.Parascheva,History|Culture,History,1.0
+P01,baseline,70,2850,St. Thomas,History|Culture,History,1.0
+P01,baseline,71,2998,Monastery of Openica,History|Culture,History,1.0
+P01,baseline,72,4049,St. Clement and Panteleimon,History|Culture,History,1.0
+P01,ai,1,2560,Gorica,Archaeology|History,History,0.8317195653915406
+P01,ai,2,1,Samuel's Fortress,History|Culture,History,0.8286307096481323
+P01,ai,3,12,National Workshop for Handmade Paper,Culture|History|Shopping|Museum,History,0.8253725051879883
+P01,ai,4,6,Bay of Bones Museum,History|Culture|Museum,History,0.8252058893442153
+P01,ai,5,5,Robevci Family House,History|Culture,History,0.8225485876202583
+P01,ai,6,458,Urania House,History|Culture|Museum,History,0.8220449343323708
+P01,ai,7,451,"Paunčev House, Ohrid",History|Culture,History,0.8214652746915817
+P01,ai,8,2561,Leleshnica,Archaeology|History,History,0.8201304510235786
+P01,ai,9,459,Uzunov House,History|Culture|Museum,History,0.820062929391861
+P01,ai,10,415,"Aard den Doolaard Monument, Ohrid",History|Culture,History,0.8193525299429893
+P01,ai,11,450,Parlichev House,History|Culture|Museum,History,0.8180310517549515
+P01,ai,12,444,"Kanevčev House, Ohrid",History|Culture,History,0.8178523629903793
+P01,ai,13,394,Trebeništa Necropolis,History|Culture|Archaeology,History,0.8177264466881752
+P01,ai,14,2563,Manchevci,Archaeology|History,History,0.8161772951483727
+P01,ai,15,2562,Lychnidos,Archaeology|History,History,0.8161299094557762
+P01,ai,16,4,Plaošnik Archaeological Site,History|Culture,History,0.8136980727314949
+P01,ai,17,2559,Belio,Archaeology|History,History,0.813673822581768
+P01,ai,18,437,"Engelana (Kulište) Archaeological Site, Ohrid",History|Culture|Archaeology,History,0.8135896623134613
+P01,ai,19,438,"Eski Hamam, Ohrid",History|Culture,History,0.8135602205991745
+P01,ai,20,15,Icon Gallery of Ohrid,History|Culture|Art|Museum,History,0.8134498223662376
+P01,ai,21,428,"Church of the Dormition of the Theotokos, Velestovo",History|Culture,History,0.8133939012885094
+P01,ai,22,443,"Hayati Baba Türbe, Ohrid",History|Culture,History,0.8120026238262653
+P01,ai,23,456,"Studenčišta Basilica (Early Christian), Ohrid",History|Culture|Archaeology,History,0.8119261503219605
+P01,ai,24,453,"Skopakov House, Ohrid",History|Culture,History,0.8119054481387138
+P01,ai,25,2,Ancient Theatre of Ohrid,History|Culture,History,0.8112512335181237
+P01,ai,26,389,"Basilica of the Holy Mother of God, Raštani",History|Culture|Archaeology,History,0.811027817428112
+P01,ai,27,102,Ali Pasha Mosque,History|Culture,History,0.8102984294295311
+P01,ai,28,427,"Church of the Dormition of the Theotokos Kamensko, Ohrid",History|Culture,History,0.8101641640067101
+P01,ai,29,390,"Church of the Holy Mother of God, Belčišta",History|Culture,History,0.8098507300019264
+P01,ai,30,433,Clock Tower of Ohrid,History|Culture,History,0.8097872756421566
+P01,ai,31,2998,Monastery of Openica,History|Culture,History,0.8097434192895889
+P01,ai,32,463,Šipokno Monastery (with Church of St. Stephen),History|Culture,History,0.8094831243157387
+P01,ai,33,461,Zaum Monastery (Holy Mother of God Zahumska),History|Culture,History,0.8086352087557316
+P01,ai,34,460,Voska Hamam,History|Culture,History,0.8072914443910122
+P01,ai,35,441,"Hajdar Pasha Mosque, Ohrid",History|Culture,History,0.8071057252585888
+P01,ai,36,2843,St. Naum of Ohrid,History|Culture,History,0.8067618884146214
+P01,ai,37,418,"Church of St. Elijah, Lagadin",History|Culture,History,0.80569304600358
+P01,ai,38,14,Church of Saint Sophia,History|Culture,History,0.8055190745741129
+P01,ai,39,393,"Lešani Monastery and Church of All Saints, Zlesti",History|Culture,History,0.8054698780179024
+P01,ai,40,436,"Emin Mahmud Mosque, Ohrid",History|Culture,History,0.8053472470492125
+P01,ai,41,422,"Church of St. Nicholas Bolnichki, Ohrid",History|Culture,History,0.8052306357771158
+P01,ai,42,462,"Zeynel Abidin Pasha Mosque, Ohrid",History|Culture,History,0.8052061222493648
+P01,ai,43,4049,St. Clement and Panteleimon,History|Culture,History,0.8047332685440779
+P01,ai,44,2850,St. Thomas,History|Culture,History,0.8044712271541357
+P01,ai,45,417,"Church of St. Demetrius Mirotočiv, Ohrid",History|Culture,History,0.8044388726353645
+P01,ai,46,454,Skrebatno Monastery (with Church of the Dormition),History|Culture,History,0.8043327338993549
+P01,ai,47,429,"Church of the Forty Martyrs of Sebaste, Ohrid",History|Culture,History,0.8042008649557829
+P01,ai,48,2838,St. Demetrius of Salonica,History|Culture,History,0.8041076052933931
+P01,ai,49,424,"Church of St. Nicholas the Wonderworker, Ohrid",History|Culture,History,0.8033831052482128
+P01,ai,50,416,"Church of St. Cosmas and Damian, Ohrid",History|Culture,History,0.803322735056281
+P01,ai,51,426,"Church of Sts. Constantine and Helena, Ohrid",History|Culture,History,0.802751088142395
+P01,ai,52,423,"Church of St. Nicholas Gerakomija, Ohrid",History|Culture,History,0.8024448674172163
+P01,ai,53,432,"Church of the Theotokos Čelnica, Ohrid",History|Culture,History,0.8022837437689304
+P01,ai,54,430,"Church of the Theotokos Pandonos, Ohrid",History|Culture,History,0.8019578337669373
+P01,ai,55,431,"Church of the Theotokos Perivleptos (St. Clement), Ohrid",History|Culture,History,0.8019332837313413
+P01,ai,56,419,"Church of St. Erasmus and Basilica, Ohrid",History|Culture,History,0.8017277821898461
+P01,ai,57,2839,St. Eliyah,History|Culture,History,0.8016248062252999
+P01,ai,58,2840,St. Eliyah,History|Culture,History,0.8016248062252999
+P01,ai,59,440,"Hadži Hamza Mosque, Ohrid",History|Culture,History,0.8013172321021557
+P01,ai,60,2846,St. Nicholas,History|Culture,History,0.8005619563162327
+P01,ai,61,2848,St. Nicholas,History|Culture,History,0.8005619563162327
+P01,ai,62,420,"Church of St. George, Rečica",History|Culture,History,0.8005495563149452
+P01,ai,63,425,"Church of St. Spas, Leskoec",History|Culture,History,0.8004808187484741
+P01,ai,64,10,Monastery of Saint Naum,History|Culture,History,0.8002636117860675
+P01,ai,65,442,"Haji Durgut Mosque, Ohrid",History|Culture,History,0.7999758441001177
+P01,ai,66,2849,St.Parascheva,History|Culture,History,0.7997658308595419
+P01,ai,67,2841,St. Clement of Ohrid / St. Pantaleon,History|Culture,History,0.7997078634798527
+P01,ai,68,2844,St. Kyriaki,History|Culture,History,0.7990511037409306
+P01,ai,69,421,"Church of St. Nicholas (Old Church), Kosel",History|Culture,History,0.7975608367472887
+P01,ai,70,446,"Kuloğlu Mosque, Ohrid",History|Culture,History,0.7964104324579239
+P01,ai,71,3,Church of St. John at Kaneo,History|Culture,History,0.7960420265793801
+P01,ai,72,445,"Keşanlı Mosque, Ohrid",History|Culture,History,0.7942823126912117
+P02,baseline,1,21,Archaeological Museum of the Republic of North Macedonia,History|Culture|Museum,visiting historical buildings,0.8166666666666667
+P02,ai,1,330,"Kumbarci Mansion, Skopje",History|Culture|Museum,visiting historical buildings,0.7562165558338165
+P02,ai,2,20,Memorial House of Mother Teresa,History|Culture|Museum,visiting historical buildings,0.7555586278438569
+P02,ai,3,332,"Museum of Macedonia (Archaeological, Ethnological and Historical), Skopje",History|Culture|Museum,visiting historical buildings,0.7519420385360718
+P02,ai,4,295,Museum of the City of Skopje (Old Railway Station),History|Culture|Museum,visiting historical buildings,0.7516716539859771
+P02,ai,5,21,Archaeological Museum of the Republic of North Macedonia,History|Culture|Museum,visiting historical buildings,0.7511227905750275
+P02,ai,6,287,Holocaust Memorial Center for the Jews of Macedonia,History|Culture|Museum,visiting historical buildings,0.7482808828353882
+P02,ai,7,2666,Marko's Towers,History,visiting historical buildings,0.7451435625553131
+P02,ai,8,333,Suli An (Museum of the Old Bazaar),History|Museum|Art|Culture,visiting historical buildings,0.7441949427127839
+P02,ai,9,24,Daut Pasha Hamam / National Gallery,History|Culture|Art|Museum,visiting historical buildings,0.7433584094047546
+P02,ai,10,23,Mustafa Pasha Mosque,History|Culture,visiting historical buildings,0.7413121104240417
+P02,ai,11,289,Macedonian Museum of Natural History,History|Culture|Museum,visiting historical buildings,0.7408167362213134
+P02,ai,12,345,Kučkovo Monastery (St. George),History|Culture,visiting historical buildings,0.740776789188385
+P02,ai,13,27,"Church of St. Panteleimon, Gorno Nerezi",History|Culture,visiting historical buildings,0.740085756778717
+P02,ai,14,3057,Tsar Samuel,History|Culture,visiting historical buildings,0.7386502504348755
+P02,ai,15,321,"Church of St. George, Gradovci",History|Culture,visiting historical buildings,0.7386243760585784
+P02,ai,16,309,Baderiana Archaeological Site,History|Culture|Archaeology,visiting historical buildings,0.7381643354892731
+P02,ai,17,323,Tauresium Archaeological Site,History|Culture,visiting historical buildings,0.7378741383552552
+P02,ai,18,281,"Bey's Tower, Skopje",History|Culture,visiting historical buildings,0.7361469268798828
+P02,ai,19,298,"Ristić Palace, Skopje",History|Culture,visiting historical buildings,0.7360779881477355
+P02,ai,20,326,"Arasta Mosque, Skopje",History|Culture,visiting historical buildings,0.7356863915920258
+P02,ai,21,3050,Butel Memorial Complex,History|Culture,visiting historical buildings,0.7352753371000289
+P02,ai,22,331,Kuršumli An,History|Culture|Food|Shopping,visiting historical buildings,0.7352210223674773
+P02,ai,23,3013,The Dormition of the Most Holy Theotokos monastery,History|Culture,visiting historical buildings,0.7349617600440979
+P02,ai,24,293,"Museum of Contemporary Art, Skopje",History|Culture|Museum,visiting historical buildings,0.734679639339447
+P02,ai,25,107,Čifte Hamam,History|Culture|Art,visiting historical buildings,0.7341935992240906
+P02,ai,26,342,Kučevište Monastery and Church of the Presentation,History|Culture,visiting historical buildings,0.7340497344732284
+P02,ai,27,317,Šiševo Monastery and Church of St. Athanasius,History|Culture,visiting historical buildings,0.7338255345821381
+P02,ai,28,294,"Museum of Illusions, Skopje",History|Culture|Museum,visiting historical buildings,0.7332655429840087
+P02,ai,29,16,Old Bazaar (Stara Čaršija),History|Culture|Food|Shopping|Entertainment,visiting historical buildings,0.7329811692237853
+P02,ai,30,3046,Atentat of Kiro Gligorov,History|Culture,visiting historical buildings,0.7328973174095154
+P02,ai,31,303,Tomb of the King's Daughter,History|Culture,visiting historical buildings,0.7322328209877014
+P02,ai,32,22,Museum of the Macedonian Struggle,History|Culture|Museum,visiting historical buildings,0.7318538218736648
+P02,ai,33,280,Ljubanci Monastery,History|Culture,visiting historical buildings,0.7318489670753479
+P02,ai,34,339,Banjane Churches (St. George and St. Nicetas),History|Culture,visiting historical buildings,0.731832855939865
+P02,ai,35,286,Church of St. Spas (Holy Saviour),History|Culture|Art,visiting historical buildings,0.7317093282938003
+P02,ai,36,277,"Church of St. George, Radišani",History|Culture,visiting historical buildings,0.731396210193634
+P02,ai,37,316,Matka Monastery of St. Andrew,History|Culture,visiting historical buildings,0.7312716960906982
+P02,ai,38,308,Scupi (Roman Colony),History|Culture|Archaeology,visiting historical buildings,0.7311220943927765
+P02,ai,39,343,Pobožje Monastery and Church of St. Petka,History|Culture,visiting historical buildings,0.7310812771320343
+P02,ai,40,296,"Old Ottoman Post Office, Skopje",History|Culture,visiting historical buildings,0.7308775246143341
+P02,ai,41,328,"Isa Bey Mosque, Skopje",History|Culture,visiting historical buildings,0.7307853311300277
+P02,ai,42,3044,Jane Sandanski - spomenik,History|Culture,visiting historical buildings,0.7306813955307007
+P02,ai,43,310,"Church of St. George, Blace",History|Culture,visiting historical buildings,0.7306618750095367
+P02,ai,44,278,"Church of St. Nicholas, Radišani",History|Culture,visiting historical buildings,0.7306500256061554
+P02,ai,45,335,"Tomb of Ishak Bey, Skopje",History|Culture,visiting historical buildings,0.7302409410476685
+P02,ai,46,305,"Church of the Nativity of the Theotokos, Gorno Nerezi",History|Culture,visiting historical buildings,0.7297617614269256
+P02,ai,47,283,"Bridge of Civilizations, Skopje",History|Culture,visiting historical buildings,0.7296815127134323
+P02,ai,48,322,"Monastery of Sveti Arhangel Gavril, Zelenikovo",History|Culture,visiting historical buildings,0.7292337536811828
+P02,ai,49,282,"Bridge of Artists, Skopje",History|Culture,visiting historical buildings,0.7284723997116089
+P02,ai,50,105,Skopje Aqueduct,History|Culture,visiting historical buildings,0.7284698992967605
+P02,ai,51,306,"Havzi Pasha Konaks, Bardovci",History|Culture,visiting historical buildings,0.7283739566802978
+P02,ai,52,17,Stone Bridge,History|Culture|Relaxation,visiting historical buildings,0.7282923281192779
+P02,ai,53,279,"Church of the Ascension of Jesus, Ljuboten",History|Culture,visiting historical buildings,0.7280548274517059
+P02,ai,54,336,"Yaya Pacha Mosque, Skopje",History|Culture,visiting historical buildings,0.7278489232063293
+P02,ai,55,3083,Hudaverdi Mosque,History|Culture,visiting historical buildings,0.7277723670005798
+P02,ai,56,3081,Kose Kadi Mosque,History|Culture,visiting historical buildings,0.7273924708366394
+P02,ai,57,319,Marko's Monastery,History|Culture,visiting historical buildings,0.727258813381195
+P02,ai,58,284,"Church of St. Clement of Ohrid (Cathedral), Skopje",History|Culture,visiting historical buildings,0.7269572198390961
+P02,ai,59,3052,"Strength, Glory and Victory",History|Culture,visiting historical buildings,0.7266966283321381
+P02,ai,60,325,"Allaxha Mosque, Skopje",History|Culture,visiting historical buildings,0.7265302956104278
+P02,ai,61,3047,Gemidzii,History|Culture,visiting historical buildings,0.7265163838863373
+P02,ai,62,3043,Robert Gajdík – Slavko,History|Culture,visiting historical buildings,0.7261907577514648
+P02,ai,63,292,"Murat Pasha Mosque, Skopje",History|Culture,visiting historical buildings,0.7256308376789093
+P02,ai,64,301,"Warrior on a Horse (Alexander the Great Monument), Skopje",History|Culture,visiting historical buildings,0.7251475930213929
+P02,ai,65,3056,Hristo Tatarchev,History|Culture,visiting historical buildings,0.7250393778085709
+P02,ai,66,3045,Justinian I,History|Culture,visiting historical buildings,0.7247530817985535
+P02,ai,67,341,"Gornjane Monastery, Blace",History|Culture,visiting historical buildings,0.7243307828903198
+P02,ai,68,299,"Skanderbeg Monument, Skopje",History|Culture,visiting historical buildings,0.7240635573863983
+P02,ai,69,297,Porta Macedonia,History|Culture,visiting historical buildings,0.7235728114843368
+P02,ai,70,3055,French military cemeteries,History|Culture,visiting historical buildings,0.723254668712616
+P02,ai,71,307,"Macedonian Ethno Village, Skopje",History|Culture,visiting historical buildings,0.7232385903596878
+P02,ai,72,3048,Goce Delchev,History|Culture,visiting historical buildings,0.7229374945163727
+P02,ai,73,334,"Sultan Murad Mosque, Skopje",History|Culture,visiting historical buildings,0.7224068194627762
+P02,ai,74,2987,Bezisten,History|Culture,visiting historical buildings,0.7217559963464737
+P02,ai,75,106,Tumba Madžari,History|Culture|Archaeology,visiting historical buildings,0.7215093553066254
+P02,ai,76,340,Brazda Tomb,History|Culture|Archaeology,visiting historical buildings,0.7213799893856048
+P02,ai,77,315,Markov Grad (Matka),History|Culture,visiting historical buildings,0.7206798702478409
+P02,ai,78,3049,Dame Gruev,History|Culture,visiting historical buildings,0.7205148935317993
+P02,ai,79,285,"Church of St. Demetrius, Skopje",History|Culture,visiting historical buildings,0.7202822178602218
+P02,ai,80,4037,Rifai teḱe Skopje,History|Culture,visiting historical buildings,0.7197438180446625
+P02,ai,81,329,Kapan An,History|Food|Culture,visiting historical buildings,0.7197089046239853
+P02,ai,82,327,"Bikiy Han Türbe, Skopje",History|Culture,visiting historical buildings,0.7193293809890746
+P02,ai,83,3053,Massacre of Smilkovci,History|Culture,visiting historical buildings,0.718474954366684
+P02,ai,84,2927,Holy Salvation,History|Culture,visiting historical buildings,0.7182848334312439
+P02,ai,85,19,Skopje Fortress (Kale),History|Culture|Relaxation,visiting historical buildings,0.7180371344089508
+P02,ai,86,324,"Ali Pasha Türbe, Skopje",History|Culture,visiting historical buildings,0.7178730547428132
+P02,ai,87,2933,Crkva „Sv. Velikomačenik Georgij“,History|Culture,visiting historical buildings,0.7174486160278319
+P02,ai,88,300,"Vilayet Konak (Ukumat), Skopje",History|Culture,visiting historical buildings,0.7172131419181824
+P02,ai,89,2922,Holy Sunday,History|Culture,visiting historical buildings,0.7170778185129165
+P02,ai,90,4053,Jewish Community in the Republic of Macedonia,History|Culture,visiting historical buildings,0.7169901221990584
+P02,ai,91,344,Davina Kula (Devina Kula),History|Culture,visiting historical buildings,0.7163748025894165
+P02,ai,92,3133,Markovi Kuli,History|Archaeology,visiting historical buildings,0.7162142813205719
+P02,ai,93,2926,Sv. Spas,History|Culture,visiting historical buildings,0.7161462545394897
+P02,ai,94,2918,Sv. Petka-Kuckovo,History|Culture,visiting historical buildings,0.7160132825374603
+P02,ai,95,3097,Gallery RA,Museum|Culture,visiting historical buildings,0.7159242063760758
+P02,ai,96,338,"Ǵulčiler Hamam, Skopje",History|Culture,visiting historical buildings,0.7156628608703612
+P02,ai,97,337,"Yigit Pasha Türbe, Skopje",History|Culture,visiting historical buildings,0.7146992087364197
+P02,ai,98,2919,Manastir Sv. Ǵorǵija,History|Culture,visiting historical buildings,0.7142747789621353
+P02,ai,99,302,"Aşık Çelebi (Gazi Baba) Türbe, Skopje",History|Culture,visiting historical buildings,0.711969757080078
+P02,ai,100,2931,Crkva Sv. Blagoveštenie,History|Culture,visiting historical buildings,0.7083935052156448
+P02,ai,101,3098,El Kalem,Museum|Culture,visiting historical buildings,0.7046920597553252
+P02,ai,102,313,Kožle Fortress,History|Culture,visiting historical buildings,0.7044130906462669
+P02,ai,103,2963,Crkva Sveti Spas (Kožle),History|Culture,visiting historical buildings,0.703395377099514
+P02,ai,104,3099,Spomen-kuḱa na Lazar Ličenovski,Museum|Culture,visiting historical buildings,0.700181832909584
+P02,ai,105,2649,Clock Tower,Culture,visiting historical buildings,0.6909060835838318
+P02,ai,106,2273,Multimedijalen centar „Mala stanica“,Art|Museum,visiting historical buildings,0.6855405658483504
+P02,ai,107,4056,St. Andrew Dam,Culture,visiting historical buildings,0.683186998963356
+P02,ai,108,4052,"PI House of Culture ""Koco Racin"" Skopje",Art|Culture,visiting historical buildings,0.6814742267131806
+P02,ai,109,18,Macedonia Square,Culture|Entertainment|Relaxation,visiting historical buildings,0.6813839197158813
+P02,ai,110,1048,Salon 19 19,Culture|Entertainment|Art,visiting historical buildings,0.6770606130361556
+P02,ai,111,25,Millennium Cross,Culture,visiting historical buildings,0.6761010020971299
+P02,ai,112,4050,Youth Cultural Center,Art|Culture,visiting historical buildings,0.6759772092103957
+P02,ai,113,1049,Shadows and Clouds,Culture|Entertainment|Art,visiting historical buildings,0.6752039402723312
+P02,ai,114,4042,Exhibition center Matka,Culture,visiting historical buildings,0.674467670917511
+P02,ai,115,1035,Summer stage,Entertainment|Culture|Music,visiting historical buildings,0.6741765022277832
+P02,ai,116,1052,Tri Kruši,Culture|Entertainment|Art,visiting historical buildings,0.6714514702558517
+P02,ai,117,2252,Atelje Bojar,Art|Culture,visiting historical buildings,0.6698004603385925
+P02,ai,118,2263,Pavel Shatev,Art|Culture,visiting historical buildings,0.6694756388664245
+P02,ai,119,1045,Albanian theater for children and youth,Culture|Entertainment|Art,visiting historical buildings,0.6682201221585273
+P02,ai,120,1047,Macedonian Philharmonic,Culture|Entertainment|Art,visiting historical buildings,0.66790312230587
+P02,ai,121,1051,Teatar za deca i mladinci,Culture|Entertainment|Art,visiting historical buildings,0.667763139307499
+P02,ai,122,1033,Letna Scena „Lepeza“,Entertainment|Culture|Music,visiting historical buildings,0.6668681368231772
+P02,ai,123,1046,Dramski Teatar,Culture|Entertainment|Art,visiting historical buildings,0.6665490627288818
+P02,ai,124,2258,Vera Jocić,Art|Culture,visiting historical buildings,0.6658005326986313
+P02,ai,125,290,Macedonian National Theatre,Culture|Entertainment,visiting historical buildings,0.6639812767505646
+P02,ai,126,2261,Metodija Andonov Chento,Art|Culture,visiting historical buildings,0.6633449435234069
+P02,ai,127,1050,Theater Comedy,Culture|Entertainment|Art,visiting historical buildings,0.6631175309419632
+P02,ai,128,291,Macedonian Opera and Ballet,Culture|Entertainment,visiting historical buildings,0.6613260492682457
+P02,ai,129,1087,Flea Market,Shopping|Culture,visiting historical buildings,0.6596188127994538
+P02,ai,130,1174,Preplet,Shopping|Culture,visiting historical buildings,0.6590873003005981
+P02,ai,131,2533,Kamnik Winery,Food|Culture,visiting historical buildings,0.657733841240406
+P02,ai,132,1034,Letna Scena „Školka“,Entertainment|Culture|Music,visiting historical buildings,0.6575654059648514
+P02,ai,133,2534,Skovin,Food|Culture,visiting historical buildings,0.6565830051898955
+P02,ai,134,2532,Miron Winery,Food|Culture,visiting historical buildings,0.6563712120056152
+P02,ai,135,2267,Beggar,Art|Culture,visiting historical buildings,0.6554537236690521
+P03,ai,1,3181,Metropolis Beach,Beach|Relaxation,Somewhere peaceful with beautiful views,0.7906612575054168
+P03,ai,2,447,"Labino Beach, Ohrid",Beach|Relaxation|Nature,Somewhere peaceful with beautiful views,0.7865931212902069
+P03,ai,3,8,Ljubaništa Beach,Relaxation|Nature|Beach,Somewhere peaceful with beautiful views,0.7863217651844024
+P03,ai,4,4069,Beach Potpesh,Beach|Relaxation,Somewhere peaceful with beautiful views,0.7843087852001189
+P03,ai,5,11,Biljana's Springs,Nature|Relaxation,Somewhere peaceful with beautiful views,0.7840295255184173
+P03,ai,6,434,"Divono Kamp Beach, Ohrid",Beach|Relaxation|Nature,Somewhere peaceful with beautiful views,0.7838602602481841
+P03,ai,7,3182,Peshtani Beach,Beach|Relaxation,Somewhere peaceful with beautiful views,0.7835991919040679
+P03,ai,8,448,Lake Ohrid,Nature|Relaxation|Beach|Adventure,Somewhere peaceful with beautiful views,0.7817096054553985
+P03,ai,9,4054,Ohrid City Park,Nature|Relaxation|Family,Somewhere peaceful with beautiful views,0.779139482975006
+P03,ai,10,3180,Inex Gorica,Beach|Relaxation,Somewhere peaceful with beautiful views,0.7786856055259704
+P03,ai,11,4070,Beach Saraishte,Beach|Relaxation,Somewhere peaceful with beautiful views,0.776568853855133
+P03,ai,12,457,Trpejca fishing village,Relaxation|Beach|Food,Somewhere peaceful with beautiful views,0.775902783870697
+P03,ai,13,449,Ohrid Old Town and Lake Ohrid (UNESCO World Heritage Site),Culture|Relaxation,Somewhere peaceful with beautiful views,0.7752248167991638
+P03,ai,14,3183,Korali Beach,Beach|Relaxation,Somewhere peaceful with beautiful views,0.7749016106128692
+P03,ai,15,439,Galičica National Park,Nature|Relaxation,Somewhere peaceful with beautiful views,0.7638818591833114
+P03,ai,16,15,Icon Gallery of Ohrid,History|Culture|Art|Museum,Somewhere peaceful with beautiful views,0.6679604411125184
+P03,ai,17,1031,"Summer Stage ""St. Sofia""",Entertainment|Culture|Music,Somewhere peaceful with beautiful views,0.6582769453525543
+P03,ai,18,436,"Emin Mahmud Mosque, Ohrid",History|Culture,Somewhere peaceful with beautiful views,0.6581557273864747
+P03,ai,19,2998,Monastery of Openica,History|Culture,Somewhere peaceful with beautiful views,0.6568095624446868
+P03,ai,20,2844,St. Kyriaki,History|Culture,Somewhere peaceful with beautiful views,0.6562835037708282
+P03,ai,21,2034,Galicica H-6,Adventure|Nature,Somewhere peaceful with beautiful views,0.6547046482563019
+P03,ai,22,1061,Uno,Family|Entertainment,Somewhere peaceful with beautiful views,0.6543589651584625
+P03,ai,23,102,Ali Pasha Mosque,History|Culture,Somewhere peaceful with beautiful views,0.6542837917804718
+P03,ai,24,392,Karadžica Mountain,Nature|Adventure,Somewhere peaceful with beautiful views,0.6541936695575714
+P03,ai,25,4034,Monuments of Saints Cyril and Methodius,Art|Culture,Somewhere peaceful with beautiful views,0.6537642359733582
+P03,ai,26,2035,Galicica H-7,Adventure|Nature,Somewhere peaceful with beautiful views,0.6533739268779755
+P03,ai,27,2033,Galicica G-2,Adventure|Nature,Somewhere peaceful with beautiful views,0.6526639640331269
+P03,ai,28,2843,St. Naum of Ohrid,History|Culture,Somewhere peaceful with beautiful views,0.6526051878929138
+P03,ai,29,391,Jaorec Cave,Nature|Adventure,Somewhere peaceful with beautiful views,0.6523484051227569
+P03,ai,30,452,Samotska Dupka Cave,Nature|Adventure,Somewhere peaceful with beautiful views,0.6510854661464691
+P03,ai,31,442,"Haji Durgut Mosque, Ohrid",History|Culture,Somewhere peaceful with beautiful views,0.6509896337985992
+P03,ai,32,440,"Hadži Hamza Mosque, Ohrid",History|Culture,Somewhere peaceful with beautiful views,0.650837242603302
+P03,ai,33,2850,St. Thomas,History|Culture,Somewhere peaceful with beautiful views,0.6505888760089874
+P03,ai,34,2036,Galicica T-3,Adventure|Nature,Somewhere peaceful with beautiful views,0.6505408406257629
+P03,ai,35,7,Galičica Paragliding Take-off,Adventure|Nature,Somewhere peaceful with beautiful views,0.6503568232059479
+P04,baseline,1,20,Memorial House of Mother Teresa,History|Culture|Museum,Museums,1.0
+P04,baseline,2,16,Old Bazaar (Stara Čaršija),History|Culture|Food|Shopping|Entertainment,traditional markets,0.85
+P04,baseline,3,21,Archaeological Museum of the Republic of North Macedonia,History|Culture|Museum,Museums,1.0
+P04,baseline,4,333,Suli An (Museum of the Old Bazaar),History|Museum|Art|Culture,traditional markets,0.65
+P04,baseline,5,22,Museum of the Macedonian Struggle,History|Culture|Museum,Museums,1.0
+P04,baseline,6,2987,Bezisten,History|Culture,traditional markets,0.65
+P04,baseline,7,24,Daut Pasha Hamam / National Gallery,History|Culture|Art|Museum,Museums,1.0
+P04,baseline,8,287,Holocaust Memorial Center for the Jews of Macedonia,History|Culture|Museum,Museums,1.0
+P04,baseline,9,289,Macedonian Museum of Natural History,History|Culture|Museum,Museums,1.0
+P04,baseline,10,293,"Museum of Contemporary Art, Skopje",History|Culture|Museum,Museums,1.0
+P04,baseline,11,294,"Museum of Illusions, Skopje",History|Culture|Museum,Museums,1.0
+P04,baseline,12,295,Museum of the City of Skopje (Old Railway Station),History|Culture|Museum,Museums,1.0
+P04,baseline,13,330,"Kumbarci Mansion, Skopje",History|Culture|Museum,Museums,1.0
+P04,baseline,14,332,"Museum of Macedonia (Archaeological, Ethnological and Historical), Skopje",History|Culture|Museum,Museums,1.0
+P04,baseline,15,3099,Spomen-kuḱa na Lazar Ličenovski,Museum|Culture,Museums,1.0
+P04,baseline,16,2273,Multimedijalen centar „Mala stanica“,Art|Museum,Museums,1.0
+P04,baseline,17,3097,Gallery RA,Museum|Culture,Museums,1.0
+P04,baseline,18,3098,El Kalem,Museum|Culture,Museums,1.0
+P04,ai,1,21,Archaeological Museum of the Republic of North Macedonia,History|Culture|Museum,Museums,0.837178611755371
+P04,ai,2,16,Old Bazaar (Stara Čaršija),History|Culture|Food|Shopping|Entertainment,traditional markets,0.7323639631271363
+P04,ai,3,332,"Museum of Macedonia (Archaeological, Ethnological and Historical), Skopje",History|Culture|Museum,Museums,0.8361927688121795
+P04,ai,4,333,Suli An (Museum of the Old Bazaar),History|Museum|Art|Culture,traditional markets,0.6659388273954392
+P04,ai,5,293,"Museum of Contemporary Art, Skopje",History|Culture|Museum,Museums,0.831073248386383
+P04,ai,6,22,Museum of the Macedonian Struggle,History|Culture|Museum,Museums,0.8299431920051574
+P04,ai,7,289,Macedonian Museum of Natural History,History|Culture|Museum,Museums,0.8297801196575165
+P04,ai,8,295,Museum of the City of Skopje (Old Railway Station),History|Culture|Museum,Museums,0.8272003173828124
+P04,ai,9,294,"Museum of Illusions, Skopje",History|Culture|Museum,Museums,0.8245906770229339
+P04,ai,10,3097,Gallery RA,Museum|Culture,Museums,0.8211533308029175
+P04,ai,11,330,"Kumbarci Mansion, Skopje",History|Culture|Museum,Museums,0.8200346231460571
+P04,ai,12,24,Daut Pasha Hamam / National Gallery,History|Culture|Art|Museum,Museums,0.8193534672260284
+P04,ai,13,287,Holocaust Memorial Center for the Jews of Macedonia,History|Culture|Museum,Museums,0.8089105248451233
+P04,ai,14,3098,El Kalem,Museum|Culture,Museums,0.8031976580619812
+P04,ai,15,20,Memorial House of Mother Teresa,History|Culture|Museum,Museums,0.8025092542171478
+P04,ai,16,3099,Spomen-kuḱa na Lazar Ličenovski,Museum|Culture,Museums,0.7925285518169403
+P04,ai,17,2273,Multimedijalen centar „Mala stanica“,Art|Museum,Museums,0.7792644470930099
+P05,baseline,1,7,Galičica Paragliding Take-off,Adventure|Nature,nature,1.0
+P05,baseline,2,8,Ljubaništa Beach,Relaxation|Nature|Beach,nature,1.0
+P05,baseline,3,11,Biljana's Springs,Nature|Relaxation,nature,1.0
+P05,baseline,4,391,Jaorec Cave,Nature|Adventure,nature,1.0
+P05,baseline,5,434,"Divono Kamp Beach, Ohrid",Beach|Relaxation|Nature,nature,1.0
+P05,baseline,6,435,Duvalo,Nature|Adventure,nature,1.0
+P05,baseline,7,439,Galičica National Park,Nature|Relaxation,nature,1.0
+P05,baseline,8,447,"Labino Beach, Ohrid",Beach|Relaxation|Nature,nature,1.0
+P05,baseline,9,448,Lake Ohrid,Nature|Relaxation|Beach|Adventure,nature,1.0
+P05,baseline,10,452,Samotska Dupka Cave,Nature|Adventure,nature,1.0
+P05,baseline,11,455,Studenchishte Marsh,Nature|Family,nature,1.0
+P05,baseline,12,4054,Ohrid City Park,Nature|Relaxation|Family,nature,1.0
+P05,ai,1,455,Studenchishte Marsh,Nature|Family,nature,0.8549745440483093
+P05,ai,2,11,Biljana's Springs,Nature|Relaxation,nature,0.8430266320705414
+P05,ai,3,448,Lake Ohrid,Nature|Relaxation|Beach|Adventure,nature,0.8308620035648346
+P05,ai,4,435,Duvalo,Nature|Adventure,nature,0.8274927705526351
+P05,ai,5,7,Galičica Paragliding Take-off,Adventure|Nature,nature,0.8227692365646362
+P05,ai,6,447,"Labino Beach, Ohrid",Beach|Relaxation|Nature,nature,0.821869345009327
+P05,ai,7,4054,Ohrid City Park,Nature|Relaxation|Family,nature,0.8213389694690705
+P05,ai,8,434,"Divono Kamp Beach, Ohrid",Beach|Relaxation|Nature,nature,0.8206794276833534
+P05,ai,9,8,Ljubaništa Beach,Relaxation|Nature|Beach,nature,0.8162174820899963
+P05,ai,10,452,Samotska Dupka Cave,Nature|Adventure,nature,0.8161064460873604
+P05,ai,11,439,Galičica National Park,Nature|Relaxation,nature,0.8159476742148399
+P05,ai,12,391,Jaorec Cave,Nature|Adventure,nature,0.8153626397252083

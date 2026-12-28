@@ -1,0 +1,38 @@
+[
+    {
+        "scenario_id": "P01",
+        "scenario_type": "explicit",
+        "destination": "Ohrid",
+        "query": "History"
+    },
+    {
+        "scenario_id": "P02",
+        "scenario_type": "natural",
+        "destination": "Skopje",
+        "query": "I enjoy visiting historical buildings"
+    },
+    {
+        "scenario_id": "P03",
+        "scenario_type": "indirect",
+        "destination": "Ohrid",
+        "query": "Somewhere peaceful with beautiful views"
+    },
+    {
+        "scenario_id": "P04",
+        "scenario_type": "multiple",
+        "destination": "Skopje",
+        "query": "Museums and traditional markets"
+    },
+    {
+        "scenario_id": "P05",
+        "scenario_type": "negative",
+        "destination": "Ohrid",
+        "query": "I enjoy nature but no hiking"
+    },
+    {
+        "scenario_id": "P06",
+        "scenario_type": "difficult",
+        "destination": "Tetovo",
+        "query": "I want to visit an aquarium"
+    }
+]
