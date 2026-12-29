@@ -67,14 +67,30 @@ def get_destinations(attractions):
     })
 
 
+# Manually reviewed destination conflicts. Keep the underlying rows for audit.
+# ID 256 is 163.6 km from Strumica and lists Bogovinje municipality.
+# OSM node 4723968542 also places the peak in the west. Recheck before release.
+_LOCATION_HOLDS = {
+    ("256", "strumica", "borislavec peak"),
+}
+
+
+def destination_candidates(attractions, destination):
+    """Preserve order for embeddings. Distance alone never excludes a place."""
+    city = destination.strip().casefold()
+    return [
+        row for row in attractions
+        if row["city"].strip().casefold() == city
+        and (str(row.get("id", "")).strip(), city,
+             row.get("name", "").strip().casefold()) not in _LOCATION_HOLDS
+    ]
+
+
 def get_destination_categories(attractions, destination):
 
     categories = set()
 
-    for attraction in attractions:
-
-        if attraction["city"].strip().lower() != destination.lower():
-            continue
+    for attraction in destination_candidates(attractions, destination):
 
         values = attraction.get("categories", [])
 
@@ -130,12 +146,9 @@ def generate_trip(
         minutes_per_day
     )
 
-    destination_attractions = [
-        attraction
-        for attraction in attractions
-        if attraction["city"].strip().lower()
-        == destination.lower()
-    ]
+    destination_attractions = destination_candidates(attractions, destination)
+    if not destination_attractions:
+        raise ValueError("No eligible attractions for this destination.")
 
     model = get_model()
 
