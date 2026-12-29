@@ -7,6 +7,8 @@ from src.dataset.data_loader import (
     get_active_dataset_path
 )
 from src.dataset.validator import validate_attractions
+from src.dataset import v4_preview
+from src.recommendation.food_matches import supports_food_request
 from src.dataset.operations_loader import load_operational_data
 
 from src.recommendation.neural_recommender import (
@@ -150,6 +152,17 @@ def generate_trip(
     )
 
     destination_attractions = destination_candidates(attractions, destination)
+    preview = dataset_path.resolve() == v4_preview.CATALOG.resolve()
+    operational_data = None
+    if preview:
+        operational_data = v4_preview.checked_operations(attractions)
+        destination_attractions = v4_preview.available_candidates(
+            destination_attractions, operational_data, travel_days
+        )
+        if not destination_attractions:
+            raise ValueError("No place has usable hours for these dates and times.")
+    elif dataset_path.name == "attractions_v3_enriched.csv":
+        operational_data = load_operational_data()
     if not destination_attractions:
         raise ValueError("No eligible attractions for this destination.")
 
@@ -169,7 +182,8 @@ def generate_trip(
         user_interests=interests,
         model=model,
         alpha=0.4,
-        min_relevance=0.65
+        min_relevance=0.65,
+        match_filter=supports_food_request if preview else None
     )
 
     recommendations = recommendation_result[
@@ -184,6 +198,18 @@ def generate_trip(
         "itinerary": None,
         "warnings": []
     }
+
+    if preview:
+        response["warnings"].append(
+            "V4 preview uses reported or estimated hours. Check before visiting. "
+            "Places without usable hours are omitted. Unknown prices are excluded from totals."
+        )
+
+    if preview and recommendation_result.get("unsupported_interests"):
+        missing = ", ".join(recommendation_result["unsupported_interests"])
+        response["warnings"].append(
+            f"No suitable match for these dates and preferences: {missing}."
+        )
 
     if not recommendations:
 
@@ -200,12 +226,6 @@ def generate_trip(
         response["warnings"].append(
             "Some interests could not be matched."
         )
-
-    operational_data = (
-        load_operational_data()
-        if dataset_path.name == "attractions_v3_enriched.csv"
-        else None
-    )
 
     result = generate_csp_itinerary(
         attractions=recommendations,

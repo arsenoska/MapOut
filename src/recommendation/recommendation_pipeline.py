@@ -17,7 +17,9 @@ def recommend_attractions(
     user_interests,
     model,
     alpha=0.4,
-    min_relevance=0.65
+    min_relevance=0.65,
+    *,
+    match_filter=None
 ):
     """Generate recommendations using neural relevance scoring."""
 
@@ -43,7 +45,7 @@ def recommend_attractions(
             np.array(allowed_indices, dtype=int)
         ]
 
-        return calculate_interest_rankings(
+        rankings = calculate_interest_rankings(
             allowed,
             allowed_embeddings,
             category_embeddings,
@@ -51,6 +53,15 @@ def recommend_attractions(
             model,
             alpha=alpha
         )
+
+        if match_filter is None:
+            return rankings
+
+        # Filter each interest separately before coverage and balancing.
+        return {
+            interest: [row for row in ranking if match_filter(row, interest)]
+            for interest, ranking in rankings.items()
+        }
 
     return run_recommendation_pipeline(
         attractions,

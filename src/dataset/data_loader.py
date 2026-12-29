@@ -1,5 +1,6 @@
 
 import csv
+import os
 from pathlib import Path
 
 
@@ -22,6 +23,17 @@ BASIC_DATA_PATH = (
 
 
 def get_active_dataset_path():
+    choice = os.environ.get("MAPOUT_DATASET", "auto").strip().lower()
+    if choice == "v4":
+        from src.dataset.v4_preview import checked_catalog
+        return checked_catalog()
+    if choice == "v3":
+        if not OPERATIONAL_DATA_PATH.is_file():
+            raise FileNotFoundError(OPERATIONAL_DATA_PATH)
+        return OPERATIONAL_DATA_PATH
+    if choice != "auto":
+        raise ValueError("MAPOUT_DATASET must be auto, v3 or v4.")
+
 
     # Prefer the newest validated dataset
     if OPERATIONAL_DATA_PATH.is_file():
