@@ -74,6 +74,8 @@ class TripRequest(BaseModel):
     transport_mode: Literal["walking", "driving"] = "walking"
     include_lunch: bool = False
     include_coffee: bool = False
+    start_from: Literal["first_stop", "city_centre", "address"] = "first_stop"
+    start_address: str = Field(default="", max_length=200)
 
 
 # Convert NumPy values into JSON-compatible values.
@@ -183,8 +185,6 @@ def create_itinerary(request: TripRequest):
     try:
 
         preferences = request.model_dump()
-
-        preferences["starting_point"] = None
 
         with planning_lock:
 

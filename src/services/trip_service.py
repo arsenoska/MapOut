@@ -8,6 +8,8 @@ from src.dataset.data_loader import (
 )
 from src.dataset.validator import validate_attractions
 from src.dataset import v4_preview
+from src.dataset.audit_centres import AUDIT_CENTRES
+from src.routing.geocoding import find_starting_location
 from src.planning.meal_breaks import break_query, missing_breaks
 from src.recommendation.food_matches import supports_food_request
 from src.dataset.operations_loader import load_operational_data
@@ -110,6 +112,34 @@ def get_destination_categories(attractions, destination):
     return sorted(categories)
 
 
+def resolve_trip_start(preferences, destination):
+    """Resolve once per trip. The same origin is used each day."""
+    mode = preferences.get("start_from", "first_stop")
+    address = (preferences.get("start_address") or "").strip()
+    point = preferences.get("starting_point")
+    if mode != "address" and address:
+        raise ValueError("Select address mode to use a hotel or address.")
+    if mode == "first_stop":
+        # Preserve an existing resolved point supplied by CLI callers.
+        return point
+    if point is not None:
+        raise ValueError("Choose just one starting location.")
+    if mode not in ("city_centre", "address"):
+        raise ValueError("Unknown starting location mode.")
+    centre = AUDIT_CENTRES.get(destination)
+    if centre is None:
+        raise ValueError("No reference point for this destination.")
+    if mode == "city_centre":
+        return dict(name=f"{destination} centre (approximate)",
+                    latitude=centre[0], longitude=centre[1])
+    if not address:
+        raise ValueError("Enter a hotel name or address.")
+    try:
+        return find_starting_location(address, destination, reference=centre)
+    except RuntimeError:
+        raise ValueError("Address lookup unavailable. Try the city centre.") from None
+
+
 def generate_trip(
     preferences,
     dataset_path=None,
@@ -152,6 +182,7 @@ def generate_trip(
         minutes_per_day
     )
 
+    starting_point = resolve_trip_start(preferences, destination)
     destination_attractions = destination_candidates(attractions, destination)
     preview = dataset_path.resolve() == v4_preview.CATALOG.resolve()
     operational_data = None
@@ -247,7 +278,7 @@ def generate_trip(
         interests=recommendation_result["eligible_interests"],
         days=days,
         minutes_per_day=minutes_per_day,
-        starting_point=preferences.get("starting_point"),
+        starting_point=starting_point,
         transport_mode=transport_mode,
         use_neural=True,
         travel_days=(
@@ -283,6 +314,8 @@ def generate_trip(
             "Operational schedules and prices are unavailable."
         )
 
+    if preferences.get("start_from") == "address":
+        response["warnings"].append("Check the matched starting address before travelling.")
     response["itinerary"] = result
 
     if not result["total_attractions"]:

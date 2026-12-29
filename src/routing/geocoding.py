@@ -54,7 +54,7 @@ def normalize_words(text):
     return set(re.findall(r"\w+", str(text).lower()))
 
 
-def find_starting_location(query, destination):
+def find_starting_location(query, destination, *, reference=None):
     """Find a plausible hotel/address near the selected destination."""
     query = str(query).strip()
     destination = str(destination).strip()
@@ -66,7 +66,7 @@ def find_starting_location(query, destination):
     if not api_key:
         raise ValueError("ORS_API_KEY is missing from .env.")
 
-    center = DESTINATION_CENTERS.get(destination)
+    center = reference or DESTINATION_CENTERS.get(destination)
 
     if center is None:
         raise ValueError(
@@ -123,7 +123,9 @@ def find_starting_location(query, destination):
         "struga", "mavrovo", "kruševo", "krusevo",
     }
 
-    important_words = query_words - ignored_words
+    important_words = query_words - ignored_words - normalize_words(destination)
+    if not important_words:
+        raise ValueError("Enter a specific hotel name or street address.")
 
     candidates = []
 
