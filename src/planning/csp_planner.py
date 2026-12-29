@@ -2,6 +2,7 @@ import math
 from functools import lru_cache
 from src.planning.opening_hours import find_visit_slot
 from src.routing.route_matrix import get_route_matrix
+from src.planning.meal_breaks import family, label, valid_order
 
 
 MAX_CSP_CANDIDATES = 20
@@ -31,6 +32,8 @@ def generate_csp_itinerary(
     min_relevance=MIN_RELEVANCE,
     travel_days=None,
     operational_data=None,
+    requested_breaks=(),
+    space_food_stops=False,
 ):
     """Generate a multi-day itinerary without budget constraints."""
 
@@ -48,6 +51,8 @@ def generate_csp_itinerary(
             raise ValueError("Invalid maximum transfer time.")
 
     calendar_enabled = travel_days is not None
+    if requested_breaks and not calendar_enabled:
+        raise ValueError("Breaks require a calendar and operational data.")
 
     if calendar_enabled != (operational_data is not None):
         raise ValueError(
@@ -156,6 +161,9 @@ def generate_csp_itinerary(
             continue
 
         item = attraction.copy()
+        role = label(item, requested_breaks)
+        if role:
+            item["break_type"] = role
         item["_duration"] = duration
         item["_interest_matches"] = len(matches)
 
@@ -178,6 +186,7 @@ def generate_csp_itinerary(
 
         suitable.append(item)
 
+    mixed = space_food_stops and any(family(row) is None for row in suitable)
     matching_count = len(suitable)
 
     if use_neural:
@@ -382,6 +391,12 @@ def generate_csp_itinerary(
         candidates = list(range(n))
 
     candidates.sort(key=priority)
+    if mixed:
+        # Seed the beam with sightseeing so it can separate two food visits.
+        first = next((i for i in candidates if family(suitable[i]) is None), None)
+        if first is not None:
+            candidates.remove(first)
+            candidates.insert(0, first)
 
     # STEP 4: Validate daily routes.
 
@@ -390,6 +405,11 @@ def generate_csp_itinerary(
 
         if not route:
             return (0, 0.0, 0.0, 0.0, ())
+
+        if (mixed or requested_breaks) and not valid_order(
+            (suitable[index] for index in route), mixed
+        ):
+            return None
 
         visiting = 0
         traveling = 0.0
@@ -435,14 +455,16 @@ def generate_csp_itinerary(
 
             if calendar_enabled:
 
+                lunch = attraction.get("break_type") == "lunch"
+                earliest = max(current_minute, 720) if lunch else current_minute
+                latest = min(schedule["end_minute"], 900) if lunch else schedule["end_minute"]
                 slot = find_visit_slot(
-                    operational_data,
-                    attraction["id"],
-                    schedule["date"],
-                    current_minute,
-                    duration,
-                    schedule["end_minute"]
+                    operational_data, attraction["id"], schedule["date"],
+                    earliest, duration, latest
                 )
+                if slot is not None and earliest > current_minute:
+                    slot = dict(slot, arrival_minute=current_minute,
+                                waiting_minutes=slot["waiting_minutes"] + earliest - current_minute)
 
                 if slot is None:
                     return None
@@ -500,6 +522,13 @@ def generate_csp_itinerary(
         ]
 
         imbalance = max(daily_loads) - min(daily_loads)
+        # Reward a requested visit, while discouraging idle time before lunch.
+        break_value = sum(
+            120 - 2 * slot["waiting_minutes"]
+            for route, metric in zip(routes, metrics)
+            for i, slot in zip(route, metric[4])
+            if suitable[i].get("break_type")
+        ) if requested_breaks else 0
 
         if use_neural:
 
@@ -538,7 +567,7 @@ def generate_csp_itinerary(
             )
 
             return (
-                35 * len(selected)
+                break_value + 35 * len(selected)
                 + NEURAL_RELEVANCE_WEIGHT * relevance
                 + INTEREST_COVERAGE_WEIGHT * len(covered_interests)
                 + 100 * category_coverage
@@ -554,7 +583,7 @@ def generate_csp_itinerary(
         )
 
         return (
-            100 * len(selected)
+            break_value + 100 * len(selected)
             + 5 * relevance
             - 0.6 * travel_minutes
             - 0.08 * imbalance

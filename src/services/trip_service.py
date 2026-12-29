@@ -8,6 +8,7 @@ from src.dataset.data_loader import (
 )
 from src.dataset.validator import validate_attractions
 from src.dataset import v4_preview
+from src.planning.meal_breaks import break_query, missing_breaks
 from src.recommendation.food_matches import supports_food_request
 from src.dataset.operations_loader import load_operational_data
 
@@ -166,6 +167,15 @@ def generate_trip(
     if not destination_attractions:
         raise ValueError("No eligible attractions for this destination.")
 
+    requested = tuple(key for key in ("lunch", "coffee")
+                      if preferences.get("include_" + key, False))
+    if requested and not preview:
+        raise ValueError("Lunch and coffee scheduling requires the V4 preview.")
+    query = interests
+    food_filter = supports_food_request if preview else None
+    if requested:
+        query, food_filter = break_query(interests, requested)
+
     model = get_model()
 
     attraction_embeddings = load_or_generate_embeddings(
@@ -179,12 +189,16 @@ def generate_trip(
         attractions=destination_attractions,
         attraction_embeddings=attraction_embeddings,
         category_embeddings=category_embeddings,
-        user_interests=interests,
+        user_interests=query,
         model=model,
         alpha=0.4,
         min_relevance=0.65,
-        match_filter=supports_food_request if preview else None
+        match_filter=food_filter
     )
+
+    if requested:
+        recommendation_result["original_query"] = interests
+        recommendation_result["requested_breaks"] = list(requested)
 
     recommendations = recommendation_result[
         "recommendations"
@@ -241,7 +255,9 @@ def generate_trip(
             if operational_data is not None
             else None
         ),
-        operational_data=operational_data
+        operational_data=operational_data,
+        requested_breaks=requested,
+        space_food_stops=preview
     )
 
     for day, schedule in zip(
@@ -249,6 +265,10 @@ def generate_trip(
         travel_days
     ):
         day["schedule"] = schedule
+        for missing in missing_breaks(day, requested):
+            response["warnings"].append(
+                f"Day {schedule['day_number']}: no suitable {missing} stop was scheduled."
+            )
 
     if operational_data is not None:
 

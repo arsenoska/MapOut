@@ -72,6 +72,8 @@ class TripRequest(BaseModel):
 
     daily_start_time: str = "09:00"
     transport_mode: Literal["walking", "driving"] = "walking"
+    include_lunch: bool = False
+    include_coffee: bool = False
 
 
 # Convert NumPy values into JSON-compatible values.
