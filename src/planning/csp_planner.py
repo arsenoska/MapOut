@@ -2,6 +2,7 @@ import math
 from functools import lru_cache
 from src.planning.opening_hours import find_visit_slot
 from src.routing.route_matrix import get_route_matrix
+from src.planning.route_refinement import refine_day
 from src.planning.meal_breaks import family, label, valid_order
 
 
@@ -786,10 +787,18 @@ def generate_csp_itinerary(
             ),
         }
 
-    daily = [
-        format_day(route, day_index)
-        for day_index, route in enumerate(best_routes)
-    ]
+    daily = []
+    for day_index, route in enumerate(best_routes):
+        previous = format_day(route, day_index)
+        improved = refine_day(route, day_index, route_metrics)
+        day = format_day(improved, day_index) if improved != route else previous.copy()
+        day["route_before"] = {
+            key: previous[key] for key in (
+                "travel_minutes", "distance_km", "waiting_minutes", "minutes"
+            )
+        }
+        day["route_reordered"] = improved != route
+        daily.append(day)
 
     return {
 
