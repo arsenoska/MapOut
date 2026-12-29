@@ -119,6 +119,9 @@ def generate_trip(
 
     destination = preferences["destination"].strip()
     interests = preferences["interests"].strip()
+    transport_mode = preferences.get("transport_mode", "walking")
+    if transport_mode not in ("walking", "driving"):
+        raise ValueError("Use walking or driving.")
 
     if not interests:
         raise ValueError("Travel interests are required.")
@@ -211,6 +214,7 @@ def generate_trip(
         days=days,
         minutes_per_day=minutes_per_day,
         starting_point=preferences.get("starting_point"),
+        transport_mode=transport_mode,
         use_neural=True,
         travel_days=(
             travel_days
@@ -278,7 +282,7 @@ def generate_trip(
     response["warnings"].extend([
         "Opening hours and accessibility are not fully verified.",
         "Admission prices are informational estimates.",
-        "Daily scheduling uses walking estimates.",
+        f"Daily scheduling uses {transport_mode} estimates.",
         "Return travel is not included."
     ])
 

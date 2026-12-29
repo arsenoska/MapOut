@@ -1,6 +1,7 @@
 
 import logging
 from threading import Lock
+from typing import Literal
 
 import numpy as np
 
@@ -70,6 +71,7 @@ class TripRequest(BaseModel):
     start_date: str
 
     daily_start_time: str = "09:00"
+    transport_mode: Literal["walking", "driving"] = "walking"
 
 
 # Convert NumPy values into JSON-compatible values.
