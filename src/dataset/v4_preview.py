@@ -3,11 +3,14 @@ from hashlib import sha256
 from pathlib import Path
 
 from src.dataset.operations_loader import load_operational_data
+from src.dataset import v4_bundle
 from src.planning.opening_hours import find_visit_slot
 
 ROOT = Path(__file__).resolve().parents[2]
-CATALOG = ROOT / "evaluation/recommendation/week12/attractions_v4_experiment.csv"
-OPERATIONS = ROOT / "MapOut_V4_research/data/operations"
+CATALOG = (v4_bundle.BUNDLE / v4_bundle.NAME if v4_bundle.BUNDLE.exists()
+           else v4_bundle.PREPARED)
+OPERATIONS = (v4_bundle.BUNDLE / "operations" if v4_bundle.BUNDLE.exists()
+              else v4_bundle.RESEARCH_OPS)
 CATALOG_HASH = "971cb652e28c5e899f195a34f15807eb6acbb6788b4dae129957296470aaf613"
 
 
@@ -19,8 +22,8 @@ def checked_catalog():
     return CATALOG
 
 
-def checked_operations(rows):
-    data = load_operational_data(OPERATIONS)
+def checked_operations(rows, directory=None):
+    data = load_operational_data(directory or OPERATIONS)
     names = {int(r["id"]): r["name"] for r in rows}
     ops = data["operations"]
     if len(names) != len(rows) or names.keys() != ops.keys():

@@ -10,8 +10,14 @@ from src.dataset import data_loader
 class TestDataLoader(unittest.TestCase):
 
     def setUp(self):
+        env = patch.dict("os.environ", MAPOUT_DATASET="auto")
+        env.start()
+        self.addCleanup(env.stop)
         self.temp_dir = TemporaryDirectory()
         self.addCleanup(self.temp_dir.cleanup)
+        bundle = patch.object(data_loader.v4_bundle, "BUNDLE", Path(self.temp_dir.name) / "v4")
+        bundle.start()
+        self.addCleanup(bundle.stop)
 
         self.original_path = Path(self.temp_dir.name) / "original.csv"
         self.basic_path = Path(self.temp_dir.name) / "basic.csv"

@@ -7,7 +7,7 @@ from src.dataset.data_loader import (
     get_active_dataset_path
 )
 from src.dataset.validator import validate_attractions
-from src.dataset import v4_preview
+from src.dataset import v4_preview, v4_bundle
 from src.dataset.audit_centres import AUDIT_CENTRES
 from src.routing.geocoding import find_starting_location
 from src.planning.meal_breaks import break_query, missing_breaks
@@ -184,10 +184,13 @@ def generate_trip(
 
     starting_point = resolve_trip_start(preferences, destination)
     destination_attractions = destination_candidates(attractions, destination)
-    preview = dataset_path.resolve() == v4_preview.CATALOG.resolve()
+    installed_v4 = dataset_path.resolve() == (v4_bundle.BUNDLE / v4_bundle.NAME).resolve()
+    preview = installed_v4 or dataset_path.resolve() == v4_bundle.PREPARED.resolve()
     operational_data = None
     if preview:
-        operational_data = v4_preview.checked_operations(attractions)
+        directory = (v4_bundle.BUNDLE / "operations" if installed_v4
+                     else v4_bundle.RESEARCH_OPS)
+        operational_data = v4_preview.checked_operations(attractions, directory)
         destination_attractions = v4_preview.available_candidates(
             destination_attractions, operational_data, travel_days
         )
@@ -201,7 +204,7 @@ def generate_trip(
     requested = tuple(key for key in ("lunch", "coffee")
                       if preferences.get("include_" + key, False))
     if requested and not preview:
-        raise ValueError("Lunch and coffee scheduling requires the V4 preview.")
+        raise ValueError("Lunch and coffee scheduling requires V4.")
     query = interests
     food_filter = supports_food_request if preview else None
     if requested:
@@ -246,7 +249,7 @@ def generate_trip(
 
     if preview:
         response["warnings"].append(
-            "V4 preview uses reported or estimated hours. Check before visiting. "
+            "V4 uses reported or estimated hours. Check before visiting. "
             "Places without usable hours are omitted. Unknown prices are excluded from totals."
         )
 

@@ -32,3 +32,10 @@ evaluation/system/week10/manual_review_before_fixes.csv
 
 # Local regression evidence
 docs/week10/evidence/*regression_tests.txt
+
+# Local research snapshots and operational data
+/MapOut_V4_research/
+/data/versions/v4/
+/data/versions/attractions_v3_enriched.csv
+/data/operations/
+/evaluation/recommendation/week12/attractions_v4_experiment.csv

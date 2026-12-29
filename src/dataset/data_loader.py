@@ -1,6 +1,7 @@
 
 import csv
 import os
+from src.dataset import v4_bundle
 from pathlib import Path
 
 
@@ -24,6 +25,8 @@ BASIC_DATA_PATH = (
 
 def get_active_dataset_path():
     choice = os.environ.get("MAPOUT_DATASET", "auto").strip().lower()
+    if choice in ("auto", "v4") and v4_bundle.BUNDLE.exists():
+        return v4_bundle.verify(v4_bundle.BUNDLE)
     if choice == "v4":
         from src.dataset.v4_preview import checked_catalog
         return checked_catalog()
