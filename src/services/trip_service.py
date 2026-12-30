@@ -77,6 +77,10 @@ def get_destinations(attractions):
 # OSM node 4723968542 also places the peak in the west. Recheck before release.
 _LOCATION_HOLDS = {
     ("256", "strumica", "borislavec peak"),
+
+    # Different villages share one unverified pin in V4.
+    ("7475", "negotino", "church of saint nicholas, negotino area"),
+    ("7476", "negotino", "dolni disan mosque"),
 }
 
 
