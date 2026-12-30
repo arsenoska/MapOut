@@ -249,3 +249,29 @@ def attraction_details(attraction_id: str):
         "dataset": dataset_path.name,
         "attraction": selected
     })
+
+
+class DayEditRequest(TripRequest):
+    action: Literal["remove", "replace", "regenerate"]
+    day_number: StrictInt = Field(ge=1, le=14)
+    day_place_ids: list[list[StrictInt | StrictStr]] = Field(max_length=14)
+    place_id: StrictInt | StrictStr | None = None
+    replacement_id: StrictInt | StrictStr | None = None
+
+
+@app.post("/api/itinerary/edit")
+def edit_itinerary(request: DayEditRequest):
+    """Return only the edited day and its costs. Recalculate totals after merging."""
+    from src.services.day_edit import edit_day
+
+    try:
+        preferences = request.model_dump(include=set(TripRequest.model_fields))
+        with planning_lock:
+            result = edit_day(preferences, request.day_place_ids, request.day_number,
+                              request.action, request.place_id, request.replacement_id)
+        return prepare_response(result)
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
+    except Exception as error:
+        logger.exception("Itinerary edit failed")
+        raise HTTPException(status_code=500, detail="Unable to edit this day.") from error

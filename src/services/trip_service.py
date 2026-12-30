@@ -152,7 +152,8 @@ def resolve_trip_start(preferences, destination):
 def generate_trip(
     preferences,
     dataset_path=None,
-    attractions=None
+    attractions=None,
+    *, exact_stops=False
 ):
 
     if dataset_path is None or attractions is None:
@@ -285,6 +286,8 @@ def generate_trip(
             )
 
     recommendations = planning_rows(recommendations, chosen)
+    if exact_stops:
+        recommendations = [row for row in recommendations if str(row["id"]) in chosen]
     if not recommendations:
 
         response["status"] = "no_matches"
