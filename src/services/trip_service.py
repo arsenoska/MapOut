@@ -12,7 +12,7 @@ from src.dataset import v4_preview, v4_bundle
 from src.dataset.audit_centres import AUDIT_CENTRES
 from src.routing.geocoding import find_starting_location
 from src.planning.meal_breaks import break_query, missing_breaks
-from src.recommendation.food_matches import supports_food_request
+from src.recommendation.food_matches import supports_food_request, unscheduled_cuisine_places
 from src.dataset.operations_loader import load_operational_data
 
 from src.recommendation.neural_recommender import (
@@ -263,6 +263,17 @@ def generate_trip(
         response["warnings"].append(
             f"No suitable match for these dates and preferences: {missing}."
         )
+
+    if preview and recommendation_result.get("unsupported_interests"):
+        leads = unscheduled_cuisine_places(
+            destination_candidates(attractions, destination),
+            operational_data, recommendation_result
+        )
+        if leads:
+            response["warnings"].append(
+                "Macedonian cuisine options outside your itinerary: "
+                + ", ".join(leads) + ". Opening hours unknown. Check before visiting."
+            )
 
     if not recommendations:
 
