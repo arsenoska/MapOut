@@ -26,6 +26,9 @@ from src.recommendation.recommendation_pipeline import (
 )
 
 from src.planning.csp_planner import generate_csp_itinerary
+from src.planning.place_choices import (
+    check_availability, planning_rows, select_places, verify_required
+)
 from src.planning.travel_schedule import build_travel_days
 from src.planning.admission_costs import calculate_trip_admission
 
@@ -188,8 +191,11 @@ def generate_trip(
         minutes_per_day
     )
 
+    allowed_places, chosen = select_places(
+        destination_candidates(attractions, destination), preferences
+    )
+    destination_attractions = allowed_places
     starting_point = resolve_trip_start(preferences, destination)
-    destination_attractions = destination_candidates(attractions, destination)
     installed_v4 = dataset_path.resolve() == (v4_bundle.BUNDLE / v4_bundle.NAME).resolve()
     preview = installed_v4 or dataset_path.resolve() == v4_bundle.PREPARED.resolve()
     operational_data = None
@@ -200,6 +206,8 @@ def generate_trip(
         destination_attractions = v4_preview.available_candidates(
             destination_attractions, operational_data, travel_days
         )
+        if chosen:
+            check_availability(chosen, destination_attractions)
         if not destination_attractions:
             raise ValueError("No place has usable hours for these dates and times.")
     elif dataset_path.name == "attractions_v3_enriched.csv":
@@ -267,7 +275,7 @@ def generate_trip(
 
     if preview and recommendation_result.get("unsupported_interests"):
         leads = unscheduled_cuisine_places(
-            destination_candidates(attractions, destination),
+            allowed_places,
             operational_data, recommendation_result
         )
         if leads:
@@ -276,6 +284,7 @@ def generate_trip(
                 + ", ".join(leads) + ". Opening hours unknown. Check before visiting."
             )
 
+    recommendations = planning_rows(recommendations, chosen)
     if not recommendations:
 
         response["status"] = "no_matches"
@@ -311,6 +320,8 @@ def generate_trip(
         space_food_stops=preview
     )
 
+    if chosen:
+        verify_required(result["days"], chosen)
     for day, schedule in zip(
         result["days"],
         travel_days

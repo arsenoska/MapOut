@@ -8,7 +8,7 @@ import numpy as np
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.encoders import jsonable_encoder
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StrictInt, StrictStr
 
 from src.services.trip_service import (
     load_validated_dataset,
@@ -72,6 +72,8 @@ class TripRequest(BaseModel):
 
     daily_start_time: str = "09:00"
     transport_mode: Literal["walking", "driving"] = "walking"
+    must_visit_ids: list[StrictInt | StrictStr] = Field(default_factory=list)
+    excluded_ids: list[StrictInt | StrictStr] = Field(default_factory=list)
     include_lunch: bool = False
     include_coffee: bool = False
     start_from: Literal["first_stop", "city_centre", "address"] = "first_stop"

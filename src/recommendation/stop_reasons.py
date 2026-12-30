@@ -15,6 +15,8 @@ def cuisine_embedding_rows(rows):
 
 
 def explain_stop(row):
+    if row.get("must_visit"):
+        return "You chose this place as a must-visit."
     interest = row.get("_matched_interest")
     meal = row.get("break_type")
     if meal == "coffee":

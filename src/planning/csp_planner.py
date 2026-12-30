@@ -136,6 +136,7 @@ def generate_csp_itinerary(
             # interests exist.
             if (
                 interests
+                and not attraction.get("must_visit")
                 and attraction["_best_interest_score"] < min_relevance
             ):
                 continue
@@ -215,6 +216,8 @@ def generate_csp_itinerary(
         candidate_limit = min(MAX_ADAPTIVE_CANDIDATES, max(
             MAX_CSP_CANDIDATES, 10 * days
         ))
+    if sum(bool(row.get("must_visit")) for row in suitable) > candidate_limit:
+        raise ValueError(f"Choose at most {candidate_limit} must-visit places for this trip.")
     suitable = suitable[:candidate_limit]
     n = len(suitable)
 
@@ -590,6 +593,15 @@ def generate_csp_itinerary(
             - 0.08 * imbalance
         )
 
+    # Prefer feasible routes covering the most explicit choices before scoring quality.
+    required = {i for i, item in enumerate(suitable) if item.get("must_visit")}
+
+    def selection_score(routes):
+        count = sum(i in required for route in routes for i in route)
+        return count, state_score(routes)
+
+    score = selection_score if required else state_score
+
     # STEP 6: Bounded beam search.
 
     initial_routes = tuple(
@@ -653,7 +665,7 @@ def generate_csp_itinerary(
 
         beam = sorted(
             unique_states,
-            key=state_score,
+            key=score,
             reverse=True,
         )[:BEAM_WIDTH]
 
@@ -662,7 +674,7 @@ def generate_csp_itinerary(
 
     best_routes = max(
         beam,
-        key=state_score
+        key=score
     )
 
     # STEP 7: Format daily results.
