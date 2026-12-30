@@ -37,10 +37,33 @@ def osm(row):
     return match[1][0] + match[2] if match else None
 
 
+# Prefer the more detailed record when both descriptions of a site are present.
+# Keys include identity fields so a reused numeric ID cannot hide another place.
+REVIEWED_PAIRS = (
+    ("Mavrovo", "lake", "64", "Mavrovo Lake", "3229", "Mavrovo Lake"),
+    ("Makedonski Brod", "lake", "410", "Lake Kozjak", "3212", "Kozjak Lake"),
+    ("Kavadarci", "lake", "489", "Lake Tikveš", "3216", "Tikvesh Lake"),
+    ("Debar", "spa", "380", "Banjishte Spa (Debar)", "384", "Debar Spa (Banjište)"),
+)
+
+
+def place_key(row):
+    return tuple(str(row.get(k) or "").strip().casefold()
+                 for k in ("city", "primary_type", "id", "name"))
+
+
 def unique_places(rows):
-    """Only collapse copies with identical OSM object and matching place details."""
+    """Keep candidate order and retain a fallback if the preferred row is absent."""
+    rows = list(rows)
+    present = {place_key(row) for row in rows}
+    skip = set()
+    for city, kind, first, name, second, alias in REVIEWED_PAIRS:
+        if (city.casefold(), kind, first, name.casefold()) in present:
+            skip.add((city.casefold(), kind, second, alias.casefold()))
     seen = set()
     for row in rows:
+        if place_key(row) in skip:
+            continue
         obj = osm(row)
         fields = tuple(str(row.get(k) or '').strip().casefold()
                        for k in ('city', 'name', 'primary_type', 'latitude', 'longitude'))

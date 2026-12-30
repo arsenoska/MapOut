@@ -82,10 +82,6 @@ _LOCATION_HOLDS = {
     # Different villages share one unverified pin in V4.
     ("7475", "negotino", "church of saint nicholas, negotino area"),
     ("7476", "negotino", "dolni disan mosque"),
-
-    # Keep the original lake records for trip planning.
-    ("3229", "mavrovo", "mavrovo lake"),
-    ("3212", "makedonski brod", "kozjak lake"),
 }
 
 
