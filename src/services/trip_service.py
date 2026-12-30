@@ -2,6 +2,7 @@
 from functools import lru_cache
 from sentence_transformers import SentenceTransformer
 
+from src.dataset.duplicate_audit import unique_places
 from src.dataset.data_loader import (
     load_attractions,
     get_active_dataset_path
@@ -81,18 +82,22 @@ _LOCATION_HOLDS = {
     # Different villages share one unverified pin in V4.
     ("7475", "negotino", "church of saint nicholas, negotino area"),
     ("7476", "negotino", "dolni disan mosque"),
+
+    # Keep the original lake records for trip planning.
+    ("3229", "mavrovo", "mavrovo lake"),
+    ("3212", "makedonski brod", "kozjak lake"),
 }
 
 
 def destination_candidates(attractions, destination):
     """Preserve order for embeddings. Distance alone never excludes a place."""
     city = destination.strip().casefold()
-    return [
+    return list(unique_places(
         row for row in attractions
         if row["city"].strip().casefold() == city
         and (str(row.get("id", "")).strip(), city,
              row.get("name", "").strip().casefold()) not in _LOCATION_HOLDS
-    ]
+    ))
 
 
 def get_destination_categories(attractions, destination):
