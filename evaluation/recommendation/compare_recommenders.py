@@ -375,10 +375,15 @@ def main():
                 "the final experiment."
             )
 
-        if "v4" not in dataset_path.stem.casefold():
+        # Assignment 5 uses a frozen experimental V4 dataset.
+        expected_sha256 = (
+            "971cb652e28c5e899f195a34f15807eb"
+            "6acbb6788b4dae129957296470aaf613"
+        )
 
+        if calculate_checksum(dataset_path) != expected_sha256:
             raise ValueError(
-                "The final experiment requires the V4 dataset."
+                "The final experiment requires the frozen V4 dataset."
             )
 
         queries = load_queries(QUERY_PATH)
