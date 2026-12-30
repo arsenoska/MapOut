@@ -12,6 +12,7 @@ from src.dataset import v4_preview, v4_bundle
 from src.dataset.audit_centres import AUDIT_CENTRES
 from src.routing.geocoding import find_starting_location
 from src.planning.meal_breaks import break_query, missing_breaks
+from src.recommendation.stop_reasons import cuisine_embedding_rows, explain_day
 from src.recommendation.food_matches import supports_food_request, unscheduled_cuisine_places
 from src.dataset.operations_loader import load_operational_data
 
@@ -218,7 +219,7 @@ def generate_trip(
     model = get_model()
 
     attraction_embeddings = load_or_generate_embeddings(
-        destination_attractions,
+        cuisine_embedding_rows(destination_attractions) if preview else destination_attractions,
         model
     )
 
@@ -315,6 +316,7 @@ def generate_trip(
         travel_days
     ):
         day["schedule"] = schedule
+        explain_day(day)
         for missing in missing_breaks(day, requested):
             response["warnings"].append(
                 f"Day {schedule['day_number']}: no suitable {missing} stop was scheduled."
