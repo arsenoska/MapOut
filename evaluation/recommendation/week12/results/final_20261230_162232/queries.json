@@ -1,0 +1,362 @@
+[
+    {
+        "scenario_id": "E01",
+        "scenario_type": "explicit",
+        "destination": "Skopje",
+        "query": "Shopping"
+    },
+    {
+        "scenario_id": "E02",
+        "scenario_type": "explicit",
+        "destination": "Ohrid",
+        "query": "Archaeology"
+    },
+    {
+        "scenario_id": "E03",
+        "scenario_type": "explicit",
+        "destination": "Bitola",
+        "query": "Art"
+    },
+    {
+        "scenario_id": "E04",
+        "scenario_type": "explicit",
+        "destination": "Tetovo",
+        "query": "Nature"
+    },
+    {
+        "scenario_id": "E05",
+        "scenario_type": "explicit",
+        "destination": "Gostivar",
+        "query": "Culture"
+    },
+    {
+        "scenario_id": "E06",
+        "scenario_type": "explicit",
+        "destination": "Mavrovo",
+        "query": "Adventure"
+    },
+    {
+        "scenario_id": "E07",
+        "scenario_type": "explicit",
+        "destination": "Struga",
+        "query": "Relaxation"
+    },
+    {
+        "scenario_id": "E08",
+        "scenario_type": "explicit",
+        "destination": "Prilep",
+        "query": "Museum"
+    },
+    {
+        "scenario_id": "E09",
+        "scenario_type": "explicit",
+        "destination": "Kratovo",
+        "query": "History"
+    },
+    {
+        "scenario_id": "E10",
+        "scenario_type": "explicit",
+        "destination": "Strumica",
+        "query": "Family"
+    },
+    {
+        "scenario_id": "N01",
+        "scenario_type": "natural",
+        "destination": "Skopje",
+        "query": "I would like to explore historical monuments"
+    },
+    {
+        "scenario_id": "N02",
+        "scenario_type": "natural",
+        "destination": "Ohrid",
+        "query": "I enjoy walking near the lake"
+    },
+    {
+        "scenario_id": "N03",
+        "scenario_type": "natural",
+        "destination": "Bitola",
+        "query": "I want to discover ancient archaeological sites"
+    },
+    {
+        "scenario_id": "N04",
+        "scenario_type": "natural",
+        "destination": "Tetovo",
+        "query": "I would like to visit religious landmarks"
+    },
+    {
+        "scenario_id": "N05",
+        "scenario_type": "natural",
+        "destination": "Gostivar",
+        "query": "I want to try local Macedonian cuisine"
+    },
+    {
+        "scenario_id": "N06",
+        "scenario_type": "natural",
+        "destination": "Mavrovo",
+        "query": "I enjoy hiking through mountain landscapes"
+    },
+    {
+        "scenario_id": "N07",
+        "scenario_type": "natural",
+        "destination": "Struga",
+        "query": "I would like to relax near the water"
+    },
+    {
+        "scenario_id": "N08",
+        "scenario_type": "natural",
+        "destination": "Prilep",
+        "query": "I enjoy exploring medieval fortresses"
+    },
+    {
+        "scenario_id": "N09",
+        "scenario_type": "natural",
+        "destination": "Kratovo",
+        "query": "I want to discover traditional architecture"
+    },
+    {
+        "scenario_id": "N10",
+        "scenario_type": "natural",
+        "destination": "Strumica",
+        "query": "I would like to visit waterfalls"
+    },
+    {
+        "scenario_id": "I01",
+        "scenario_type": "indirect",
+        "destination": "Skopje",
+        "query": "I want to understand how people lived centuries ago"
+    },
+    {
+        "scenario_id": "I02",
+        "scenario_type": "indirect",
+        "destination": "Ohrid",
+        "query": "I am looking for somewhere to watch the sunset"
+    },
+    {
+        "scenario_id": "I03",
+        "scenario_type": "indirect",
+        "destination": "Bitola",
+        "query": "I enjoy places that tell stories about the past"
+    },
+    {
+        "scenario_id": "I04",
+        "scenario_type": "indirect",
+        "destination": "Tetovo",
+        "query": "I want to see buildings decorated with colourful patterns"
+    },
+    {
+        "scenario_id": "I05",
+        "scenario_type": "indirect",
+        "destination": "Gostivar",
+        "query": "I want to experience everyday life like a local"
+    },
+    {
+        "scenario_id": "I06",
+        "scenario_type": "indirect",
+        "destination": "Mavrovo",
+        "query": "I need somewhere to escape the noise of the city"
+    },
+    {
+        "scenario_id": "I07",
+        "scenario_type": "indirect",
+        "destination": "Struga",
+        "query": "I want to spend a slow afternoon listening to flowing water"
+    },
+    {
+        "scenario_id": "I08",
+        "scenario_type": "indirect",
+        "destination": "Prilep",
+        "query": "I enjoy places with impressive views from above"
+    },
+    {
+        "scenario_id": "I09",
+        "scenario_type": "indirect",
+        "destination": "Kratovo",
+        "query": "I want to feel like I have travelled back in time"
+    },
+    {
+        "scenario_id": "I10",
+        "scenario_type": "indirect",
+        "destination": "Strumica",
+        "query": "I am looking for somewhere surrounded by greenery"
+    },
+    {
+        "scenario_id": "M01",
+        "scenario_type": "multiple",
+        "destination": "Skopje",
+        "query": "I enjoy museums and local food"
+    },
+    {
+        "scenario_id": "M02",
+        "scenario_type": "multiple",
+        "destination": "Ohrid",
+        "query": "I like beaches and ancient ruins"
+    },
+    {
+        "scenario_id": "M03",
+        "scenario_type": "multiple",
+        "destination": "Bitola",
+        "query": "I enjoy architecture and art"
+    },
+    {
+        "scenario_id": "M04",
+        "scenario_type": "multiple",
+        "destination": "Tetovo",
+        "query": "I want to explore nature and cultural heritage"
+    },
+    {
+        "scenario_id": "M05",
+        "scenario_type": "multiple",
+        "destination": "Gostivar",
+        "query": "I enjoy traditional food and natural landscapes"
+    },
+    {
+        "scenario_id": "M06",
+        "scenario_type": "multiple",
+        "destination": "Mavrovo",
+        "query": "I enjoy mountain adventures and peaceful lakes"
+    },
+    {
+        "scenario_id": "M07",
+        "scenario_type": "multiple",
+        "destination": "Struga",
+        "query": "I like literature and waterfront recreation"
+    },
+    {
+        "scenario_id": "M08",
+        "scenario_type": "multiple",
+        "destination": "Prilep",
+        "query": "I enjoy history and outdoor activities"
+    },
+    {
+        "scenario_id": "M09",
+        "scenario_type": "multiple",
+        "destination": "Kratovo",
+        "query": "I want to discover old buildings and local traditions"
+    },
+    {
+        "scenario_id": "M10",
+        "scenario_type": "multiple",
+        "destination": "Strumica",
+        "query": "I enjoy waterfalls and historical landmarks"
+    },
+    {
+        "scenario_id": "X01",
+        "scenario_type": "negative",
+        "destination": "Skopje",
+        "query": "I enjoy culture but I do not want to visit museums"
+    },
+    {
+        "scenario_id": "X02",
+        "scenario_type": "negative",
+        "destination": "Ohrid",
+        "query": "I like history but no churches"
+    },
+    {
+        "scenario_id": "X03",
+        "scenario_type": "negative",
+        "destination": "Bitola",
+        "query": "I enjoy historical buildings but avoid religious sites"
+    },
+    {
+        "scenario_id": "X04",
+        "scenario_type": "negative",
+        "destination": "Tetovo",
+        "query": "I enjoy nature but avoid hiking"
+    },
+    {
+        "scenario_id": "X05",
+        "scenario_type": "negative",
+        "destination": "Gostivar",
+        "query": "I like culture but no mosques"
+    },
+    {
+        "scenario_id": "X06",
+        "scenario_type": "negative",
+        "destination": "Mavrovo",
+        "query": "I enjoy outdoor activities but no skiing"
+    },
+    {
+        "scenario_id": "X07",
+        "scenario_type": "negative",
+        "destination": "Struga",
+        "query": "I like relaxing places but no beaches"
+    },
+    {
+        "scenario_id": "X08",
+        "scenario_type": "negative",
+        "destination": "Prilep",
+        "query": "I enjoy history but avoid monasteries"
+    },
+    {
+        "scenario_id": "X09",
+        "scenario_type": "negative",
+        "destination": "Kratovo",
+        "query": "I like exploring nature but no caves"
+    },
+    {
+        "scenario_id": "X10",
+        "scenario_type": "negative",
+        "destination": "Strumica",
+        "query": "I enjoy cultural heritage but no churches"
+    },
+    {
+        "scenario_id": "D01",
+        "scenario_type": "difficult",
+        "destination": "Skopje",
+        "query": "I want to visit a marine aquarium"
+    },
+    {
+        "scenario_id": "D02",
+        "scenario_type": "difficult",
+        "destination": "Ohrid",
+        "query": "I want to spend the day at a theme park"
+    },
+    {
+        "scenario_id": "D03",
+        "scenario_type": "difficult",
+        "destination": "Bitola",
+        "query": "I would like to visit a ski resort"
+    },
+    {
+        "scenario_id": "D04",
+        "scenario_type": "difficult",
+        "destination": "Tetovo",
+        "query": "I want to explore a literary museum"
+    },
+    {
+        "scenario_id": "D05",
+        "scenario_type": "difficult",
+        "destination": "Gostivar",
+        "query": "I want to visit a zoological garden"
+    },
+    {
+        "scenario_id": "D06",
+        "scenario_type": "difficult",
+        "destination": "Mavrovo",
+        "query": "I am looking for an art gallery"
+    },
+    {
+        "scenario_id": "D07",
+        "scenario_type": "difficult",
+        "destination": "Struga",
+        "query": "I want to explore an underground cave"
+    },
+    {
+        "scenario_id": "D08",
+        "scenario_type": "difficult",
+        "destination": "Prilep",
+        "query": "I would like to visit a water park"
+    },
+    {
+        "scenario_id": "D09",
+        "scenario_type": "difficult",
+        "destination": "Kratovo",
+        "query": "I want to visit a public aquarium"
+    },
+    {
+        "scenario_id": "D10",
+        "scenario_type": "difficult",
+        "destination": "Strumica",
+        "query": "I want to visit a traditional market and a ski resort"
+    }
+]

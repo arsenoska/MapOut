@@ -1,0 +1,121 @@
+﻿scenario_id,scenario_type,destination,query,method,candidate_count,candidate_sha256,recommendation_count,status,eligible_interests,unsupported_interests,average_execution_ms
+E01,explicit,Skopje,Shopping,baseline,714,4c006dee6aa4633a94b3649a0c5cd2e331e94e7abd569f64bf79b23f4747c6b2,17,supported,Shopping,,186.648633
+E01,explicit,Skopje,Shopping,ai,714,4c006dee6aa4633a94b3649a0c5cd2e331e94e7abd569f64bf79b23f4747c6b2,17,supported,Shopping,,227.543167
+E02,explicit,Ohrid,Archaeology,baseline,227,2926146f8fa45294b75615e6f01c8d5c7cb0307764a58db55e7e6330f9932714,9,supported,Archaeology,,78.855067
+E02,explicit,Ohrid,Archaeology,ai,227,2926146f8fa45294b75615e6f01c8d5c7cb0307764a58db55e7e6330f9932714,9,supported,Archaeology,,89.953467
+E03,explicit,Bitola,Art,baseline,143,2d2489881067242fd31cee7a56960bb1472532f8b16e78dd6081bfc6a0d8f43b,2,supported,Art,,46.4371
+E03,explicit,Bitola,Art,ai,143,2d2489881067242fd31cee7a56960bb1472532f8b16e78dd6081bfc6a0d8f43b,2,supported,Art,,57.8906
+E04,explicit,Tetovo,Nature,baseline,114,a278fd2f313f3015e083886e78aa917b9306968f55c227e079fa90bba5dd9b65,43,supported,Nature,,44.014933
+E04,explicit,Tetovo,Nature,ai,114,a278fd2f313f3015e083886e78aa917b9306968f55c227e079fa90bba5dd9b65,43,supported,Nature,,59.697933
+E05,explicit,Gostivar,Culture,baseline,106,a144f5a906abc3b5e4aa711cb3c2d99f93d7eaab01bd96355bdccc4cbbafacba,17,supported,Culture,,34.5229
+E05,explicit,Gostivar,Culture,ai,106,a144f5a906abc3b5e4aa711cb3c2d99f93d7eaab01bd96355bdccc4cbbafacba,17,supported,Culture,,42.1485
+E06,explicit,Mavrovo,Adventure,baseline,58,80ee87cc562b66198836f33882bf63ced89e54d3a694c2cb2878a90352c1820f,19,supported,Adventure,,22.428467
+E06,explicit,Mavrovo,Adventure,ai,58,80ee87cc562b66198836f33882bf63ced89e54d3a694c2cb2878a90352c1820f,19,supported,Adventure,,30.780467
+E07,explicit,Struga,Relaxation,baseline,110,848e54cf341251cfcf12da1a546d3a7ffc241c7af018ad6a5493241a33a7e18f,19,supported,Relaxation,,41.4602
+E07,explicit,Struga,Relaxation,ai,110,848e54cf341251cfcf12da1a546d3a7ffc241c7af018ad6a5493241a33a7e18f,19,supported,Relaxation,,49.416667
+E08,explicit,Prilep,Museum,baseline,158,68dfd04449167185456acd1d1df6d2f509845457bb2e26feeb04d7644218e31c,9,supported,Museum,,53.430567
+E08,explicit,Prilep,Museum,ai,158,68dfd04449167185456acd1d1df6d2f509845457bb2e26feeb04d7644218e31c,9,supported,Museum,,69.086633
+E09,explicit,Kratovo,History,baseline,37,700bf8d5ad1709fb962981829217634ce8aa572e1dd15b05e7ff8648869822a4,17,supported,History,,15.5054
+E09,explicit,Kratovo,History,ai,37,700bf8d5ad1709fb962981829217634ce8aa572e1dd15b05e7ff8648869822a4,17,supported,History,,25.648867
+E10,explicit,Strumica,Family,baseline,61,fb76345e07616f447f4c1187ac86a3f17eaff7d3cbcfe926b04321c37e27bc0b,3,supported,Family,,20.9783
+E10,explicit,Strumica,Family,ai,61,fb76345e07616f447f4c1187ac86a3f17eaff7d3cbcfe926b04321c37e27bc0b,3,supported,Family,,31.5501
+N01,natural,Skopje,I would like to explore historical monuments,baseline,714,4c006dee6aa4633a94b3649a0c5cd2e331e94e7abd569f64bf79b23f4747c6b2,101,supported,historical monuments,,218.455367
+N01,natural,Skopje,I would like to explore historical monuments,ai,714,4c006dee6aa4633a94b3649a0c5cd2e331e94e7abd569f64bf79b23f4747c6b2,143,supported,historical monuments,,237.911033
+N02,natural,Ohrid,I enjoy walking near the lake,baseline,227,2926146f8fa45294b75615e6f01c8d5c7cb0307764a58db55e7e6330f9932714,0,no_matches,,walking near the lake,86.921933
+N02,natural,Ohrid,I enjoy walking near the lake,ai,227,2926146f8fa45294b75615e6f01c8d5c7cb0307764a58db55e7e6330f9932714,23,supported,walking near the lake,,90.653367
+N03,natural,Bitola,I want to discover ancient archaeological sites,baseline,143,2d2489881067242fd31cee7a56960bb1472532f8b16e78dd6081bfc6a0d8f43b,6,supported,ancient archaeological sites,,60.768
+N03,natural,Bitola,I want to discover ancient archaeological sites,ai,143,2d2489881067242fd31cee7a56960bb1472532f8b16e78dd6081bfc6a0d8f43b,6,supported,ancient archaeological sites,,65.878367
+N04,natural,Tetovo,I would like to visit religious landmarks,baseline,114,a278fd2f313f3015e083886e78aa917b9306968f55c227e079fa90bba5dd9b65,1,supported,religious landmarks,,47.259833
+N04,natural,Tetovo,I would like to visit religious landmarks,ai,114,a278fd2f313f3015e083886e78aa917b9306968f55c227e079fa90bba5dd9b65,39,supported,religious landmarks,,48.135366
+N05,natural,Gostivar,I want to try local Macedonian cuisine,baseline,106,a144f5a906abc3b5e4aa711cb3c2d99f93d7eaab01bd96355bdccc4cbbafacba,0,no_matches,,local Macedonian cuisine,45.784967
+N05,natural,Gostivar,I want to try local Macedonian cuisine,ai,106,a144f5a906abc3b5e4aa711cb3c2d99f93d7eaab01bd96355bdccc4cbbafacba,71,supported,local Macedonian cuisine,,54.082867
+N06,natural,Mavrovo,I enjoy hiking through mountain landscapes,baseline,58,80ee87cc562b66198836f33882bf63ced89e54d3a694c2cb2878a90352c1820f,2,supported,hiking through mountain landscapes,,26.986667
+N06,natural,Mavrovo,I enjoy hiking through mountain landscapes,ai,58,80ee87cc562b66198836f33882bf63ced89e54d3a694c2cb2878a90352c1820f,33,supported,hiking through mountain landscapes,,32.171933
+N07,natural,Struga,I would like to relax near the water,baseline,110,848e54cf341251cfcf12da1a546d3a7ffc241c7af018ad6a5493241a33a7e18f,1,supported,relax near the water,,46.042867
+N07,natural,Struga,I would like to relax near the water,ai,110,848e54cf341251cfcf12da1a546d3a7ffc241c7af018ad6a5493241a33a7e18f,6,supported,relax near the water,,52.2154
+N08,natural,Prilep,I enjoy exploring medieval fortresses,baseline,158,68dfd04449167185456acd1d1df6d2f509845457bb2e26feeb04d7644218e31c,1,supported,exploring medieval fortresses,,71.672667
+N08,natural,Prilep,I enjoy exploring medieval fortresses,ai,158,68dfd04449167185456acd1d1df6d2f509845457bb2e26feeb04d7644218e31c,1,supported,exploring medieval fortresses,,77.232433
+N09,natural,Kratovo,I want to discover traditional architecture,baseline,37,700bf8d5ad1709fb962981829217634ce8aa572e1dd15b05e7ff8648869822a4,15,supported,traditional architecture,,17.380233
+N09,natural,Kratovo,I want to discover traditional architecture,ai,37,700bf8d5ad1709fb962981829217634ce8aa572e1dd15b05e7ff8648869822a4,18,supported,traditional architecture,,26.9897
+N10,natural,Strumica,I would like to visit waterfalls,baseline,61,fb76345e07616f447f4c1187ac86a3f17eaff7d3cbcfe926b04321c37e27bc0b,5,supported,waterfalls,,23.223767
+N10,natural,Strumica,I would like to visit waterfalls,ai,61,fb76345e07616f447f4c1187ac86a3f17eaff7d3cbcfe926b04321c37e27bc0b,5,supported,waterfalls,,31.630033
+I01,indirect,Skopje,I want to understand how people lived centuries ago,baseline,714,4c006dee6aa4633a94b3649a0c5cd2e331e94e7abd569f64bf79b23f4747c6b2,0,no_matches,,understand how people lived centuries ago,226.699267
+I01,indirect,Skopje,I want to understand how people lived centuries ago,ai,714,4c006dee6aa4633a94b3649a0c5cd2e331e94e7abd569f64bf79b23f4747c6b2,0,no_matches,,understand how people lived centuries ago,270.3067
+I02,indirect,Ohrid,I am looking for somewhere to watch the sunset,baseline,227,2926146f8fa45294b75615e6f01c8d5c7cb0307764a58db55e7e6330f9932714,0,no_matches,,I am looking for somewhere to watch the sunset,102.218
+I02,indirect,Ohrid,I am looking for somewhere to watch the sunset,ai,227,2926146f8fa45294b75615e6f01c8d5c7cb0307764a58db55e7e6330f9932714,17,supported,I am looking for somewhere to watch the sunset,,114.875833
+I03,indirect,Bitola,I enjoy places that tell stories about the past,baseline,143,2d2489881067242fd31cee7a56960bb1472532f8b16e78dd6081bfc6a0d8f43b,0,no_matches,,places that tell stories about the past,65.167667
+I03,indirect,Bitola,I enjoy places that tell stories about the past,ai,143,2d2489881067242fd31cee7a56960bb1472532f8b16e78dd6081bfc6a0d8f43b,51,supported,places that tell stories about the past,,75.873566
+I04,indirect,Tetovo,I want to see buildings decorated with colourful patterns,baseline,114,a278fd2f313f3015e083886e78aa917b9306968f55c227e079fa90bba5dd9b65,0,no_matches,,buildings decorated with colourful patterns,67.055767
+I04,indirect,Tetovo,I want to see buildings decorated with colourful patterns,ai,114,a278fd2f313f3015e083886e78aa917b9306968f55c227e079fa90bba5dd9b65,6,supported,buildings decorated with colourful patterns,,66.7861
+I05,indirect,Gostivar,I want to experience everyday life like a local,baseline,106,a144f5a906abc3b5e4aa711cb3c2d99f93d7eaab01bd96355bdccc4cbbafacba,0,no_matches,,everyday life like a local,46.730567
+I05,indirect,Gostivar,I want to experience everyday life like a local,ai,106,a144f5a906abc3b5e4aa711cb3c2d99f93d7eaab01bd96355bdccc4cbbafacba,34,supported,everyday life like a local,,51.7179
+I06,indirect,Mavrovo,I need somewhere to escape the noise of the city,baseline,58,80ee87cc562b66198836f33882bf63ced89e54d3a694c2cb2878a90352c1820f,0,no_matches,,I need somewhere to escape the noise of the city,31.733433
+I06,indirect,Mavrovo,I need somewhere to escape the noise of the city,ai,58,80ee87cc562b66198836f33882bf63ced89e54d3a694c2cb2878a90352c1820f,17,supported,I need somewhere to escape the noise of the city,,40.856233
+I07,indirect,Struga,I want to spend a slow afternoon listening to flowing water,baseline,110,848e54cf341251cfcf12da1a546d3a7ffc241c7af018ad6a5493241a33a7e18f,0,no_matches,,spend a slow afternoon listening to flowing water,56.137633
+I07,indirect,Struga,I want to spend a slow afternoon listening to flowing water,ai,110,848e54cf341251cfcf12da1a546d3a7ffc241c7af018ad6a5493241a33a7e18f,0,no_matches,,spend a slow afternoon listening to flowing water,65.061467
+I08,indirect,Prilep,I enjoy places with impressive views from above,baseline,158,68dfd04449167185456acd1d1df6d2f509845457bb2e26feeb04d7644218e31c,0,no_matches,,places with impressive views from above,75.2824
+I08,indirect,Prilep,I enjoy places with impressive views from above,ai,158,68dfd04449167185456acd1d1df6d2f509845457bb2e26feeb04d7644218e31c,118,supported,places with impressive views from above,,79.7823
+I09,indirect,Kratovo,I want to feel like I have travelled back in time,baseline,37,700bf8d5ad1709fb962981829217634ce8aa572e1dd15b05e7ff8648869822a4,0,no_matches,,feel like I have travelled back in time,21.313133
+I09,indirect,Kratovo,I want to feel like I have travelled back in time,ai,37,700bf8d5ad1709fb962981829217634ce8aa572e1dd15b05e7ff8648869822a4,0,no_matches,,feel like I have travelled back in time,31.8796
+I10,indirect,Strumica,I am looking for somewhere surrounded by greenery,baseline,61,fb76345e07616f447f4c1187ac86a3f17eaff7d3cbcfe926b04321c37e27bc0b,0,no_matches,,I am looking for somewhere surrounded by greenery,34.764267
+I10,indirect,Strumica,I am looking for somewhere surrounded by greenery,ai,61,fb76345e07616f447f4c1187ac86a3f17eaff7d3cbcfe926b04321c37e27bc0b,19,supported,I am looking for somewhere surrounded by greenery,,43.497233
+M01,multiple,Skopje,I enjoy museums and local food,baseline,714,4c006dee6aa4633a94b3649a0c5cd2e331e94e7abd569f64bf79b23f4747c6b2,38,supported,museums | local food,,262.293667
+M01,multiple,Skopje,I enjoy museums and local food,ai,714,4c006dee6aa4633a94b3649a0c5cd2e331e94e7abd569f64bf79b23f4747c6b2,512,supported,museums | local food,,413.993767
+M02,multiple,Ohrid,I like beaches and ancient ruins,baseline,227,2926146f8fa45294b75615e6f01c8d5c7cb0307764a58db55e7e6330f9932714,21,supported,beaches | ancient ruins,,121.9492
+M02,multiple,Ohrid,I like beaches and ancient ruins,ai,227,2926146f8fa45294b75615e6f01c8d5c7cb0307764a58db55e7e6330f9932714,21,supported,beaches | ancient ruins,,160.8334
+M03,multiple,Bitola,I enjoy architecture and art,baseline,143,2d2489881067242fd31cee7a56960bb1472532f8b16e78dd6081bfc6a0d8f43b,64,supported,architecture | art,,76.775734
+M03,multiple,Bitola,I enjoy architecture and art,ai,143,2d2489881067242fd31cee7a56960bb1472532f8b16e78dd6081bfc6a0d8f43b,3,supported,architecture | art,,97.111967
+M04,multiple,Tetovo,I want to explore nature and cultural heritage,baseline,114,a278fd2f313f3015e083886e78aa917b9306968f55c227e079fa90bba5dd9b65,65,supported,nature | cultural heritage,,74.1607
+M04,multiple,Tetovo,I want to explore nature and cultural heritage,ai,114,a278fd2f313f3015e083886e78aa917b9306968f55c227e079fa90bba5dd9b65,71,supported,nature | cultural heritage,,92.733733
+M05,multiple,Gostivar,I enjoy traditional food and natural landscapes,baseline,106,a144f5a906abc3b5e4aa711cb3c2d99f93d7eaab01bd96355bdccc4cbbafacba,86,supported,traditional food | natural landscapes,,77.1514
+M05,multiple,Gostivar,I enjoy traditional food and natural landscapes,ai,106,a144f5a906abc3b5e4aa711cb3c2d99f93d7eaab01bd96355bdccc4cbbafacba,98,supported,traditional food | natural landscapes,,88.651667
+M06,multiple,Mavrovo,I enjoy mountain adventures and peaceful lakes,baseline,58,80ee87cc562b66198836f33882bf63ced89e54d3a694c2cb2878a90352c1820f,31,supported,mountain adventures | peaceful lakes,,43.896167
+M06,multiple,Mavrovo,I enjoy mountain adventures and peaceful lakes,ai,58,80ee87cc562b66198836f33882bf63ced89e54d3a694c2cb2878a90352c1820f,32,supported,mountain adventures | peaceful lakes,,60.7789
+M07,multiple,Struga,I like literature and waterfront recreation,baseline,110,848e54cf341251cfcf12da1a546d3a7ffc241c7af018ad6a5493241a33a7e18f,1,partial_matches,literature,waterfront recreation,73.011067
+M07,multiple,Struga,I like literature and waterfront recreation,ai,110,848e54cf341251cfcf12da1a546d3a7ffc241c7af018ad6a5493241a33a7e18f,29,supported,literature | waterfront recreation,,89.962934
+M08,multiple,Prilep,I enjoy history and outdoor activities,baseline,158,68dfd04449167185456acd1d1df6d2f509845457bb2e26feeb04d7644218e31c,84,partial_matches,history,outdoor activities,96.237566
+M08,multiple,Prilep,I enjoy history and outdoor activities,ai,158,68dfd04449167185456acd1d1df6d2f509845457bb2e26feeb04d7644218e31c,98,supported,history | outdoor activities,,114.9064
+M09,multiple,Kratovo,I want to discover old buildings and local traditions,baseline,37,700bf8d5ad1709fb962981829217634ce8aa572e1dd15b05e7ff8648869822a4,1,partial_matches,old buildings,local traditions,27.973367
+M09,multiple,Kratovo,I want to discover old buildings and local traditions,ai,37,700bf8d5ad1709fb962981829217634ce8aa572e1dd15b05e7ff8648869822a4,26,supported,old buildings | local traditions,,46.340633
+M10,multiple,Strumica,I enjoy waterfalls and historical landmarks,baseline,61,fb76345e07616f447f4c1187ac86a3f17eaff7d3cbcfe926b04321c37e27bc0b,5,partial_matches,waterfalls,historical landmarks,44.331867
+M10,multiple,Strumica,I enjoy waterfalls and historical landmarks,ai,61,fb76345e07616f447f4c1187ac86a3f17eaff7d3cbcfe926b04321c37e27bc0b,31,supported,waterfalls | historical landmarks,,63.798867
+X01,negative,Skopje,I enjoy culture but I do not want to visit museums,baseline,714,4c006dee6aa4633a94b3649a0c5cd2e331e94e7abd569f64bf79b23f4747c6b2,124,supported,culture,,176.4439
+X01,negative,Skopje,I enjoy culture but I do not want to visit museums,ai,714,4c006dee6aa4633a94b3649a0c5cd2e331e94e7abd569f64bf79b23f4747c6b2,124,supported,culture,,254.4659
+X02,negative,Ohrid,I like history but no churches,baseline,227,2926146f8fa45294b75615e6f01c8d5c7cb0307764a58db55e7e6330f9932714,38,supported,history,,69.1271
+X02,negative,Ohrid,I like history but no churches,ai,227,2926146f8fa45294b75615e6f01c8d5c7cb0307764a58db55e7e6330f9932714,38,supported,history,,75.781467
+X03,negative,Bitola,I enjoy historical buildings but avoid religious sites,baseline,143,2d2489881067242fd31cee7a56960bb1472532f8b16e78dd6081bfc6a0d8f43b,6,supported,historical buildings,,72.903133
+X03,negative,Bitola,I enjoy historical buildings but avoid religious sites,ai,143,2d2489881067242fd31cee7a56960bb1472532f8b16e78dd6081bfc6a0d8f43b,27,supported,historical buildings,,72.751433
+X04,negative,Tetovo,I enjoy nature but avoid hiking,baseline,114,a278fd2f313f3015e083886e78aa917b9306968f55c227e079fa90bba5dd9b65,25,supported,nature,,48.229267
+X04,negative,Tetovo,I enjoy nature but avoid hiking,ai,114,a278fd2f313f3015e083886e78aa917b9306968f55c227e079fa90bba5dd9b65,25,supported,nature,,55.723633
+X05,negative,Gostivar,I like culture but no mosques,baseline,106,a144f5a906abc3b5e4aa711cb3c2d99f93d7eaab01bd96355bdccc4cbbafacba,14,supported,culture,,36.297033
+X05,negative,Gostivar,I like culture but no mosques,ai,106,a144f5a906abc3b5e4aa711cb3c2d99f93d7eaab01bd96355bdccc4cbbafacba,14,supported,culture,,45.606467
+X06,negative,Mavrovo,I enjoy outdoor activities but no skiing,baseline,58,80ee87cc562b66198836f33882bf63ced89e54d3a694c2cb2878a90352c1820f,1,supported,outdoor activities,,28.823867
+X06,negative,Mavrovo,I enjoy outdoor activities but no skiing,ai,58,80ee87cc562b66198836f33882bf63ced89e54d3a694c2cb2878a90352c1820f,22,supported,outdoor activities,,36.353533
+X07,negative,Struga,I like relaxing places but no beaches,baseline,110,848e54cf341251cfcf12da1a546d3a7ffc241c7af018ad6a5493241a33a7e18f,10,supported,relaxing places,,38.785367
+X07,negative,Struga,I like relaxing places but no beaches,ai,110,848e54cf341251cfcf12da1a546d3a7ffc241c7af018ad6a5493241a33a7e18f,58,supported,relaxing places,,48.424
+X08,negative,Prilep,I enjoy history but avoid monasteries,baseline,158,68dfd04449167185456acd1d1df6d2f509845457bb2e26feeb04d7644218e31c,63,supported,history,,47.6759
+X08,negative,Prilep,I enjoy history but avoid monasteries,ai,158,68dfd04449167185456acd1d1df6d2f509845457bb2e26feeb04d7644218e31c,63,supported,history,,54.865367
+X09,negative,Kratovo,I like exploring nature but no caves,baseline,37,700bf8d5ad1709fb962981829217634ce8aa572e1dd15b05e7ff8648869822a4,0,no_matches,,exploring nature,16.1548
+X09,negative,Kratovo,I like exploring nature but no caves,ai,37,700bf8d5ad1709fb962981829217634ce8aa572e1dd15b05e7ff8648869822a4,9,supported,exploring nature,,25.117367
+X10,negative,Strumica,I enjoy cultural heritage but no churches,baseline,61,fb76345e07616f447f4c1187ac86a3f17eaff7d3cbcfe926b04321c37e27bc0b,18,supported,cultural heritage,,26.604333
+X10,negative,Strumica,I enjoy cultural heritage but no churches,ai,61,fb76345e07616f447f4c1187ac86a3f17eaff7d3cbcfe926b04321c37e27bc0b,21,supported,cultural heritage,,30.775733
+D01,difficult,Skopje,I want to visit a marine aquarium,baseline,714,4c006dee6aa4633a94b3649a0c5cd2e331e94e7abd569f64bf79b23f4747c6b2,0,no_matches,,a marine aquarium,204.726133
+D01,difficult,Skopje,I want to visit a marine aquarium,ai,714,4c006dee6aa4633a94b3649a0c5cd2e331e94e7abd569f64bf79b23f4747c6b2,0,no_matches,,a marine aquarium,253.261967
+D02,difficult,Ohrid,I want to spend the day at a theme park,baseline,227,2926146f8fa45294b75615e6f01c8d5c7cb0307764a58db55e7e6330f9932714,0,no_matches,,spend the day at a theme park,90.693767
+D02,difficult,Ohrid,I want to spend the day at a theme park,ai,227,2926146f8fa45294b75615e6f01c8d5c7cb0307764a58db55e7e6330f9932714,0,no_matches,,spend the day at a theme park,104.928067
+D03,difficult,Bitola,I would like to visit a ski resort,baseline,143,2d2489881067242fd31cee7a56960bb1472532f8b16e78dd6081bfc6a0d8f43b,0,no_matches,,a ski resort,53.8895
+D03,difficult,Bitola,I would like to visit a ski resort,ai,143,2d2489881067242fd31cee7a56960bb1472532f8b16e78dd6081bfc6a0d8f43b,0,no_matches,,a ski resort,63.172267
+D04,difficult,Tetovo,I want to explore a literary museum,baseline,114,a278fd2f313f3015e083886e78aa917b9306968f55c227e079fa90bba5dd9b65,0,no_matches,,a literary museum,46.177533
+D04,difficult,Tetovo,I want to explore a literary museum,ai,114,a278fd2f313f3015e083886e78aa917b9306968f55c227e079fa90bba5dd9b65,0,no_matches,,a literary museum,53.380467
+D05,difficult,Gostivar,I want to visit a zoological garden,baseline,106,a144f5a906abc3b5e4aa711cb3c2d99f93d7eaab01bd96355bdccc4cbbafacba,0,no_matches,,a zoological garden,41.684467
+D05,difficult,Gostivar,I want to visit a zoological garden,ai,106,a144f5a906abc3b5e4aa711cb3c2d99f93d7eaab01bd96355bdccc4cbbafacba,0,no_matches,,a zoological garden,50.044767
+D06,difficult,Mavrovo,I am looking for an art gallery,baseline,58,80ee87cc562b66198836f33882bf63ced89e54d3a694c2cb2878a90352c1820f,0,no_matches,,I am looking for an art gallery,29.333767
+D06,difficult,Mavrovo,I am looking for an art gallery,ai,58,80ee87cc562b66198836f33882bf63ced89e54d3a694c2cb2878a90352c1820f,0,no_matches,,I am looking for an art gallery,40.306233
+D07,difficult,Struga,I want to explore an underground cave,baseline,110,848e54cf341251cfcf12da1a546d3a7ffc241c7af018ad6a5493241a33a7e18f,3,supported,an underground cave,,38.614933
+D07,difficult,Struga,I want to explore an underground cave,ai,110,848e54cf341251cfcf12da1a546d3a7ffc241c7af018ad6a5493241a33a7e18f,2,supported,an underground cave,,51.1955
+D08,difficult,Prilep,I would like to visit a water park,baseline,158,68dfd04449167185456acd1d1df6d2f509845457bb2e26feeb04d7644218e31c,0,no_matches,,a water park,62.576733
+D08,difficult,Prilep,I would like to visit a water park,ai,158,68dfd04449167185456acd1d1df6d2f509845457bb2e26feeb04d7644218e31c,0,no_matches,,a water park,72.089766
+D09,difficult,Kratovo,I want to visit a public aquarium,baseline,37,700bf8d5ad1709fb962981829217634ce8aa572e1dd15b05e7ff8648869822a4,0,no_matches,,a public aquarium,16.3797
+D09,difficult,Kratovo,I want to visit a public aquarium,ai,37,700bf8d5ad1709fb962981829217634ce8aa572e1dd15b05e7ff8648869822a4,0,no_matches,,a public aquarium,29.471434
+D10,difficult,Strumica,I want to visit a traditional market and a ski resort,baseline,61,fb76345e07616f447f4c1187ac86a3f17eaff7d3cbcfe926b04321c37e27bc0b,0,no_matches,,a traditional market | a ski resort,44.412567
+D10,difficult,Strumica,I want to visit a traditional market and a ski resort,ai,61,fb76345e07616f447f4c1187ac86a3f17eaff7d3cbcfe926b04321c37e27bc0b,0,no_matches,,a traditional market | a ski resort,68.4152
